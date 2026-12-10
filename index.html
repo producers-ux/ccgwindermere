@@ -388,6 +388,22 @@
   .fa-go{ grid-column:2; grid-row:1 / span 2; align-self:center; font-size:1.5rem; color:#1f4e79; transition:transform .2s; }
   .fa-row:hover .fa-go{ transform:translateX(6px); }
   .fa-row:hover .fa-name{ color:#1f4e79; }
+  .rx-wrap{ margin-top:40px; }
+  .rx-head{ margin-bottom:16px; }
+  .rx-head h3{ font-family:'Fraunces',serif; font-weight:500; font-size:1.4rem; margin:6px 0 0; }
+  .fa{ padding:36px 0; border-top-width:4px; }
+  .fa-grid{ grid-template-columns:1fr; gap:18px; }
+  .fa-intro{ display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; }
+  .fa-intro h2{ font-size:1.25rem; margin:0; }
+  .fa-intro p{ display:none; }
+  .fa-all{ margin-left:auto; font-size:0.9rem; }
+  .fa-list{ display:grid; grid-template-columns:repeat(4,1fr); border-top:none; gap:0; }
+  .fa-row{ padding:14px 18px 14px 0; border-bottom:none; border-top:1px solid #9fb2c6; row-gap:4px; }
+  .fa-name{ font-size:1.05rem; }
+  .fa-desc{ font-size:0.85rem; line-height:1.45; }
+  .fa-go{ font-size:1rem; grid-row:1; }
+  @media (max-width:860px){ .fa-list{ grid-template-columns:1fr 1fr; } .fa{ padding:30px 0; } }
+  @media (max-width:520px){ .fa-list{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -474,7 +490,7 @@
       <h2>The Elrod studio, and 11 featured listings.</h2>
     </div>
 
-    <a class="feature" href="850-n-palm-canyon.html">
+    <a class="feature" href="850-case-study.html">
       <div class="feature-photo">
         <img src="850-hero-door.jpg" alt="Entry of 850 N Palm Canyon Dr, Palm Springs, with the sculpted metal front door between two palms" loading="lazy">
       </div>
@@ -489,10 +505,16 @@
           <div><div class="stat-label">Built</div><div class="stat-value">1968</div></div>
           <div><div class="stat-label">Parking</div><div class="stat-value">14 spaces</div></div>
         </div>
-        <span class="more">See our work at 850 &rarr;</span>
+        <span class="more">Read the historic property case study &rarr;</span>
       </div>
     </a>
 
+
+    <div class="rx-wrap" id="reimagine">
+      <div class="rx-head"><div class="section-tag">Reimagine</div><h3>See the space as it could be.</h3></div>
+      <div class="rx-grid"><figure><img src="850-medspa-concept2.jpg" alt="AI-generated concept: Med spa at 850 N Palm Canyon" loading="lazy"><figcaption>Med spa</figcaption></figure><figure><img src="850-gallery-concept2.jpg" alt="AI-generated concept: Fixture gallery at 850 N Palm Canyon" loading="lazy"><figcaption>Fixture gallery</figcaption></figure><figure><img src="850-wellness-concept.jpg" alt="AI-generated concept: Wellness studio at 850 N Palm Canyon" loading="lazy"><figcaption>Wellness studio</figcaption></figure></div>
+      <p class="rule">AI-generated concepts for 850 N Palm Canyon, the former Arthur Elrod studio. They are not photographs of the current condition. <a href="850-case-study.html">Read the case study &rarr;</a></p>
+    </div>
     <p class="rule">Modernism Week 2027: our Hydration Station at 850 N Palm Canyon runs Thursday to Sunday, February 11&ndash;14 and 18&ndash;21. <a href="https://modernismweek.com/2027/unique-experiences/explore-refresh-arthur-elrod-studio-hydration/">See the official listing &rarr;</a></p>
     <div class="feat-cta">
       <p><strong>See every listing with full details and filters.</strong> Sort by sale, lease, NNN, 1031 ready, seller financing and First Look.</p>
@@ -534,17 +556,6 @@
   </div>
 </section>
 
-<section class="section" id="reimagine">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">Reimagine</div>
-      <h2>See a space as it could be.</h2>
-    </div>
-    <p class="lede">For vacant and underused buildings, we pair brand strategy with AI to show what a space could become: concept renderings, positioning and campaigns, built on years of brand, AI and communications work.</p>
-    <div class="rx-grid"><figure><img src="850-medspa-concept2.jpg" alt="AI-generated concept: Med spa at 850 N Palm Canyon" loading="lazy"><figcaption>Med spa</figcaption></figure><figure><img src="850-gallery-concept2.jpg" alt="AI-generated concept: Fixture gallery at 850 N Palm Canyon" loading="lazy"><figcaption>Fixture gallery</figcaption></figure><figure><img src="850-wellness-concept.jpg" alt="AI-generated concept: Wellness studio at 850 N Palm Canyon" loading="lazy"><figcaption>Wellness studio</figcaption></figure></div>
-    <p class="rule">AI-generated concepts for 850 N Palm Canyon, the former Arthur Elrod studio. They are not photographs of the current condition. <a href="850-n-palm-canyon.html">See the full project &rarr;</a></p>
-  </div>
-</section>
 
 <section class="band" id="technology">
   <div class="wrap">
