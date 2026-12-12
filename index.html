@@ -419,6 +419,31 @@
   .fa-go{ font-size:1rem; grid-row:1; }
   @media (max-width:860px){ .fa-list{ grid-template-columns:1fr 1fr; } .fa{ padding:30px 0; } }
   @media (max-width:520px){ .fa-list{ grid-template-columns:1fr; } }
+
+  /* Services menu lead capture */
+  .menu-dl{ background:var(--ink); color:var(--cream-text); padding:88px 0; }
+  .menu-dl-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; }
+  .menu-dl .section-tag{ color:var(--brass-light); }
+  .menu-dl h2{ color:var(--cream-text); font-size:clamp(1.9rem, 3.6vw, 2.7rem); margin:14px 0 16px; max-width:18ch; }
+  .menu-dl p{ color:var(--fog); font-size:0.98rem; max-width:46ch; margin:0 0 18px; }
+  .menu-dl ul{ list-style:none; margin:0; padding:0; columns:2; column-gap:28px; font-size:0.9rem; color:var(--cream-text); }
+  .menu-dl li{ padding:7px 0; border-top:1px solid var(--hairline-dark); break-inside:avoid; }
+  .menu-dl li span{ font-family:'IBM Plex Mono', monospace; color:var(--brass-light); font-size:0.78rem; margin-right:10px; }
+  .menu-form{ background:var(--ink-soft); border:1px solid var(--hairline-dark); padding:34px; }
+  .menu-form h3{ color:var(--cream-text); font-size:1.35rem; margin-bottom:6px; }
+  .menu-form .sub{ color:var(--mist); font-size:0.88rem; margin:0 0 22px; }
+  .menu-form label{ display:block; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--mist); margin:0 0 6px; }
+  .menu-form input[type=text], .menu-form input[type=email]{ width:100%; box-sizing:border-box; background:var(--ink-deep); border:1px solid var(--hairline-dark); color:var(--cream-text); padding:13px 14px; font:inherit; font-size:0.95rem; margin-bottom:16px; }
+  .menu-form input:focus{ outline:none; border-color:var(--brass-light); }
+  .menu-form button{ width:100%; border:0; cursor:pointer; font-family:inherit; }
+  .menu-form button[disabled]{ opacity:0.6; cursor:wait; }
+  .menu-form .consent{ color:var(--mist); font-size:0.74rem; line-height:1.5; margin:14px 0 0; }
+  .menu-form .err{ color:#e8a87c; font-size:0.85rem; margin:10px 0 0; display:none; }
+  .menu-form .hp{ position:absolute; left:-9999px; }
+  .menu-done{ display:none; }
+  .menu-done a{ margin-top:8px; }
+  @media (max-width:900px){ .menu-dl-grid{ grid-template-columns:1fr; gap:40px; } }
+  @media (max-width:560px){ .menu-dl ul{ columns:1; } .menu-form{ padding:24px; } }
 </style>
 </head>
 <body>
@@ -450,6 +475,7 @@
     <a href="#team">Team</a>
     <a href="journal.html">Good Bones</a>
     <a href="listings.html">Find Space</a>
+    <a href="#services-menu">Services Menu</a>
     <a href="tel:+18442248326" class="mobile-cta">Call 1-844-CCG-TEAM</a>
   </div>
 </header>
@@ -763,6 +789,71 @@
   </div>
 </section>
 
+<section class="menu-dl" id="services-menu">
+  <div class="wrap menu-dl-grid">
+    <div>
+      <div class="section-tag">The Services Menu</div>
+      <h2>Pick what you need. Priced in writing.</h2>
+      <p>Six commercial real estate services, from a single AI site read to full representation. Download the menu to see what each one covers and how an engagement works.</p>
+      <ul>
+        <li><span>01</span>Buyer and tenant representation</li>
+        <li><span>02</span>1031 exchange sourcing</li>
+        <li><span>03</span>AI site read and comps</li>
+        <li><span>04</span>AI concept renderings</li>
+        <li><span>05</span>Positioning and launch campaign</li>
+        <li><span>06</span>Transaction coordination</li>
+      </ul>
+    </div>
+    <div class="menu-form">
+      <form id="menuForm" novalidate>
+        <h3>Get the Services Menu</h3>
+        <p class="sub">Two-page PDF. Enter your email and the download starts right away.</p>
+        <label for="mf-name">First name</label>
+        <input type="text" id="mf-name" name="first_name" autocomplete="given-name">
+        <label for="mf-email">Email</label>
+        <input type="email" id="mf-email" name="email" autocomplete="email" required>
+        <input type="text" class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn-brass">Download the menu</button>
+        <p class="err" id="mf-err">Please enter a valid email address.</p>
+        <p class="consent">By downloading, you agree to receive occasional emails from Commercial Capital Group. Unsubscribe anytime.</p>
+      </form>
+      <div class="menu-done" id="menuDone">
+        <h3>It's yours.</h3>
+        <p class="sub">Your download should start now. If it doesn't, use the button below.</p>
+        <a class="btn-brass" href="ccg-services-menu.pdf" download>Download the Services Menu (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('menuForm'); if(!f) return;
+  var PDF='ccg-services-menu.pdf', KEY='UTbZ3B', LIST='U9UvZd';
+  function done(){
+    f.style.display='none'; document.getElementById('menuDone').style.display='block';
+    var a=document.createElement('a'); a.href=PDF; a.download=''; document.body.appendChild(a); a.click(); a.remove();
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=document.getElementById('mf-err'), btn=f.querySelector('button');
+    var email=f.email.value.trim(), name=f.first_name.value.trim();
+    if(f.company_site.value){ done(); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.style.display='block'; f.email.focus(); return; }
+    err.style.display='none'; btn.disabled=true; btn.textContent='One moment...';
+    var profile={ email:email, properties:{ ccg_lead_source:'844ccgteam.com Services Menu' } };
+    if(name) profile.first_name=name;
+    fetch('https://a.klaviyo.com/client/subscriptions/?company_id='+KEY,{
+      method:'POST',
+      headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},
+      body:JSON.stringify({data:{type:'subscription',attributes:{
+        custom_source:'844ccgteam.com Services Menu',
+        profile:{data:{type:'profile',attributes:profile}}},
+        relationships:{list:{data:{type:'list',id:LIST}}}}})
+    }).catch(function(){}).then(done);
+  });
+})();
+</script>
+
 <section class="cta-section">
   <div class="wrap cta-grid">
     <div>
@@ -791,6 +882,7 @@
           <li><a href="#capabilities">Brand-led Marketing</a></li>
           <li><a href="#capabilities">Strategy and Site Selection</a></li>
           <li><a href="#capabilities">1031 Exchange</a></li>
+          <li><a href="#services-menu">Services Menu (PDF)</a></li>
         </ul>
       </div>
       <div class="footer-col">
