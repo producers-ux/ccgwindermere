@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>160 Acres | Coachella Valley Land | Commercial Capital Group</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="160-acre Coachella Valley land offering from Commercial Capital Group, Windermere Commercial. Site report, offering memorandum and side-by-side compare tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.l-hero{display:grid;grid-template-columns:1.25fr 1fr;border-bottom:1px solid var(--hair)}
+.l-media{min-height:620px}
+.l-media img{width:100%;height:100%;object-fit:cover}
+.l-info{padding:64px 56px}
+.l-info h1{font-size:clamp(3rem,5vw,4.8rem);margin:18px 0 8px}
+.l-sub{font-size:1.1rem;color:var(--ink-2)}
+.facts{margin:34px 0 36px;border-top:1px solid var(--ink)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:.95rem}
+.facts dt{font:600 .62rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);align-self:center}
+.facts dd{margin:0;text-align:right;font-weight:500}
+.l-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.hl div{padding:30px 30px 10px 0;font:600 1.25rem/1.3 var(--serif);letter-spacing:-.02em}
+.hl div+div{padding-left:30px;border-left:1px solid var(--hair)}
+.hl span{display:block;font:600 .8rem var(--serif);color:var(--gold);margin-bottom:12px}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end;margin-bottom:56px}
+.head p{color:var(--ink-2);margin:0;max-width:34em}
+.head h2{margin-top:18px}
+.report{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.rp{background:#fff;padding:30px}
+.rp .top{display:flex;justify-content:space-between;align-items:center}
+.rp .n{font:600 .85rem var(--serif);color:var(--gold)}
+.rp h4{font-size:1.2rem;margin:18px 0 8px}
+.rp p{font-size:.88rem;color:var(--ink-2);margin:0}
+.toolgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tl{border:1px solid var(--hair);padding:30px;display:flex;flex-direction:column;text-decoration:none;background:#fff;transition:.2s}
+.tl:hover{border-color:var(--ink)}
+.tl h4{font-size:1.2rem;margin:18px 0 8px}
+.tl p{font-size:.88rem;color:var(--ink-2);margin:0 0 22px}
+.tl .link{margin-top:auto;align-self:flex-start}
+.inq{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px}
+.agents{margin-top:34px;border-top:1px solid var(--hair)}
+.agent{padding:18px 0;border-bottom:1px solid var(--hair)}
+.agent b{font:600 1.1rem var(--serif);letter-spacing:-.02em}
+.agent div{font-size:.86rem;color:var(--ink-2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.fine{font-size:.76rem;color:var(--muted);margin-top:26px}
+@media (max-width:1080px){
+  .l-hero,.inq,.head{grid-template-columns:1fr;gap:40px}
+  .l-media{min-height:0;aspect-ratio:4/3}
+  .l-info{padding:44px 24px}
+  .hl,.report{grid-template-columns:1fr}
+  .hl div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair)}
+  .toolgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){.toolgrid,.row2{grid-template-columns:1fr;gap:0}}
+</style>
+<script>window.LISTING_ID = "160-acres";</script>
+</head>
+<body>
+<header>
+  <div class="wrap hdr">
+    <a class="brand" href="preview.html">Commercial Capital Group</a>
+    <nav class="main">
+      <a href="preview.html#sectors">Expertise</a>
+      <a href="preview.html#featured" class="on">Listings</a>
+      <a class="keep" href="compare.html">Compare</a>
+      <a href="preview.html#contact">Contact</a>
+    </nav>
+    <img class="hdr-logo" src="windermere-commercial-dark.png" alt="Windermere Commercial">
+  </div>
+</header>
+
+<main id="listing"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><a class="brand" href="preview.html">Commercial Capital Group</a><span>73-725 El Paseo Drive, Suite 23A, Palm Desert, CA 92260 · <a href="tel:+18442248326">1-844-CCG-TEAM</a></span></div>
+    <div class="legal"><span>© 2026 Commercial Capital Group. All rights reserved.</span><span>Kate Pawlicki Bourne · CA DRE #02452157 · WA Managing Broker #24012948</span></div>
+  </div>
+</footer>
+
+<script src="listings-data.js"></script>
+<script src="ccg-tools.js"></script>
+<script>
+(function(){
+  const L = CCG.byId(window.LISTING_ID); if(!L) return;
+  const t = CCG.tbd, m = CCG.money;
+  const ppa = (L.price && L.acres) ? m(L.price / L.acres) + " / acre" : null;
+  const pps = (L.price && L.sqft) ? m(L.price / L.sqft) + " / SF" : null;
+  const size = L.acres ? L.acres.toLocaleString() + " acres" : (L.sqft ? L.sqft.toLocaleString() + " SF" : null);
+  const media = L.image ? `<img src="${L.image}" alt="${L.title}">` : CCG.parcelSVG("h");
+  const facts = [["Price", m(L.price) || "To be announced"], ["Size", t(size)], ["Price per unit", ppa || pps || "To be announced"], ["Zoning", t(L.zoning)], ["General plan", t(L.generalPlan)], ["APN", t(L.apn)], ["Access", t(L.access)], ["Power", t(L.power)], ["Water", t(L.water)]];
+  const statusTag = L.live ? `<span class="tag live">${L.status}</span>` : `<span class="tag gold">${L.status}</span>`;
+  const reqOpts = ["Offering memorandum","Schedule a tour","Use-fit check","Concept rendering","General question"];
+
+  document.getElementById("listing").innerHTML = `
+  <section class="l-hero">
+    <div class="l-media parcel-art">${media}</div>
+    <div class="l-info">
+      ${statusTag}
+      <h1>${L.title}</h1>
+      <div class="l-sub">${L.subtitle} · ${L.city}</div>
+      <dl class="facts">${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      <div class="l-ctas">
+        <a class="btn btn-dark" href="#inquire" data-req="Offering memorandum">Request the offering memorandum</a>
+        <button class="btn" data-compare="${L.id}">Add to compare</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="label" style="margin-bottom:26px">Highlights</div>
+      <div class="hl">${L.highlights.map((h,i) => `<div><span>0${i+1}</span>${h}</div>`).join("")}</div>
+    </div>
+  </section>
+
+  <section class="s soft" id="site-report">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="label">Site Report</div><h2>Vetted before it's marketed.</h2></div>
+        <p>Every CCG land listing gets the same six-step review we run for our buyers, so you see what makes the site buildable before you talk price. Full findings are in the offering memorandum.</p>
+      </div>
+      <div class="report">${L.siteReport.map((r,i) => `<div class="rp"><div class="top"><span class="n">0${i+1}</span><span class="tag">${r.status}</span></div><h4>${r.step}</h4><p>${r.note || "Findings included in the offering memorandum."}</p></div>`).join("")}</div>
+    </div>
+  </section>
+
+  <section class="s" id="tools">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="label">Buyer and Tenant Tools</div><h2>Weigh it against everything else.</h2></div>
+        <p>Considering other sites too? Use our tools to compare this property side by side with other CCG listings and any property you're looking at.</p>
+      </div>
+      <div class="toolgrid">
+        <a class="tl" href="compare.html"><span class="tag live">Live</span><h4>Compare side by side</h4><p>Price, size, price per acre, zoning and utilities for up to four properties, including ones listed elsewhere.</p><span class="link">Open compare</span></a>
+        <a class="tl" href="#site-report"><span class="tag live">Live</span><h4>Site report</h4><p>Zoning, access, power, water, entitlements and comps for this parcel.</p><span class="link">View report</span></a>
+        <a class="tl" href="#inquire" data-req="Use-fit check"><span class="tag">By request</span><h4>Use-fit check</h4><p>Tell us what you want to build. We check it against zoning, power and permits.</p><span class="link">Request</span></a>
+        <a class="tl" href="#inquire" data-req="Concept rendering"><span class="tag">By request</span><h4>Concept rendering</h4><p>See your project on this site before you commit, labeled as an AI concept.</p><span class="link">Request</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s soft" id="inquire">
+    <div class="wrap inq">
+      <div>
+        <div class="label">Inquire</div>
+        <h2 style="margin:18px 0 22px">Request the offering memorandum.</h2>
+        <p style="color:var(--ink-2)">Maps, site report findings and pricing go to qualified buyers first. We respond within one business day.</p>
+        <div class="agents">${L.agents.map(a => `<div class="agent"><b>${a.name}</b><div>${a.license}${a.phone ? " · " + a.phone : ""}${a.email ? " · " + a.email : ""}</div><div>Windermere Commercial</div></div>`).join("")}</div>
+      </div>
+      <form class="js-lead" data-source="Listing: ${L.title}">
+        <div class="f"><label for="q-req">I'd like</label><select id="q-req" name="request">${reqOpts.map(o => `<option>${o}</option>`).join("")}</select></div>
+        <div class="row2">
+          <div class="f"><label for="q-name">Name</label><input id="q-name" name="name" required></div>
+          <div class="f"><label for="q-email">Email</label><input id="q-email" type="email" name="email" required></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="q-phone">Phone</label><input id="q-phone" type="tel" name="phone"></div>
+          <div class="f"><label for="q-co">Company</label><input id="q-co" name="company"></div>
+        </div>
+        <div class="f"><label for="q-msg">Intended use, timing, questions</label><textarea id="q-msg" name="message" rows="3"></textarea></div>
+        <input type="hidden" name="listing" value="${L.title}, ${L.city}">
+        <button class="btn btn-dark" type="submit">Send request</button>
+        <div class="ok">Thank you. We'll be in touch within one business day.</div>
+        <p class="fine">Information deemed reliable but not guaranteed. Buyer to verify all information, including acreage, zoning and utility availability. Artwork is illustrative only.</p>
+      </form>
+    </div>
+  </section>`;
+
+  document.querySelectorAll("[data-req]").forEach(a => a.addEventListener("click", () => { const s = document.getElementById("q-req"); if(s) s.value = a.dataset.req; }));
+  CCG.render();
+})();
+</script>
+</body>
+</html>

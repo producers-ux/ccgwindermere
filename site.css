@@ -1,0 +1,77 @@
+/* Shared styles for CCG listing and tool pages. Matches the homepage design. */
+:root{
+  --white:#FFFFFF; --soft:#F7F6F3; --stone:#EFECE6;
+  --ink:#121212; --ink-2:#55524D; --muted:#8C877F; --hair:#E4E0D9;
+  --gold:#8C6A35;
+  --serif:'Inter Tight','Helvetica Neue',Arial,sans-serif;
+  --sans:'Inter','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+em,i,cite,address,var,dfn{font-style:normal}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.label{font:600 .68rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,3.6vw,3rem)}
+p{margin:0 0 1rem}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.hdr{display:flex;align-items:center;height:80px;gap:32px;white-space:nowrap}
+.brand{text-decoration:none;font:700 .86rem var(--serif);letter-spacing:.2em;text-transform:uppercase}
+nav.main{display:flex;gap:28px;margin-left:auto}
+nav.main a{text-decoration:none;font:400 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+nav.main a:hover,nav.main a.on{color:var(--gold)}
+.hdr-logo{height:38px;width:auto;border-left:1px solid var(--hair);padding-left:26px}
+
+.btn{display:inline-block;padding:16px 28px;font:600 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink);transition:.2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2b2b2b}
+.btn.added{background:var(--gold);border-color:var(--gold);color:#fff}
+.link{font:600 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;color:var(--ink)}
+.tag{display:inline-block;font:600 .58rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--hair);color:var(--ink-2)}
+.tag.live{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag.gold{border-color:var(--gold);color:var(--gold)}
+
+section.s{padding:100px 0}
+.soft{background:var(--soft)}
+
+/* parcel art for listings without photos */
+.parcel-art{position:relative;background:#E9E6DF;overflow:hidden}
+.parcel-art svg{position:absolute;inset:0;width:100%;height:100%}
+
+.f{margin-bottom:24px}
+.f>label{display:block;font:600 .6rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;border:0;border-bottom:1px solid var(--hair);background:transparent;font:400 1rem var(--sans);color:var(--ink);padding:9px 0;outline:none;border-radius:0}
+.f input:focus,.f select:focus,.f textarea:focus{border-bottom-color:var(--ink)}
+.ok{display:none;margin-top:12px;font-size:.9rem;color:var(--gold)}
+
+/* compare tray */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);color:#fff;display:none}
+.tray.show{display:block}
+.tray .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.tray .count{font:600 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.tray .names{flex:1;font-size:.86rem;color:#bdb8b0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray .btn{border-color:#fff;color:#fff;padding:12px 20px}
+.tray .btn:hover{background:#fff;color:var(--ink)}
+
+footer{background:var(--ink);color:#a9a49c;padding:60px 0 40px;font-size:.84rem}
+footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .brand{color:#fff}
+.legal{border-top:1px solid #2e2e2e;margin-top:36px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.74rem}
+
+@media (max-width:1080px){
+  .wrap{padding:0 24px}
+  nav.main a:not(.keep){display:none}
+  section.s{padding:72px 0}
+}
+@media (max-width:620px){
+  .hdr-logo{display:none}
+  .brand{font-size:.72rem;letter-spacing:.16em}
+  .tray .names{display:none}
+}

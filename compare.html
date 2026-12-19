@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Properties Side by Side | Commercial Capital Group</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Compare Coachella Valley commercial properties and land side by side: price, size, price per acre or square foot, zoning and utilities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.top{padding-top:80px;padding-bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
+.top h1{font-size:clamp(2.6rem,5vw,4.4rem);margin-top:18px}
+.top p{color:var(--ink-2);margin:0}
+.scroll{overflow-x:auto;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--hair);font-size:.92rem}
+th[scope=row]{font:600 .6rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);width:170px;padding-left:0;padding-top:17px}
+thead td{padding-top:26px;padding-bottom:20px}
+thead h3{font-size:1.35rem;margin:10px 0 4px}
+thead .sub{font-size:.84rem;color:var(--ink-2)}
+.colx{margin-top:12px;display:flex;gap:16px}
+td.best{background:#F3EEE5}
+.empty{padding:60px 0;color:var(--ink-2)}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:30px}
+.picks{border-top:1px solid var(--hair)}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.pick b{font:600 1.05rem var(--serif);letter-spacing:-.02em}
+.pick span{font-size:.84rem;color:var(--ink-2);display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.legend{font-size:.8rem;color:var(--muted);margin-top:16px}
+@media (max-width:1080px){.top,.adds,.send{grid-template-columns:1fr;gap:34px}}
+@media (max-width:620px){.row2,.row3{grid-template-columns:1fr;gap:0}}
+@media print{header,footer,.tray,.no-print{display:none!important}.scroll{overflow:visible}}
+</style>
+</head>
+<body data-no-tray="1">
+<header>
+  <div class="wrap hdr">
+    <a class="brand" href="preview.html">Commercial Capital Group</a>
+    <nav class="main">
+      <a href="preview.html#sectors">Expertise</a>
+      <a href="preview.html#featured">Listings</a>
+      <a class="keep on" href="compare.html">Compare</a>
+      <a href="preview.html#contact">Contact</a>
+    </nav>
+    <img class="hdr-logo" src="windermere-commercial-dark.png" alt="Windermere Commercial">
+  </div>
+</header>
+
+<main>
+  <div class="wrap top">
+    <div><div class="label">Buyer and Tenant Toolkit · Compare</div><h1>Compare properties side by side.</h1></div>
+    <p>Save CCG listings, add anything else you're considering, and see price, size, price per acre or square foot, zoning and utilities in one view. Your list stays in this browser until you send it to us.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="scroll"><div id="table"></div></div>
+    <p class="legend">Shaded cells mark the lowest price per acre or per square foot among the properties you're comparing. Figures you enter are yours to verify.</p>
+  </div>
+
+  <section class="s no-print">
+    <div class="wrap adds">
+      <div>
+        <div class="label">CCG Listings</div>
+        <h2 style="margin:16px 0 22px">Add our listings.</h2>
+        <div class="picks" id="picks"></div>
+      </div>
+      <div>
+        <div class="label">Anything Else</div>
+        <h2 style="margin:16px 0 22px">Add a property you're considering.</h2>
+        <form id="custom">
+          <div class="row2">
+            <div class="f"><label for="c-name">Property name or address</label><input id="c-name" name="name" required></div>
+            <div class="f"><label for="c-city">City</label><input id="c-city" name="city"></div>
+          </div>
+          <div class="row3">
+            <div class="f"><label for="c-type">Type</label><select id="c-type" name="type"><option>Land</option><option>Building</option></select></div>
+            <div class="f"><label for="c-price">Price ($)</label><input id="c-price" name="price" inputmode="numeric"></div>
+            <div class="f"><label for="c-acres">Acres</label><input id="c-acres" name="acres" inputmode="decimal"></div>
+          </div>
+          <div class="row3">
+            <div class="f"><label for="c-sqft">Building SF</label><input id="c-sqft" name="sqft" inputmode="numeric"></div>
+            <div class="f"><label for="c-zoning">Zoning</label><input id="c-zoning" name="zoning"></div>
+            <div class="f"><label for="c-power">Power</label><input id="c-power" name="power"></div>
+          </div>
+          <div class="row2">
+            <div class="f"><label for="c-water">Water</label><input id="c-water" name="water"></div>
+            <div class="f"><label for="c-notes">Your notes</label><input id="c-notes" name="notes"></div>
+          </div>
+          <button class="btn" type="submit">Add to comparison</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="s soft no-print">
+    <div class="wrap send">
+      <div>
+        <div class="label">Next Step</div>
+        <h2 style="margin:16px 0 18px">Send your comparison to Kate.</h2>
+        <p style="color:var(--ink-2)">We'll come back with our read on each site, what to verify, and whether there's something better on or off the market. You can also print or save this page as a PDF.</p>
+        <button class="link" onclick="window.print()">Print or save as PDF</button>
+      </div>
+      <form class="js-lead" data-source="Compare tool" data-extra="compareSummary">
+        <div class="row2">
+          <div class="f"><label for="s-name">Name</label><input id="s-name" name="name" required></div>
+          <div class="f"><label for="s-email">Email</label><input id="s-email" type="email" name="email" required></div>
+        </div>
+        <div class="f"><label for="s-msg">What you plan to do with the property</label><textarea id="s-msg" name="message" rows="3"></textarea></div>
+        <button class="btn btn-dark" type="submit">Send my comparison</button>
+        <div class="ok">Sent. We'll reply within one business day.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><a class="brand" href="preview.html">Commercial Capital Group</a><span>73-725 El Paseo Drive, Suite 23A, Palm Desert, CA 92260 · <a href="tel:+18442248326">1-844-CCG-TEAM</a></span></div>
+    <div class="legal"><span>© 2026 Commercial Capital Group. All rights reserved.</span><span>Kate Pawlicki Bourne · CA DRE #02452157 · WA Managing Broker #24012948</span></div>
+  </div>
+</footer>
+
+<script src="listings-data.js"></script>
+<script src="ccg-tools.js"></script>
+<script>
+const num = v => { const n = parseFloat(String(v ?? "").replace(/[$,\s]/g, "")); return isNaN(n) ? null : n; };
+
+function rows(){
+  const v = CCG.store.get();
+  const ours = v.ids.map(CCG.byId).filter(Boolean).map(l => ({key:"l:"+l.id, name:l.title, sub:l.city, ccg:true, status:l.status, page:l.page, type:l.type, price:l.price, acres:l.acres, sqft:l.sqft, zoning:l.zoning, access:l.access, power:l.power, water:l.water, sewer:l.sewer, notes:""}));
+  const theirs = v.custom.map(c => ({key:"c:"+c.id, name:c.name, sub:c.city || "", ccg:false, status:"Your entry", type:c.type, price:num(c.price), acres:num(c.acres), sqft:num(c.sqft), zoning:c.zoning, access:"", power:c.power, water:c.water, sewer:"", notes:c.notes}));
+  return ours.concat(theirs).slice(0, 4);
+}
+
+function draw(){
+  const R = rows(), t = CCG.tbd, m = CCG.money;
+  const el = document.getElementById("table");
+  if(!R.length){ el.innerHTML = `<div class="empty">Nothing saved yet. Add a CCG listing or a property you're considering below.</div>`; return picks(); }
+  R.forEach(r => { r.ppa = (r.price && r.acres) ? r.price / r.acres : null; r.pps = (r.price && r.sqft) ? r.price / r.sqft : null; });
+  const low = k => { const vals = R.map(r => r[k]).filter(x => x); return vals.length > 1 ? Math.min(...vals) : null; };
+  const lowA = low("ppa"), lowS = low("pps");
+  const line = (label, f, best) => `<tr><th scope="row">${label}</th>${R.map(r => `<td class="${best && best(r) ? "best" : ""}">${f(r)}</td>`).join("")}</tr>`;
+  el.innerHTML = `<table>
+    <thead><tr><th scope="row"></th>${R.map(r => `<td><span class="tag ${r.ccg ? "gold" : ""}">${r.ccg ? "CCG listing" : "Your entry"}</span><h3>${r.name}</h3><div class="sub">${r.sub}</div><div class="colx">${r.page ? `<a class="link" href="${r.page}">View</a>` : ""}<button class="link" data-remove="${r.key}">Remove</button></div></td>`).join("")}</tr></thead>
+    <tbody>
+      ${line("Status", r => r.status)}
+      ${line("Type", r => r.type || "")}
+      ${line("Price", r => m(r.price) || (r.ccg ? "To be announced" : ""))}
+      ${line("Acres", r => r.acres ? r.acres.toLocaleString() : "")}
+      ${line("Building SF", r => r.sqft ? r.sqft.toLocaleString() : "")}
+      ${line("Price per acre", r => r.ppa ? m(r.ppa) : "", r => r.ppa && r.ppa === lowA)}
+      ${line("Price per SF", r => r.pps ? m(r.pps) : "", r => r.pps && r.pps === lowS)}
+      ${line("Zoning", r => r.ccg ? t(r.zoning) : (r.zoning || ""))}
+      ${line("Access", r => r.ccg ? t(r.access) : "")}
+      ${line("Power", r => r.ccg ? t(r.power) : (r.power || ""))}
+      ${line("Water", r => r.ccg ? t(r.water) : (r.water || ""))}
+      ${line("Notes", r => r.notes || "")}
+    </tbody></table>`;
+  picks();
+}
+
+function picks(){
+  const v = CCG.store.get();
+  document.getElementById("picks").innerHTML = CCG.listings().map(l => `<div class="pick"><div><b>${l.title}</b><span>${l.subtitle} · ${l.status}</span></div><button class="btn" data-compare="${l.id}">${v.ids.includes(l.id) ? "Saved to compare" : "Add to compare"}</button></div>`).join("");
+  CCG.render();
+}
+
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-remove]"); if(!r) return;
+  const v = CCG.store.get(), [kind, id] = r.dataset.remove.split(/:(.+)/);
+  if(kind === "l") v.ids = v.ids.filter(x => x !== id); else v.custom = v.custom.filter(c => String(c.id) !== id);
+  CCG.store.set(v); draw();
+});
+document.addEventListener("click", e => { if(e.target.closest("[data-compare]")) setTimeout(draw, 0); });
+
+document.getElementById("custom").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = CCG.store.get();
+  if(v.ids.length + v.custom.length >= 4){ alert("You can compare up to four properties. Remove one to add another."); return; }
+  v.custom.push(Object.assign({id: Date.now()}, Object.fromEntries(new FormData(e.target).entries())));
+  CCG.store.set(v); e.target.reset(); draw();
+});
+
+window.compareSummary = () => ({ comparison: rows().map(r => [r.name, r.sub, r.status, r.type, CCG.money(r.price) || "", r.acres ? r.acres + " ac" : "", r.sqft ? r.sqft + " SF" : "", r.zoning || "", r.power || "", r.water || "", r.notes || ""].filter(Boolean).join(" | ")).join("\n") || "No properties saved" });
+
+draw();
+</script>
+</body>
+</html>

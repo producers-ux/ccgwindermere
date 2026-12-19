@@ -211,6 +211,36 @@ form.lead .ok{color:var(--ink)}
 }
 @media (max-width:620px){.eng{grid-template-columns:1fr}}
 
+
+/* featured listing */
+.featured{padding-bottom:40px}
+.fl{display:grid;grid-template-columns:1.3fr 1fr;border:1px solid var(--hair)}
+.fl-media{display:block;min-height:440px;position:relative}
+.fl-tag{position:absolute;left:22px;top:22px;z-index:2;background:var(--ink);color:#fff;padding:8px 12px;font:600 .6rem var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.fl-body{padding:48px;display:flex;flex-direction:column;justify-content:center}
+.fl-facts{margin:0 0 30px;border-top:1px solid var(--ink)}
+.fl-facts div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--hair);font-size:.95rem}
+.fl-facts dt{font:600 .62rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);align-self:center}
+.fl-facts dd{margin:0;font-weight:500}
+.fl-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.featured .line-form{border-bottom-color:var(--ink)}
+.featured .line-form input{color:var(--ink)}
+.featured .line-form input::placeholder{color:var(--muted)}
+.featured .line-form button{color:var(--ink)}
+.featured .ok{color:var(--gold)}
+.parcel-art{position:relative;background:#E9E6DF;overflow:hidden}
+.parcel-art svg{position:absolute;inset:0;width:100%;height:100%}
+.btn.added{background:var(--gold);border-color:var(--gold);color:#fff}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);color:#fff;display:none}
+.tray.show{display:block}
+.tray .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.tray .count{font:600 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.tray .names{flex:1;font-size:.86rem;color:#bdb8b0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray .btn{border-color:#fff;color:#fff;padding:12px 20px}
+.tray .btn:hover{background:#fff;color:var(--ink)}
+@media (max-width:1080px){.fl{grid-template-columns:1fr}.fl-media{min-height:0;aspect-ratio:4/3}.fl-body{padding:32px 24px}}
+@media (max-width:620px){.tray .names{display:none}}
+
 footer{background:var(--ink);color:#a9a49c;padding:90px 0 46px;font-size:.86rem}
 .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px}
 footer .brand b{color:#fff}
@@ -222,6 +252,7 @@ footer a:hover{color:#fff}
 .f-logo{height:52px;width:auto;margin-top:28px;opacity:.8}
 
 @media (max-width:1380px){.brand span{display:none}}
+@media (max-width:1440px){nav.main a:nth-child(5){display:none}}
 @media (max-width:1320px){nav.main a:nth-child(4){display:none}}
 @media (max-width:1200px){nav.main a:nth-child(2){display:none}}
 @media (max-width:1080px){
@@ -270,6 +301,7 @@ footer a:hover{color:#fff}
   <div class="wrap hdr">
     <a class="brand" href="#top"><b>Commercial Capital Group</b><span>Coachella Valley · Commercial Advisory</span></a>
     <nav class="main">
+      <a href="#featured">Listings</a>
       <a href="#sectors">Expertise</a>
       <a href="#capital">Capital</a>
       <a href="#toolkit">Toolkit</a>
@@ -307,6 +339,36 @@ footer a:hover{color:#fff}
     <div><strong>One team</strong><span>Property, business sales and capital, across four sectors</span></div>
   </div>
 </div>
+
+
+<section class="s featured" id="featured">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">Featured Listing</div><h2>160 acres in the<br>Coachella Valley.</h2></div>
+      <p>Our first land offering of 2027, vetted with the same six-step site report we run for buyers. Join the private list for maps, findings and pricing before it goes public.</p>
+    </div>
+    <div class="fl">
+      <a class="fl-media parcel-art" href="160-acres.html" aria-label="View the 160-acre listing"><span class="fl-tag">Coming January 2027</span></a>
+      <div class="fl-body">
+        <dl class="fl-facts">
+          <div><dt>Size</dt><dd>160 acres</dd></div>
+          <div><dt>Type</dt><dd>Land</dd></div>
+          <div><dt>Location</dt><dd>Coachella Valley, CA</dd></div>
+          <div><dt>Price</dt><dd>To be announced</dd></div>
+        </dl>
+        <div class="fl-ctas">
+          <a class="btn btn-dark" href="160-acres.html">View the property</a>
+          <button class="btn" data-compare="160-acres">Add to compare</button>
+        </div>
+        <form class="line-form js-lead" data-source="160 acres first look">
+          <input type="email" name="email" placeholder="Email for first access" required aria-label="Email address">
+          <button type="submit">Join private list</button>
+        </form>
+        <div class="ok">You're on the list. Details come to you first.</div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="s" id="sectors">
   <div class="wrap">
@@ -408,7 +470,7 @@ footer a:hover{color:#fff}
       <p>Most brokers send a stack of flyers. We send tools that get to a decision faster, show what a space really costs and catch the deal-killers before you fall for a building.</p>
     </div>
     <div class="tools">
-      <div class="tool"><div class="tool-top"><span class="n">01</span><span class="tag">Coming 2027</span></div><h4>Client shortlist portal</h4><p>A private link with your shortlist. Mark each space tour, maybe or pass, ask questions, and share it with your partners.</p><div class="why"><b>Why</b>Decisions in days, not weeks of email.</div></div>
+      <a class="tool" href="compare.html" style="text-decoration:none"><div class="tool-top"><span class="n">01</span><span class="tag live">Live</span></div><h4>Shortlist and compare</h4><p>Save our listings and any property you're weighing, then compare price, size, price per acre or SF, zoning and utilities side by side.</p><div class="why"><b>Why</b>Decisions in days, not weeks of email.</div></a>
       <div class="tool"><div class="tool-top"><span class="n">02</span><span class="tag">Coming 2027</span></div><h4>Historic building brief</h4><p>One page per property: architect, era, designation, Mills Act status and what you can and can't change.</p><div class="why"><b>Why</b>No surprises at design review.</div></div>
       <div class="tool"><div class="tool-top"><span class="n">03</span><span class="tag">Coming 2027</span></div><h4>Use-fit check</h4><p>Zoning, parking, power and permits checked against the business you plan to run there.</p><div class="why"><b>Why</b>Bad fits end before the LOI.</div></div>
       <div class="tool"><div class="tool-top"><span class="n">04</span><span class="tag">Coming 2027</span></div><h4>True cost comparison</h4><p>Rent plus NNN, improvements and timing side by side, plus buy versus lease.</p><div class="why"><b>Why</b>Compare total cost, not asking rent.</div></div>
@@ -440,22 +502,6 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="offer" id="land">
-  <div class="wrap offer-grid">
-    <div>
-      <div class="label">Private Offering · Coming Soon</div>
-      <h2>A new Coachella Valley land offering.</h2>
-      <p>Details, maps and pricing go to our private list before the listing goes public.</p>
-    </div>
-    <div>
-      <form class="line-form js-lead" data-source="Land offering first look">
-        <input type="email" name="email" placeholder="Email address" required aria-label="Email address">
-        <button type="submit">Request access</button>
-      </form>
-      <div class="ok">Thank you. You'll receive the details first.</div>
-    </div>
-  </div>
-</section>
 
 
 <section class="s outlook" id="outlook">
@@ -595,7 +641,7 @@ footer a:hover{color:#fff}
         <img class="f-logo" src="windermere-commercial-white.png" alt="Windermere Commercial">
       </div>
       <div><h5>Expertise</h5><a href="#sectors">Historic and cultural</a><a href="#sectors">Flex and industrial</a><a href="#sectors">Hospitality</a><a href="#sectors">Tech and infrastructure</a></div>
-      <div><h5>Explore</h5><a href="#capital">Business sales and capital</a><a href="#toolkit">Buyer and tenant toolkit</a><a href="#brand-to-space">Brand to space</a><a href="#outlook">2027 Outlook</a><a href="listings.html">Find space</a><a href="journal.html">Good Bones journal</a><a href="#kate">Kate Pawlicki Bourne</a></div>
+      <div><h5>Explore</h5><a href="160-acres.html">Featured: 160 acres</a><a href="compare.html">Compare properties</a><a href="#capital">Business sales and capital</a><a href="#toolkit">Buyer and tenant toolkit</a><a href="#brand-to-space">Brand to space</a><a href="#outlook">2027 Outlook</a><a href="listings.html">Find space</a><a href="journal.html">Good Bones journal</a><a href="#kate">Kate Pawlicki Bourne</a></div>
       <div><h5>Office</h5><p>73-725 El Paseo Drive, Suite 23A<br>Palm Desert, CA 92260</p><a href="tel:+18442248326">1-844-CCG-TEAM</a><a href="mailto:kate.ccgteam@gmail.com">kate.ccgteam@gmail.com</a></div>
     </div>
     <div class="legal">
@@ -605,32 +651,8 @@ footer a:hover{color:#fff}
   </div>
 </footer>
 
-<script>
-/* Leads email to Kate via FormSubmit. To also add them to the CCG list in Klaviyo,
-   fill in KLAVIYO_COMPANY_ID (public site key) and KLAVIYO_LIST_ID. */
-const LEAD_EMAIL="kate.ccgteam@gmail.com", KLAVIYO_COMPANY_ID="", KLAVIYO_LIST_ID="";
-async function toKlaviyo(email,source){
-  if(!KLAVIYO_COMPANY_ID||!KLAVIYO_LIST_ID) return;
-  try{await fetch("https://a.klaviyo.com/client/subscriptions/?company_id="+KLAVIYO_COMPANY_ID,{method:"POST",headers:{"Content-Type":"application/json",revision:"2024-10-15"},
-    body:JSON.stringify({data:{type:"subscription",attributes:{custom_source:source,profile:{data:{type:"profile",attributes:{email}}}},relationships:{list:{data:{type:"list",id:KLAVIYO_LIST_ID}}}}})});}catch(e){}
-}
-document.querySelectorAll(".js-lead").forEach(form=>{
-  form.addEventListener("submit",async e=>{
-    e.preventDefault();
-    const btn=form.querySelector("button[type=submit]");
-    const data=Object.fromEntries(new FormData(form).entries());
-    data._subject="New CCG lead: "+form.dataset.source+(data.interest?" ("+data.interest+")":"");
-    data.source=form.dataset.source; data._template="table"; data._captcha="false";
-    const label=btn.textContent; btn.disabled=true; btn.textContent="Sending";
-    let sent=false;
-    try{const r=await fetch("https://formsubmit.co/ajax/"+LEAD_EMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});sent=r.ok;}catch(err){}
-    toKlaviyo(data.email,form.dataset.source);
-    const ok=form.querySelector(".ok")||form.nextElementSibling;
-    if(sent){form.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);if(ok)ok.style.display="block";btn.textContent="Sent";}
-    else{const body=Object.entries(data).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n");
-      location.href="mailto:"+LEAD_EMAIL+"?subject="+encodeURIComponent(data._subject)+"&body="+encodeURIComponent(body);btn.disabled=false;btn.textContent=label;}
-  });
-});
-</script>
+<script src="listings-data.js"></script>
+<script src="ccg-tools.js"></script>
+<script>document.querySelectorAll(".fl-media").forEach(el=>el.insertAdjacentHTML("afterbegin",CCG.parcelSVG("f")));</script>
 </body>
 </html>
