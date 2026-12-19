@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Shortlist | Commercial Capital Group</title>
+<meta name="claude:search" content="A prototype commercial property survey. Clients review sample listings, mark tour, maybe or pass, and ask questions. An agent view shows the responses and adds listings.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f6;--card:#fff;--ink:#132430;--mut:#566874;--line:#d5dde1;--brand:#0f4c5c;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e171d;--card:#17232b;--ink:#e6eef2;--mut:#9db0bb;--line:#2c3d47;--brand:#6cc0d1;--on:#08202a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e171d;--card:#17232b;--ink:#e6eef2;--mut:#9db0bb;--line:#2c3d47;--brand:#6cc0d1;--on:#08202a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}
+h1{font-size:1.9rem;font-weight:800;margin:8px 0}h2{font-size:1.2rem;margin:0}p{margin:6px 0}.m{color:var(--mut)}
+nav,.row{display:flex;gap:8px;flex-wrap:wrap}
+button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 14px}
+input,textarea,select{width:100%;margin-bottom:8px}
+button{cursor:pointer;font-weight:600}button[aria-pressed=true],.go{background:var(--brand);color:var(--on);border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+article,form,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+article{border-top:6px solid var(--brand)}
+.price{font-size:1.5rem;font-weight:800;margin:4px 0}
+textarea{margin:10px 0 0;min-height:44px}
+</style></head><body><main>
+<p><a href="/">&larr; Back to 844ccgteam.com</a></p>
+<h1>Your Shortlist</h1>
+<p class="m">Your property shortlist for Palm Springs and the Coachella Valley. Windermere Commercial. 1-844-CCG-TEAM</p>
+<nav><button data-v="client">Client view</button><button data-v="agent">Agent view</button></nav>
+<div id="app"></div>
+</main><script>
+const sample=[
+{id:850,name:"850 N Palm Canyon Dr, Palm Springs",type:"Lease",price:"$4.25 / SF / month ($17,765 / month)",size:"4,180 SF",status:"Listing figures",note:"Mid-century building in the Uptown Design District, formerly Arthur Elrod\u2019s design studio. Storefront glass, high ceilings, skylights and private parking. Rent excludes utilities, property expenses and building services."},
+{id:707,name:"Former TRIO space, 707 N Palm Canyon Dr",type:"Lease",price:"$15,275 / month, modified net",size:"About 4,700 SF",status:"Confirm availability",note:"Restaurant space in the Turonnet Building, designed in 1962 by John Porter Clark and Albert Frey. Shared parking."},
+{id:745,name:"Turonnet Building, 707-745 N Palm Canyon Dr",type:"Sale",price:"$4,400,000",size:"8,830 SF",status:"Confirm availability",note:"The whole Clark and Frey building, with a bank and art gallery history. Check tenant occupancy and historic designation before relying on it."}];
+let S={list:sample,ans:{}};
+try{const x=JSON.parse(localStorage.getItem("ccg2"));if(x&&x.list)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem("ccg2",JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");
+function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);return e}
+const ans=id=>S.ans[id]||(S.ans[id]={pick:"",q:""});
+function summary(){return S.list.map(p=>{const a=S.ans[p.id]||{};return p.name+": "+(a.pick||"No answer")+(a.q?"\n  Question: "+a.q:"")}).join("\n")}
+function copyBox(label){const d=el("div","",{className:"box"}),b=el("button",label,{className:"go"}),t=el("textarea","",{readOnly:true,rows:7,hidden:true});
+b.onclick=()=>{t.value=summary();t.hidden=false;t.select();navigator.clipboard?.writeText(t.value).then(()=>b.textContent="Copied",()=>b.textContent="Select the text below to copy")};
+d.append(b,t);return d}
+function client(){
+app.append(el("p","Mark each property and add any questions. Then copy your picks and email them to kate.ccgteam@gmail.com.",{className:"m"}));
+S.list.forEach(p=>{const c=el("article"),r=el("div","",{className:"row"});
+c.append(el("h2",p.name),el("p",p.price,{className:"price"}),el("p",p.type+", "+p.size+". "+p.status+"."),el("p",p.note,{className:"m"}));
+["Want to tour","Maybe","Pass"].forEach(k=>{const b=el("button",k);const set=()=>b.setAttribute("aria-pressed",ans(p.id).pick===k);set();
+b.onclick=()=>{ans(p.id).pick=ans(p.id).pick===k?"":k;save();[...r.children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===ans(p.id).pick))};r.append(b)});
+const q=el("textarea","",{placeholder:"Question about this property",value:ans(p.id).q,ariaLabel:"Question about "+p.name});
+q.oninput=()=>{ans(p.id).q=q.value;save()};c.append(r,q);app.append(c)});
+app.append(copyBox("Copy my picks"))}
+function agent(){
+const n=k=>S.list.filter(p=>S.ans[p.id]?.pick===k).length;
+app.append(el("p",n("Want to tour")+" to tour, "+n("Maybe")+" maybe, "+n("Pass")+" passed. Shows answers entered on this device only."));
+S.list.forEach(p=>{const d=el("div","",{className:"box"}),a=S.ans[p.id]||{},x=el("button","Remove");
+x.onclick=()=>{S.list=S.list.filter(i=>i!==p);delete S.ans[p.id];save();render()};
+d.append(el("h2",p.name),el("p",(a.pick||"No answer yet")+(a.q?". Asked: "+a.q:"")),x);app.append(d)});
+app.append(copyBox("Copy response summary"));
+const f=el("form");f.append(el("h2","Add a listing"));
+const field=(name,label,req)=>{const i=el("input","",{name,placeholder:label,ariaLabel:label,required:!!req});f.append(i)};
+field("name","Property name or address",1);field("price","Rate or price",1);field("size","Size (SF)");field("note","Site read: location, zoning, power");
+const sel=(name,o)=>{const s=el("select","",{name,ariaLabel:name});o.forEach(v=>s.append(el("option",v)));f.append(s)};
+sel("type",["Lease","Sale"]);sel("status",["Listing figures","Broker confirmed","Needs a call"]);
+f.append(el("button","Add listing",{className:"go"}));
+f.onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f));o.id=Date.now();o.size=o.size||"Size not listed";S.list.push(o);save();render()};
+app.append(f)}
+function render(){const v=location.hash==="#agent"?"agent":"client";app.textContent="";
+document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));v==="agent"?agent():client()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;render()});
+onhashchange=render;render();
+</script></body></html>
