@@ -7,7 +7,7 @@
   --sans:'Inter','Helvetica Neue',Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 em,i,cite,address,var,dfn{font-style:normal}
 a{color:inherit}

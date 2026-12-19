@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:.005em}
 em,i,cite,address,var,dfn{font-style:normal}
 a{color:inherit}
@@ -241,6 +241,73 @@ form.lead .ok{color:var(--ink)}
 @media (max-width:1080px){.fl{grid-template-columns:1fr}.fl-media{min-height:0;aspect-ratio:4/3}.fl-body{padding:32px 24px}}
 @media (max-width:620px){.tray .names{display:none}}
 
+
+/* ---- black accents + motion ---- */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;border-top:1px solid #000;border-bottom:1px solid #000}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font:600 .78rem var(--serif);letter-spacing:.32em;text-transform:uppercase;padding:22px 0;white-space:nowrap}
+.ticker span i{font-style:normal;color:var(--gold);margin:0 34px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.figs-band{background:var(--ink);color:#fff}
+.figs-band .figs{border-bottom:0}
+.figs-band .figs div{border-left-color:#2c2c2c}
+.figs-band .figs strong{color:#fff}
+.figs-band .figs span{color:#a9a49c}
+.toolkit-dark{background:var(--ink);color:#fff}
+.toolkit-dark .head p{color:#a9a49c}
+.toolkit-dark h2{color:#fff}
+.toolkit-dark .tools{background:#2a2a2a;border-color:#2a2a2a}
+.toolkit-dark .tool{background:var(--ink);color:#fff;transition:background .3s}
+.toolkit-dark .tool:hover{background:#1c1c1c}
+.toolkit-dark .tool p{color:#a9a49c}
+.toolkit-dark .tool .why{color:#e8e4dc}
+.toolkit-dark .tag{border-color:#444;color:#a9a49c}
+.toolkit-dark .tag.live{background:var(--gold);border-color:var(--gold);color:#fff}
+header{transition:background .35s,border-color .35s}
+header.dark{background:rgba(18,18,18,.97);border-bottom-color:#000}
+header.dark .brand b{color:#fff}
+header.dark .brand span{color:#8c877f}
+header.dark nav.main a{color:#cfc9bf}
+header.dark nav.main a:hover{color:var(--gold)}
+header.dark .hdr-phone{color:#fff}
+header.dark .hdr-logo{border-left-color:#333;content:url(windermere-commercial-white.png)}
+.btn-dark{position:relative;overflow:hidden}
+.btn-dark:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn-dark:hover:after{transform:translateX(120%)}
+.hero-img img{animation:drift 24s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+.gallery figure{overflow:hidden}
+.gallery img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.05)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .ln:nth-child(2) span{animation-delay:.15s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.line-draw{position:relative}
+.line-draw:before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--gold);transition:width 1.4s ease}
+.line-draw.in:before{width:100%}
+@media (prefers-reduced-motion:reduce){.ticker-track,.hero-img img,.hero h1 .ln span{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+
+/* good bones */
+.gb{background:#fff}
+.gb-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:stretch}
+.gb-feature{position:relative;display:block;overflow:hidden;min-height:560px;background:var(--ink);text-decoration:none}
+.gb-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.gb-feature:hover img{transform:scale(1.05)}
+.gb-over{position:absolute;left:0;right:0;bottom:0;padding:120px 40px 38px;background:linear-gradient(transparent,rgba(10,10,10,.88));color:#fff}
+.gb-over h3{font-size:clamp(1.9rem,3vw,2.8rem);color:#fff;margin:14px 0 20px}
+.gb-over .link{color:#fff}
+.gb-list{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.gb-post{display:block;text-decoration:none;padding:30px 0;border-bottom:1px solid var(--hair)}
+.gb-post h4{font:600 1.45rem/1.2 var(--serif);letter-spacing:-.02em;margin:12px 0 10px}
+.gb-post p{font-size:.92rem;color:var(--ink-2);margin:0 0 16px}
+.gb-post:hover h4{color:var(--gold)}
+.gb-list .btn{margin-top:34px;align-self:flex-start}
+@media (max-width:1080px){.gb-grid{grid-template-columns:1fr;gap:36px}.gb-feature{min-height:0;aspect-ratio:4/3}.gb-over{padding:80px 24px 26px}}
+
 footer{background:var(--ink);color:#a9a49c;padding:90px 0 46px;font-size:.86rem}
 .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px}
 footer .brand b{color:#fff}
@@ -252,9 +319,9 @@ footer a:hover{color:#fff}
 .f-logo{height:52px;width:auto;margin-top:28px;opacity:.8}
 
 @media (max-width:1380px){.brand span{display:none}}
-@media (max-width:1440px){nav.main a:nth-child(5){display:none}}
-@media (max-width:1320px){nav.main a:nth-child(4){display:none}}
-@media (max-width:1200px){nav.main a:nth-child(2){display:none}}
+@media (max-width:1440px){nav.main a:nth-child(6){display:none}}
+@media (max-width:1320px){nav.main a:nth-child(5){display:none}}
+@media (max-width:1200px){nav.main a:nth-child(2),nav.main a:nth-child(3){display:none}}
 @media (max-width:1080px){
   nav.main{display:none}
   .hdr-phone{margin-left:auto}
@@ -303,9 +370,9 @@ footer a:hover{color:#fff}
     <nav class="main">
       <a href="#featured">Listings</a>
       <a href="#sectors">Expertise</a>
-      <a href="#capital">Capital</a>
       <a href="#toolkit">Toolkit</a>
-      <a href="#brand-to-space">Brand to Space</a>
+      <a href="#good-bones">Good Bones</a>
+      <a href="#capital">Capital</a>
       <a href="#el-paseo">El Paseo</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -318,7 +385,7 @@ footer a:hover{color:#fff}
 <section class="hero">
   <div class="hero-copy">
     <div class="label">Coachella Valley Commercial Real Estate</div>
-    <h1>Good bones.<br>Better data.</h1>
+    <h1><span class="ln"><span>Good bones.</span></span><span class="ln"><span>Better data.</span></span></h1>
     <p class="lede">Commercial real estate advisory for historic and cultural, flex and industrial, hospitality, and tech infrastructure assets across the Coachella Valley. From our office on El Paseo in Palm Desert.</p>
     <div class="hero-ctas">
       <a class="btn btn-dark" href="#contact">Request a consultation</a>
@@ -331,23 +398,24 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<div class="wrap">
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Historic and Cultural<i>/</i></span><span>Flex and Industrial<i>/</i></span><span>Hospitality<i>/</i></span><span>Tech and Infrastructure<i>/</i></span><span>Land<i>/</i></span><span>Business Sales<i>/</i></span><span>1031 Exchange<i>/</i></span><span>El Paseo, Palm Desert<i>/</i></span><span>Good Bones<i>/</i></span><span>Historic and Cultural<i>/</i></span><span>Flex and Industrial<i>/</i></span><span>Hospitality<i>/</i></span><span>Tech and Infrastructure<i>/</i></span><span>Land<i>/</i></span><span>Business Sales<i>/</i></span><span>1031 Exchange<i>/</i></span><span>El Paseo, Palm Desert<i>/</i></span><span>Good Bones<i>/</i></span></div></div>
+<div class="figs-band"><div class="wrap">
   <div class="figs">
     <div><strong>Two decades</strong><span>Enterprise deals and programs for Microsoft, Meta and Google</span></div>
     <div><strong>$1M+</strong><span>Single contracts negotiated</span></div>
     <div><strong>CA + WA</strong><span>Dual licensed, managing broker since 2023</span></div>
     <div><strong>One team</strong><span>Property, business sales and capital, across four sectors</span></div>
   </div>
-</div>
+</div></div>
 
 
 <section class="s featured" id="featured">
   <div class="wrap">
-    <div class="head">
+    <div class="head reveal">
       <div><div class="label">Featured Listing</div><h2>160 acres in the<br>Coachella Valley.</h2></div>
       <p>Our first land offering of 2027, vetted with the same six-step site report we run for buyers. Join the private list for maps, findings and pricing before it goes public.</p>
     </div>
-    <div class="fl">
+    <div class="fl reveal">
       <a class="fl-media parcel-art" href="160-acres.html" aria-label="View the 160-acre listing"><span class="fl-tag">Coming January 2027</span></a>
       <div class="fl-body">
         <dl class="fl-facts">
@@ -372,11 +440,11 @@ footer a:hover{color:#fff}
 
 <section class="s" id="sectors">
   <div class="wrap">
-    <div class="head">
+    <div class="head reveal">
       <div><div class="label">Expertise</div><h2>Four sectors.<br>One standard.</h2></div>
       <p>Every engagement starts with the same discipline: data on location, zoning, power and long-term value, then a clear plan, a tight timeline and a hard look at the numbers.</p>
     </div>
-    <div class="pillars">
+    <div class="pillars reveal line-draw">
       <div class="pillar">
         <div class="n">01</div>
         <h3>Historic and Cultural</h3>
@@ -408,11 +476,11 @@ footer a:hover{color:#fff}
 
 <section class="s" id="capital" style="padding-top:0">
   <div class="wrap">
-    <div class="head">
+    <div class="head reveal">
       <div><div class="label">Property · Capital · Brand</div><h2>One deal team.<br>Every side of the deal.</h2></div>
       <p>Most deals need more than a building. We bring the property, the business behind it and the financing conversation to the same table, so nothing stalls between advisors.</p>
     </div>
-    <div class="cap3">
+    <div class="cap3 reveal line-draw">
       <div class="capc">
         <div class="label">01 · Property</div>
         <h3>Commercial real estate</h3>
@@ -451,7 +519,7 @@ footer a:hover{color:#fff}
       <a class="btn" href="#contact">Discuss a brand placement</a>
     </div>
     <div>
-      <div class="gallery">
+      <div class="gallery reveal">
         <figure><img src="850-wellness-concept-neutral.jpg" alt="Wellness lounge concept rendering"><figcaption><span>Wellness lounge</span><span>Concept</span></figcaption></figure>
         <figure><img src="850-medspa-concept-neutral.jpg" alt="Apothecary retail concept rendering"><figcaption><span>Apothecary retail</span><span>Concept</span></figcaption></figure>
         <figure><img src="850-gallery-concept-neutral.jpg" alt="Fixture gallery concept rendering"><figcaption><span>Fixture gallery</span><span>Concept</span></figcaption></figure>
@@ -462,14 +530,35 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-
-<section class="s" id="toolkit">
+<section class="s gb" id="good-bones">
   <div class="wrap">
-    <div class="head">
+    <div class="head reveal">
+      <div><div class="label">Good Bones · The Journal</div><h2>Read the building first.</h2></div>
+      <p>Our series on the Coachella Valley's landmark and cultural buildings: who built them, why, and who they're right for now. Written by Kate, from two decades of reading brands and an art history eye.</p>
+    </div>
+    <div class="gb-grid reveal">
+      <a class="gb-feature" href="good-bones-why-i-read-buildings.html">
+        <img src="good-bones-hero.jpg" alt="Mid-century Palm Springs entry flanked by palms">
+        <div class="gb-over"><span class="label">From Kate</span><h3>Why I read buildings like paintings</h3><span class="link">Read the essay</span></div>
+      </a>
+      <div class="gb-list">
+        <a class="gb-post" href="good-bones-santa-fe-federal-savings.html"><span class="label">Read the Building</span><h4>Santa Fe Federal Savings, 1960</h4><p>How E. Stewart Williams' bank became a home for architecture and design, and what it teaches owners today.</p><span class="link">Read</span></a>
+        <a class="gb-post" href="good-bones-leasing-a-class-1-building.html"><span class="label">For Tenants</span><h4>Five things to know before leasing a Class 1 building in Palm Springs</h4><p>Design review, signage, building systems, timelines and the value of the story.</p><span class="link">Read</span></a>
+        <a class="btn btn-dark" href="journal.html">Explore the Good Bones journal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="s toolkit-dark" id="toolkit">
+  <div class="wrap">
+    <div class="head reveal">
       <div><div class="label">The CCG Toolkit</div><h2>Built for buyers<br>and tenants.</h2></div>
       <p>Most brokers send a stack of flyers. We send tools that get to a decision faster, show what a space really costs and catch the deal-killers before you fall for a building.</p>
     </div>
-    <div class="tools">
+    <div class="tools reveal">
       <a class="tool" href="compare.html" style="text-decoration:none"><div class="tool-top"><span class="n">01</span><span class="tag live">Live</span></div><h4>Shortlist and compare</h4><p>Mark your shortlist tour, maybe or pass, then compare price, size, price per acre or SF, zoning and utilities side by side.</p><div class="why"><b>Why</b>Decisions in days, not weeks of email.</div></a>
       <div class="tool"><div class="tool-top"><span class="n">02</span><span class="tag">Coming 2027</span></div><h4>Historic building brief</h4><p>One page per property: architect, era, designation, Mills Act status and what you can and can't change.</p><div class="why"><b>Why</b>No surprises at design review.</div></div>
       <div class="tool"><div class="tool-top"><span class="n">03</span><span class="tag">Coming 2027</span></div><h4>Use-fit check</h4><p>Zoning, parking, power and permits checked against the business you plan to run there.</p><div class="why"><b>Why</b>Bad fits end before the LOI.</div></div>
@@ -482,18 +571,18 @@ footer a:hover{color:#fff}
 
 <section class="s process" id="process">
   <div class="wrap">
-    <div class="head">
+    <div class="head reveal">
       <div><div class="label">How a Deal Runs</div><h2>Run like an<br>enterprise program.</h2></div>
       <p>Two decades of enterprise program management means every engagement has a plan, owners, milestones and a clear finish line.</p>
     </div>
-    <div class="steps5">
+    <div class="steps5 reveal">
       <div class="st"><div class="n">01</div><h4>Intake</h4><p>Your business, budget, timing and must-haves, in one conversation.</p></div>
       <div class="st"><div class="n">02</div><h4>Data read</h4><p>Every listing on and off market screened on location, zoning, power and cost.</p></div>
       <div class="st"><div class="n">03</div><h4>Shortlist</h4><p>Three to five real options with our read on each, and tours booked.</p></div>
       <div class="st"><div class="n">04</div><h4>LOI and negotiation</h4><p>Terms negotiated on total cost, with financing and timing lined up.</p></div>
       <div class="st"><div class="n">05</div><h4>Close and open</h4><p>Due diligence, signing and the handoff to build-out or operations.</p></div>
     </div>
-    <div class="eng">
+    <div class="eng reveal">
       <div class="eg"><div class="label">LOI negotiated</div><h4>Commercial building, Yucca Valley</h4><p>Letter of intent negotiated for a High Desert commercial property.</p></div>
       <div class="eg"><div class="label">Tenant representation</div><h4>Wellness operator, Palm Springs</h4><p>Med spa tenant toured and an LOI negotiated in the Uptown Design District.</p></div>
       <div class="eg"><div class="label">Land vetting</div><h4>Acreage, Coachella Valley</h4><p>Zoning, access, power and water vetted on a large land parcel.</p></div>
@@ -523,7 +612,7 @@ footer a:hover{color:#fff}
 
 <section class="s" id="el-paseo">
   <div class="wrap">
-    <div class="ep-grid">
+    <div class="ep-grid reveal">
       <div class="ep-left">
         <div class="label">Our Place on El Paseo</div>
         <h2>Windermere Commercial, Palm Desert.</h2>
@@ -557,7 +646,7 @@ footer a:hover{color:#fff}
     <div>
       <div class="label">Kate Pawlicki Bourne</div>
       <h2>Strategy first. Every deal.</h2>
-      <div class="attrs">
+      <div class="attrs reveal">
         <div class="attr"><div class="n">01</div><h4>Enterprise deal management</h4><p>Two decades running programs for Microsoft, Meta and Google, with multimillion-dollar budgets and P&amp;Ls.</p></div>
         <div class="attr"><div class="n">02</div><h4>Negotiation</h4><p>Contracts and SOWs with the major tech companies, including single deals over $1M.</p></div>
         <div class="attr"><div class="n">03</div><h4>Brand-to-space matching</h4><p>Luxury, lifestyle and wellness brands placed in spaces that fit how they sell.</p></div>
@@ -574,19 +663,7 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="s journal" id="journal">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="label">Journal · Good Bones</div><h2>Read the building first.</h2></div>
-      <p>Notes on the valley's architecture, its landmark buildings and what they're right for now.</p>
-    </div>
-    <div class="posts">
-      <a class="post" href="good-bones-santa-fe-federal-savings.html"><span class="label">Read the Building</span><h4>Santa Fe Federal Savings, 1960</h4><span class="link" style="align-self:flex-start">Read</span></a>
-      <a class="post" href="good-bones-leasing-a-class-1-building.html"><span class="label">For Tenants</span><h4>Five things to know before leasing a Class 1 building in Palm Springs</h4><span class="link" style="align-self:flex-start">Read</span></a>
-      <a class="post" href="good-bones-why-i-read-buildings.html"><span class="label">From Kate</span><h4>Why I read buildings like paintings</h4><span class="link" style="align-self:flex-start">Read</span></a>
-    </div>
-  </div>
-</section>
+
 
 <section class="s contact" id="contact">
   <div class="wrap contact-grid">
@@ -641,7 +718,7 @@ footer a:hover{color:#fff}
         <img class="f-logo" src="windermere-commercial-white.png" alt="Windermere Commercial">
       </div>
       <div><h5>Expertise</h5><a href="#sectors">Historic and cultural</a><a href="#sectors">Flex and industrial</a><a href="#sectors">Hospitality</a><a href="#sectors">Tech and infrastructure</a></div>
-      <div><h5>Explore</h5><a href="160-acres.html">Featured: 160 acres</a><a href="compare.html">Compare properties</a><a href="#capital">Business sales and capital</a><a href="#toolkit">Buyer and tenant toolkit</a><a href="#brand-to-space">Brand to space</a><a href="#outlook">2027 Outlook</a><a href="listings.html">Find space</a><a href="journal.html">Good Bones journal</a><a href="#kate">Kate Pawlicki Bourne</a></div>
+      <div><h5>Explore</h5><a href="160-acres.html">Featured: 160 acres</a><a href="compare.html">Compare properties</a><a href="#capital">Business sales and capital</a><a href="#toolkit">Buyer and tenant toolkit</a><a href="#brand-to-space">Brand to space</a><a href="#outlook">2027 Outlook</a><a href="listings.html">Find space</a><a href="#good-bones">Good Bones journal</a><a href="#kate">Kate Pawlicki Bourne</a></div>
       <div><h5>Office</h5><p>73-725 El Paseo Drive, Suite 23A<br>Palm Desert, CA 92260</p><a href="tel:+18442248326">1-844-CCG-TEAM</a><a href="mailto:kate.ccgteam@gmail.com">kate.ccgteam@gmail.com</a></div>
     </div>
     <div class="legal">
@@ -654,5 +731,16 @@ footer a:hover{color:#fff}
 <script src="listings-data.js"></script>
 <script src="ccg-tools.js"></script>
 <script>document.querySelectorAll(".fl-media").forEach(el=>el.insertAdjacentHTML("afterbegin",CCG.parcelSVG("f")));</script>
+<script>
+(function(){
+  var hdr=document.querySelector("header"), hero=document.querySelector(".hero");
+  function onScroll(){ hdr.classList.toggle("dark", window.scrollY > (hero ? hero.offsetHeight - 90 : 400)); }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in")}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
 </body>
 </html>
