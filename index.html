@@ -538,12 +538,13 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .brand.brand-row{flex-direction:row;align-items:center;gap:12px}.brand-txt{display:flex;flex-direction:column;line-height:1}.ccg-mark{display:block;flex:none}@media (max-width:700px){.brand-row .ccg-mark{width:30px;height:30px}}a:has(>.hdr-logo){flex:none}@media (max-width:1520px){.brand-txt span{display:none}}
 .hero-link{display:block;position:relative;height:100%;color:inherit;text-decoration:none}.corner.tl{background:rgba(11,11,11,.72);padding:7px 11px;text-shadow:none;letter-spacing:.08em}.hero-link .cap{transition:background .2s}.hero-link:hover .cap{background:#0B0B0B}.gallery figure a{display:block;color:inherit;text-decoration:none}.gallery figcaption span:last-child{white-space:nowrap}
 </style>
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
 
 <header>
   <div class="wrap hdr">
-    <a class="brand brand-row" href="#top"><img class="ccg-mark" src="ccg-mark.svg" alt="" width="38" height="38"><div class="brand-txt"><b>Commercial Capital Group</b><span>Coachella Valley · Commercial Advisory</span></div></a>
+    <a class="brand brand-row" href="/" aria-label="Commercial Capital Group home"><img class="ccg-mark" src="ccg-mark.svg" alt="" width="38" height="38"><div class="brand-txt"><b>Commercial Capital Group</b><span>Coachella Valley · Commercial Advisory</span></div></a>
     <nav class="main">
       <a href="#featured">Listings</a>
       <a href="#sectors">Expertise</a>
@@ -966,5 +967,6 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
   els.forEach(function(e){ io.observe(e); });
 })();
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

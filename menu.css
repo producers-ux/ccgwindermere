@@ -1,0 +1,29 @@
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid #3a3a3a;color:#fff;height:42px;padding:0 14px;gap:10px;align-items:center;font:600 .72rem Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.menu-btn i{display:flex;flex-direction:column;gap:4px}
+.menu-btn i b{display:block;width:18px;height:2px;background:#C4C5CA;transition:transform .2s,opacity .2s}
+body.menu-open .menu-btn i b:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open .menu-btn i b:nth-child(2){opacity:0}
+body.menu-open .menu-btn i b:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:flex}
+  header nav.main{display:none!important}
+  header .hdr-phone{display:none!important}
+  body.menu-open .mnav{display:block;position:fixed;left:0;right:0;top:var(--mnav-top,86px);bottom:0;overflow-y:auto;background:#0B0B0B;border-top:1px solid #2a2a2a;z-index:200;padding:8px 24px 40px}
+  .mnav a{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid #222;color:#fff;text-decoration:none;font:500 1.05rem Inter,Arial,sans-serif;letter-spacing:.02em}
+  .mnav a:after{content:"→";color:#9A9BA1}
+  .mnav a.mtool{color:#D6D1C8}
+  .mnav .mnav-label{display:block;margin:26px 0 4px;font:600 .68rem Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9A9BA1}
+  .mnav .mnav-call{display:block;margin-top:28px;text-align:center;background:#fff;color:#0B0B0B;border:0;padding:16px;font:600 .8rem Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+  .mnav .mnav-call:after{content:none}
+  .mnav .mnav-w{border:0;justify-content:flex-start;gap:12px;margin-top:22px;color:#C4C5CA;font-size:.85rem}
+  .mnav .mnav-w:after{content:none}
+  .mnav .mnav-w img{height:40px;width:auto}
+  body.menu-open{overflow:hidden}
+  header .hdr{gap:14px}
+}
+@media (max-width:440px){
+  .menu-btn{padding:0 10px;gap:8px;height:38px;font-size:.66rem;letter-spacing:.14em}
+  header .brand b,header .brand>span{font-size:.62rem!important;letter-spacing:.14em!important}
+  header .brand-row .ccg-mark{width:26px;height:26px}
+}
