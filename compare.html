@@ -54,6 +54,49 @@ td.best{background:#F3EEE5}
 .legend{font-size:.8rem;color:var(--muted);margin-top:16px}
 @media (max-width:1080px){.top,.adds,.send{grid-template-columns:1fr;gap:34px}}
 @media (max-width:620px){.row2,.row3{grid-template-columns:1fr;gap:0}}
+
+/* ===== black accents to match the homepage ===== */
+.hero-band{background:#0B0B0B;color:#fff;position:relative;overflow:hidden}
+.hero-band:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:88px 88px;pointer-events:none}
+.hero-band .top{position:relative;padding-top:90px;padding-bottom:70px}
+.hero-band h1{color:#fff}
+.hero-band p{color:#D6D1C8}
+.hero-band .label{color:#C4C5CA}
+.steps3{position:relative;display:flex;gap:0;border-top:1px solid #262626}
+.steps3 div{flex:1;padding:20px 24px 26px 0;color:#B5B0A7;font-size:.92rem}
+.steps3 div+div{padding-left:24px;border-left:1px solid #262626}
+.steps3 b{display:block;color:#fff;font:600 1rem var(--serif);margin-bottom:4px}
+.steps3 span{font:500 .72rem ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#C4C5CA}
+.table-wrap{margin-top:-1px}
+.scroll{border-top:0}
+thead td,thead th{background:#0B0B0B;color:#fff;border-bottom:1px solid #0B0B0B}
+thead h3{color:#fff}
+thead .sub{color:#B5B0A7}
+thead .link{color:#fff;border-bottom-color:#C4C5CA}
+thead .tag{border-color:#3a3a3a;color:#C4C5CA}
+thead .tag.gold{background:#C4C5CA;border-color:#C4C5CA;color:#0B0B0B}
+tbody tr:nth-child(even) td,tbody tr:nth-child(even) th{background:#F7F6F3}
+th[scope=row]{padding-left:18px}
+td.best{background:#0B0B0B!important;color:#fff;font-weight:600}
+td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#C4C5CA;margin-left:8px}
+.empty{padding:60px 18px;background:#F7F6F3}
+.picks{border-top:2px solid #0B0B0B}
+#custom{border:1px solid #0B0B0B;padding:30px}
+#custom .btn{background:#0B0B0B;color:#fff}
+#custom .btn:hover{background:#2b2b2b}
+.send-band{background:#0B0B0B!important;color:#fff}
+.send-band h2{color:#fff}
+.send-band p{color:#D6D1C8!important}
+.send-band .label{color:#C4C5CA}
+.send-band .link{color:#fff;border-bottom-color:#C4C5CA}
+.send-band .f>label{color:#A8A39A}
+.send-band .f input,.send-band .f textarea{color:#fff;border-bottom-color:#333}
+.send-band .btn-dark{background:#fff;color:#0B0B0B;border-color:#fff}
+.send-band .btn-dark:hover{background:#C4C5CA;border-color:#C4C5CA}
+.send-band .ok{color:#C4C5CA}
+.btn.added{background:#0B0B0B;border-color:#0B0B0B;color:#fff}
+@media (max-width:620px){.steps3{flex-direction:column}.steps3 div+div{padding-left:0;border-left:0;border-top:1px solid #262626}}
+
 @media print{header,footer,.tray,.no-print{display:none!important}.scroll{overflow:visible}}
 </style>
 </head>
@@ -73,14 +116,21 @@ td.best{background:#F3EEE5}
 </header>
 
 <main>
-  <div class="wrap top">
-    <div><div class="label">Buyer and Tenant Toolkit · Compare</div><h1>Compare properties side by side.</h1></div>
-    <p>Save CCG listings, add anything else you're considering, and see price, size, price per acre or square foot, zoning and utilities in one view. Your list stays in this browser until you send it to us.</p>
-  </div>
+  <section class="hero-band">
+    <div class="wrap top">
+      <div><div class="label">Buyer and Tenant Toolkit · Compare</div><h1>Compare properties side by side.</h1></div>
+      <p>Save CCG listings, add anything else you're considering, and see price, size, price per acre or square foot, zoning and utilities in one view. Your list stays in this browser until you send it to us.</p>
+    </div>
+    <div class="wrap"><div class="steps3">
+      <div><span>01</span><b>Save</b>Add our listings with one click.</div>
+      <div><span>02</span><b>Add your own</b>Enter any property you're weighing.</div>
+      <div><span>03</span><b>Send to Kate</b>Get our read on every site.</div>
+    </div></div>
+  </section>
 
-  <div class="wrap">
+  <div class="wrap table-wrap">
     <div class="scroll"><div id="table"></div></div>
-    <p class="legend">Shaded cells mark the lowest price per acre or per square foot among the properties you're comparing. Figures you enter are yours to verify.</p>
+    <p class="legend">Black cells mark the lowest price per acre or per square foot among the properties you're comparing. Figures you enter are yours to verify.</p>
   </div>
 
   <section class="s no-print">
@@ -118,7 +168,7 @@ td.best{background:#F3EEE5}
     </div>
   </section>
 
-  <section class="s soft no-print">
+  <section class="s send-band no-print">
     <div class="wrap send">
       <div>
         <div class="label">Next Step</div>
