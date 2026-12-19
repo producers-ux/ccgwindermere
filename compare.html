@@ -153,6 +153,16 @@ td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em
 .more a{color:#0B0B0B;font-weight:600}
 @media (max-width:1080px){.step-row{grid-template-columns:1fr;gap:26px}}
 
+
+.steps-sec{padding-bottom:10px!important}
+.compare-sec{padding-top:34px!important;padding-bottom:70px!important}
+.compare-sec h2{font-size:clamp(1.7rem,2.6vw,2.3rem)!important;margin:12px 0 18px!important}
+.empty{padding:20px 18px!important;font-size:.95rem}
+.compare-sec.is-empty .legend{display:none}
+.compare-sec.is-empty .scroll{border-top:2px solid #0B0B0B}
+.send-band{padding-top:70px!important;padding-bottom:70px!important}
+.send-band h2{font-size:clamp(1.7rem,2.6vw,2.3rem)!important}
+
 @media print{header,footer,.tray,.no-print{display:none!important}.scroll{overflow:visible}}
 </style>
 </head>
@@ -273,7 +283,7 @@ td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em
     </div>
   </section>
 
-  <section class="s compare-sec" id="your-comparison" style="padding-top:0">
+  <section class="s compare-sec" id="your-comparison">
   <div class="wrap"><div class="label stepno">Step 3</div><h2 style="margin:12px 0 26px">Your comparison.</h2></div>
   <div class="wrap table-wrap">
     <div class="scroll"><div id="table"></div></div>
@@ -325,6 +335,7 @@ function rows(){
 function draw(){
   const R = rows(), t = CCG.tbd, m = CCG.money;
   const el = document.getElementById("table");
+  document.getElementById("your-comparison").classList.toggle("is-empty", !R.length);
   if(!R.length){ el.innerHTML = `<div class="empty">Nothing saved yet. Use Step 1 or Step 2 above to add properties.</div>`; return picks(); }
   R.forEach(r => { r.ppa = (r.price && r.acres) ? r.price / r.acres : null; r.pps = (r.price && r.sqft) ? r.price / r.sqft : null; });
   const low = k => { const vals = R.map(r => r[k]).filter(x => x); return vals.length > 1 ? Math.min(...vals) : null; };
