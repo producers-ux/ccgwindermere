@@ -40,7 +40,7 @@
       </g>
       <path d="M0 540 L800 470" stroke="#121212" stroke-width="6"/>
       <path d="M0 540 L800 470" stroke="#fff" stroke-width="1.5" stroke-dasharray="10 10"/>
-      <polygon points="250,170 560,150 590,420 230,440" fill="rgba(140,106,53,.14)" stroke="#8C6A35" stroke-width="3"/>
+      <polygon points="250,170 560,150 590,420 230,440" fill="rgba(138,108,118,.14)" stroke="#8A6C76" stroke-width="3"/>
       <text x="410" y="300" text-anchor="middle" style="font:600 26px Inter Tight,Arial;fill:#121212;letter-spacing:2px">SUBJECT PARCEL</text>
       <text x="410" y="332" text-anchor="middle" style="font:500 13px Inter,Arial;fill:#55524D;letter-spacing:3px">ILLUSTRATIVE · NOT TO SCALE</text>
     </svg>`;

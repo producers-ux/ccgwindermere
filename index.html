@@ -13,7 +13,7 @@
 :root{
   --white:#FFFFFF; --soft:#F7F6F3; --stone:#EFECE6;
   --ink:#121212; --ink-2:#55524D; --muted:#8C877F; --hair:#E4E0D9;
-  --gold:#8C6A35;
+  --gold:#8A6C76;--silver:#C4C5CA;--silver-dk:#9A9BA1;
   --serif:'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   --sans:'Inter', 'Helvetica Neue', Arial, sans-serif;
 }
@@ -412,10 +412,30 @@ a.mark-cell:hover .mk{color:#fff}
 .formats span:not(.mono){border:1px solid var(--line-d);padding:9px 14px;font-size:.82rem;color:#e8e4dc}
 @media (max-width:1080px){.marks,.topics{grid-template-columns:repeat(2,1fr)}.press-feat{grid-template-columns:1fr}}
 
+
+/* ===== Prada palette: mauve on light, brushed silver on black ===== */
+.ticker{background:linear-gradient(90deg,#B9BABF,#E4E5E8 45%,#B9BABF);border-color:#B9BABF}
+.ticker span{color:var(--black)}
+.ticker span i{color:#8A6C76}
+.hero .label,.dk .label,.gb-over .label,.pf .label,.report .label,.offer .label{color:var(--silver)}
+.hero .link,.dk .link,.pf .link,.gb-over .link{border-bottom-color:var(--silver)}
+.hero .btn-dark:hover,.dk .btn-dark:hover{background:var(--silver);border-color:var(--silver);color:var(--black)}
+.dk .tag.live,.toolkit-dark .tag.live{background:var(--silver);border-color:var(--silver);color:var(--black)}
+.dk .chips input:checked+label{background:var(--silver);border-color:var(--silver);color:var(--black)}
+.dk .f input:focus,.dk .f textarea:focus,.dk .f select:focus{border-bottom-color:var(--silver)}
+.dk .report{box-shadow:30px 30px 0 var(--silver-dk)}
+.dk .report .label{color:#8A6C76}
+.formats .mono,.dk .secno{color:var(--silver-dk)}
+.toolkit-dark .tool .n,.toolkit-dark .why b{color:var(--silver)}
+header nav.main a:hover{color:var(--silver)!important}
+.dk form.lead .ok{color:var(--silver)}
+.pf:hover h4{color:var(--silver)}
+.line-draw:before{background:#8A6C76}
+
 footer{background:var(--ink);color:#a9a49c;padding:90px 0 46px;font-size:.86rem}
 .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px}
 footer .brand b{color:#fff}
-footer h5{font:500 .62rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+footer h5{font:500 .62rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--silver);margin:0 0 18px}
 footer a{text-decoration:none;display:block;margin-bottom:9px}
 footer a:hover{color:#fff}
 .f-tag{font:600 1.7rem var(--serif);letter-spacing:-.02em;color:#fff;margin:26px 0 0}
