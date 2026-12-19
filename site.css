@@ -82,3 +82,15 @@ header .brand{color:#fff}
 header nav.main a{color:#cfc9bf}
 header nav.main a:hover,header nav.main a.on{color:var(--gold)}
 header .hdr-logo{border-left-color:#2a2a2a;height:48px}
+
+/* readability pass */
+:root{--ink-2:#3D3A36;--muted:#6A655E;--gold:#7A5C67}
+body{font-size:17px}
+.label{font-size:.76rem;letter-spacing:.16em}
+nav.main a{font-size:.8rem;letter-spacing:.12em}
+.btn{font-size:.78rem;letter-spacing:.12em}
+.link{font-size:.76rem;letter-spacing:.14em}
+.tag{font-size:.66rem;letter-spacing:.1em}
+.f>label{font-size:.72rem;letter-spacing:.14em}
+footer{font-size:.92rem;color:#C2BDB4}
+.legal{font-size:.82rem}
