@@ -8,7 +8,7 @@
 <meta name="description" content="Commercial real estate advisory across the Coachella Valley: historic and cultural, flex and industrial, hospitality, and tech infrastructure. Windermere Commercial on El Paseo, Palm Desert.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --white:#FFFFFF; --soft:#F7F6F3; --stone:#EFECE6;
@@ -270,7 +270,7 @@ header.dark .brand span{color:#8c877f}
 header.dark nav.main a{color:#cfc9bf}
 header.dark nav.main a:hover{color:var(--gold)}
 header.dark .hdr-phone{color:#fff}
-header.dark .hdr-logo{border-left-color:#333;content:url(windermere-commercial-white.png)}
+header.dark .hdr-logo{border-left-color:#333}
 .btn-dark{position:relative;overflow:hidden}
 .btn-dark:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
 .btn-dark:hover:after{transform:translateX(120%)}
@@ -307,6 +307,86 @@ header.dark .hdr-logo{border-left-color:#333;content:url(windermere-commercial-w
 .gb-post:hover h4{color:var(--gold)}
 .gb-list .btn{margin-top:34px;align-self:flex-start}
 @media (max-width:1080px){.gb-grid{grid-template-columns:1fr;gap:36px}.gb-feature{min-height:0;aspect-ratio:4/3}.gb-over{padding:80px 24px 26px}}
+
+
+/* ===== tech x luxury: black system ===== */
+:root{--mono:'IBM Plex Mono',ui-monospace,monospace;--black:#0B0B0B;--char:#151515;--line-d:#262626;--text-d:#B9B3A9}
+.mono{font:500 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+/* header always black */
+header{background:rgba(11,11,11,.96)!important;border-bottom-color:#1f1f1f!important}
+header .brand b{color:#fff}
+header .brand span{color:#77726a}
+header nav.main a{color:#cfc9bf}
+header nav.main a:hover{color:var(--gold)}
+header .hdr-phone{color:#fff}
+header .hdr-logo{border-left-color:#2a2a2a;height:48px}
+/* hero black with tech grid */
+.hero{background:var(--black);color:#fff;position:relative}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:88px 88px;mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 60%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 60%)}
+.hero-copy{position:relative;z-index:1}
+.hero h1{color:#fff}
+.hero .lede{color:var(--text-d)}
+.hero .btn-dark{background:#fff;color:var(--black);border-color:#fff}
+.hero .btn-dark:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.hero .link{color:#fff}
+.readout{display:flex;gap:28px;flex-wrap:wrap;margin-top:56px;padding-top:22px;border-top:1px solid var(--line-d);color:#8d877e}
+.readout b{color:#fff;font-weight:500}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:9px;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite;vertical-align:1px}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hero-img{border-left:1px solid var(--line-d)}
+.hero-img:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+.corner{position:absolute;z-index:2;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.corner.tl{top:34px;left:36px}.corner.tr{top:34px;right:36px;text-align:right}
+.cap{background:rgba(11,11,11,.85)!important;color:#d9d3c9!important;font-family:var(--mono)!important}
+.ticker{background:var(--gold);border-color:var(--gold)}
+.ticker span{color:var(--black)}
+.ticker span i{color:#fff}
+.figs-band{background:var(--black)}
+/* reusable dark section */
+.dk{background:var(--black)!important;color:#fff}
+.dk h2,.dk h3,.dk h4{color:#fff}
+.dk .head p,.dk p{color:var(--text-d)}
+.dk .label{color:var(--gold)}
+.dk .cap3,.dk .pillars{border-top-color:#fff}
+.dk .capc{border-right-color:var(--line-d)}
+.dk .capc ul,.dk .capc li{border-color:var(--line-d)}
+.dk .capc li{color:#e8e4dc}
+.dk .tag{border-color:#3a3a3a;color:#a9a49c}
+.dk .tag.live{background:var(--gold);border-color:var(--gold);color:#fff}
+.dk .disc{color:#77726a}
+.dk .line-form{border-bottom-color:#fff}
+.dk .line-form input{color:#fff}
+.dk .line-form input::placeholder{color:#77726a}
+.dk .line-form button{color:#fff}
+.dk .report{background:#fff;color:var(--black);box-shadow:30px 30px 0 var(--gold)}
+.dk .report h3{color:var(--black)}
+.dk .report span{color:var(--ink-2);border-top-color:var(--hair)}
+.dk .outlook ul,.dk ul{color:var(--text-d)}
+.dk .direct{border-top-color:var(--line-d)}
+.dk .direct a{border-bottom-color:var(--line-d);color:#fff}
+.dk .f>label{color:#77726a}
+.dk .f input,.dk .f select,.dk .f textarea{color:#fff;border-bottom-color:#333}
+.dk .f select option{color:var(--ink)}
+.dk .f input:focus,.dk .f textarea:focus,.dk .f select:focus{border-bottom-color:var(--gold)}
+.dk .chips label{border-color:#333;color:#cfc9bf}
+.dk .chips input:checked+label{background:var(--gold);border-color:var(--gold);color:#fff}
+.dk .btn-dark{background:#fff;color:var(--black);border-color:#fff}
+.dk .btn-dark:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.dk .fine{color:#77726a}
+.dk form.lead .ok{color:var(--gold)}
+.dk .link{color:#fff}
+/* section index numbers: tech detail */
+.secno{display:block;font:500 .64rem var(--mono);letter-spacing:.14em;color:var(--muted);margin-bottom:14px}
+.dk .secno{color:#5d5952}
+/* black hairline frames on light sections */
+.pillars{border-top-width:2px}
+.fl{border-color:var(--ink)}
+.ep-grid{border-color:var(--ink)}
+.ep-right{background:var(--black)!important;color:#fff}
+.ep-right .addr{color:#fff}
+.ep-right dt{color:#77726a}
+.ep-right dd,.ep-right dd a{color:#fff}
+
 
 footer{background:var(--ink);color:#a9a49c;padding:90px 0 46px;font-size:.86rem}
 .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px}
@@ -377,7 +457,7 @@ footer a:hover{color:#fff}
       <a href="#contact">Contact</a>
     </nav>
     <a class="hdr-phone" href="tel:+18442248326">1-844-CCG-TEAM</a>
-    <a href="https://windermeresoutherncalifornia.com/commercial" target="_blank" rel="noopener" aria-label="Windermere Commercial team page" style="display:flex"><img class="hdr-logo" src="windermere-commercial-dark.png" alt="Windermere Commercial"></a>
+    <a href="https://windermeresoutherncalifornia.com/commercial" target="_blank" rel="noopener" aria-label="Windermere Commercial team page" style="display:flex"><img class="hdr-logo" src="windermere-commercial-white.png" alt="Windermere Commercial"></a>
   </div>
 </header>
 
@@ -391,10 +471,12 @@ footer a:hover{color:#fff}
       <a class="btn btn-dark" href="#contact">Request a consultation</a>
       <a class="link" href="#sectors">Our expertise</a>
     </div>
+    <div class="readout mono"><span><span class="pulse"></span><b>160 AC</b> land offering · Jan 2027</span><span><b>4</b> sectors</span><span><b>CA + WA</b> licensed</span></div>
   </div>
   <div class="hero-img">
     <img src="850-engineering-concept-neutral.jpg" alt="Light-filled showroom interior with leather lounge chairs, an AI concept rendering">
     <span class="cap">Brand-to-space concept · AI rendering</span>
+    <span class="corner tl mono">33.72°N 116.37°W</span><span class="corner tr mono">El Paseo · Palm Desert</span>
   </div>
 </section>
 
@@ -412,7 +494,7 @@ footer a:hover{color:#fff}
 <section class="s featured" id="featured">
   <div class="wrap">
     <div class="head reveal">
-      <div><div class="label">Featured Listing</div><h2>160 acres in the<br>Coachella Valley.</h2></div>
+      <div><span class="secno">01 / 08</span><div class="label">Featured Listing</div><h2>160 acres in the<br>Coachella Valley.</h2></div>
       <p>Our first land offering of 2027, vetted with the same six-step site report we run for buyers. Join the private list for maps, findings and pricing before it goes public.</p>
     </div>
     <div class="fl reveal">
@@ -441,7 +523,7 @@ footer a:hover{color:#fff}
 <section class="s" id="sectors">
   <div class="wrap">
     <div class="head reveal">
-      <div><div class="label">Expertise</div><h2>Four sectors.<br>One standard.</h2></div>
+      <div><span class="secno">02 / 08</span><div class="label">Expertise</div><h2>Four sectors.<br>One standard.</h2></div>
       <p>Every engagement starts with the same discipline: data on location, zoning, power and long-term value, then a clear plan, a tight timeline and a hard look at the numbers.</p>
     </div>
     <div class="pillars reveal line-draw">
@@ -474,10 +556,10 @@ footer a:hover{color:#fff}
 </section>
 
 
-<section class="s" id="capital" style="padding-top:0">
+<section class="s dk" id="capital">
   <div class="wrap">
     <div class="head reveal">
-      <div><div class="label">Property · Capital · Brand</div><h2>One deal team.<br>Every side of the deal.</h2></div>
+      <div><span class="secno">03 / 08</span><div class="label">Property · Capital · Brand</div><h2>One deal team.<br>Every side of the deal.</h2></div>
       <p>Most deals need more than a building. We bring the property, the business behind it and the financing conversation to the same table, so nothing stalls between advisors.</p>
     </div>
     <div class="cap3 reveal line-draw">
@@ -507,7 +589,7 @@ footer a:hover{color:#fff}
 <section class="s bts" id="brand-to-space">
   <div class="wrap bts-grid">
     <div class="bts-copy">
-      <div class="label">Brand to Space</div>
+      <span class="secno">04 / 08</span><div class="label">Brand to Space</div>
       <h2>We know luxury brand-to-space matching.</h2>
       <p>The right address does half the selling. We match luxury, lifestyle and wellness brands with spaces whose architecture, location and audience fit how they operate and grow, from El Paseo storefronts to landmark buildings in Palm Springs.</p>
       <div class="bts-steps">
@@ -533,7 +615,7 @@ footer a:hover{color:#fff}
 <section class="s gb" id="good-bones">
   <div class="wrap">
     <div class="head reveal">
-      <div><div class="label">Good Bones · The Journal</div><h2>Read the building first.</h2></div>
+      <div><span class="secno">05 / 08</span><div class="label">Good Bones · The Journal</div><h2>Read the building first.</h2></div>
       <p>Our series on the Coachella Valley's landmark and cultural buildings: who built them, why, and who they're right for now. Written by Kate, from two decades of reading brands and an art history eye.</p>
     </div>
     <div class="gb-grid reveal">
@@ -552,10 +634,10 @@ footer a:hover{color:#fff}
 
 
 
-<section class="s toolkit-dark" id="toolkit">
+<section class="s toolkit-dark dk" id="toolkit">
   <div class="wrap">
     <div class="head reveal">
-      <div><div class="label">The CCG Toolkit</div><h2>Built for buyers<br>and tenants.</h2></div>
+      <div><span class="secno">06 / 08</span><div class="label">The CCG Toolkit</div><h2>Built for buyers<br>and tenants.</h2></div>
       <p>Most brokers send a stack of flyers. We send tools that get to a decision faster, show what a space really costs and catch the deal-killers before you fall for a building.</p>
     </div>
     <div class="tools reveal">
@@ -572,7 +654,7 @@ footer a:hover{color:#fff}
 <section class="s process" id="process">
   <div class="wrap">
     <div class="head reveal">
-      <div><div class="label">How a Deal Runs</div><h2>Run like an<br>enterprise program.</h2></div>
+      <div><span class="secno">07 / 08</span><div class="label">How a Deal Runs</div><h2>Run like an<br>enterprise program.</h2></div>
       <p>Two decades of enterprise program management means every engagement has a plan, owners, milestones and a clear finish line.</p>
     </div>
     <div class="steps5 reveal">
@@ -593,11 +675,11 @@ footer a:hover{color:#fff}
 
 
 
-<section class="s outlook" id="outlook">
+<section class="s outlook dk" id="outlook">
   <div class="wrap outlook-grid">
     <div class="report"><div class="label">Commercial Capital Group</div><h3>Coachella Valley Commercial Outlook 2027</h3><span>Historic · Flex · Hospitality · Tech Infrastructure</span></div>
     <div>
-      <div class="label">Market Outlook</div>
+      <span class="secno">08 / 08</span><div class="label">Market Outlook</div>
       <h2 style="margin:22px 0 26px">Where the valley is headed in 2027.</h2>
       <p>Our read on the Coachella Valley commercial market across all four sectors, released with our February commercial open house on El Paseo.</p>
       <ul><li>Lease and sale trends by city and sector</li><li>Land, power and infrastructure to watch</li><li>Where luxury and lifestyle brands are moving</li></ul>
@@ -626,7 +708,7 @@ footer a:hover{color:#fff}
           <dt>Email</dt><dd><a href="mailto:kate.ccgteam@gmail.com">kate.ccgteam@gmail.com</a></dd>
           <dt>Visits</dt><dd>By appointment</dd>
         </dl>
-        <a href="https://windermeresoutherncalifornia.com/commercial" target="_blank" rel="noopener" aria-label="Windermere Commercial team page"><img class="ep-logo" src="windermere-commercial-dark.png" alt="Windermere Commercial"></a>
+        <a href="https://windermeresoutherncalifornia.com/commercial" target="_blank" rel="noopener" aria-label="Windermere Commercial team page"><img class="ep-logo" src="windermere-commercial-white.png" alt="Windermere Commercial"></a>
       </div>
     </div>
   </div>
@@ -665,7 +747,7 @@ footer a:hover{color:#fff}
 
 
 
-<section class="s contact" id="contact">
+<section class="s contact dk" id="contact">
   <div class="wrap contact-grid">
     <div>
       <div class="label">Contact</div>

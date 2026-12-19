@@ -75,3 +75,10 @@ footer .brand{color:#fff}
   .brand{font-size:.72rem;letter-spacing:.16em}
   .tray .names{display:none}
 }
+
+/* black header to match the homepage */
+header{background:rgba(11,11,11,.96);border-bottom-color:#1f1f1f}
+header .brand{color:#fff}
+header nav.main a{color:#cfc9bf}
+header nav.main a:hover,header nav.main a.on{color:var(--gold)}
+header .hdr-logo{border-left-color:#2a2a2a;height:48px}
