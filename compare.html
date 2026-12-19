@@ -142,6 +142,17 @@ td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em
 @media (max-width:820px){.demo-tabs{grid-template-columns:repeat(2,1fr)}.demo-tabs button:nth-child(2){border-right:0}.demo-stage{height:380px}.scene{padding:24px 20px}.m-card{flex-direction:column;align-items:flex-start;gap:12px}}
 @media (prefers-reduced-motion:reduce){.scene{transition:none}.cursor{display:none}}
 
+
+.steps-sec{padding-top:80px;padding-bottom:40px}
+.step-row{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;padding:44px 0;border-top:1px solid #0B0B0B;align-items:start}
+.step-row:first-child{padding-top:0;border-top:0}
+.step-head h2{font-size:clamp(1.7rem,2.6vw,2.3rem);margin:12px 0 12px}
+.step-head .hint{margin:0}
+.step-body .picks{border-top:2px solid #0B0B0B}
+.more{font-size:.92rem;color:var(--ink-2);margin:16px 0 0}
+.more a{color:#0B0B0B;font-weight:600}
+@media (max-width:1080px){.step-row{grid-template-columns:1fr;gap:26px}}
+
 @media print{header,footer,.tray,.no-print{display:none!important}.scroll{overflow:visible}}
 </style>
 </head>
@@ -216,19 +227,27 @@ td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em
   </section>
 
   
-  <section class="s no-print">
-    <div class="wrap adds">
-      <div>
-        <div class="label stepno">Step 1 · CCG Listings</div>
-        <h2 style="margin:16px 0 12px">Add our listings.</h2>
-        <p class="hint">Click Add to compare. It shows up in Step 3 below.</p>
-        <div class="picks" id="picks"></div>
+  <section class="s no-print steps-sec">
+    <div class="wrap">
+      <div class="step-row">
+        <div class="step-head">
+          <div class="label stepno">Step 1 · CCG Listings</div>
+          <h2>Add our listings.</h2>
+          <p class="hint">Click Add to compare. It shows up in Step 3 below.</p>
+        </div>
+        <div class="step-body">
+          <div class="picks" id="picks"></div>
+          <p class="more">More CCG listings are coming in 2027. <a href="index.html#featured">Join the private list</a> to see them first.</p>
+        </div>
       </div>
-      <div>
-        <div class="label stepno">Step 2 · Anything Else</div>
-        <h2 style="margin:16px 0 12px">Add a property you're considering.</h2>
-        <p class="hint">Saw a site on LoopNet, Crexi or a sign? Fill in what you know. Only the name is required; price and size give you price per acre.</p>
-        <form id="custom">
+      <div class="step-row">
+        <div class="step-head">
+          <div class="label stepno">Step 2 · Anything Else</div>
+          <h2>Add a property you're considering.</h2>
+          <p class="hint">Saw a site on LoopNet, Crexi or a sign? Fill in what you know. Only the name is required; price and size give you price per acre.</p>
+        </div>
+        <div class="step-body">
+          <form id="custom">
           <div class="row2">
             <div class="f"><label for="c-name">Property name or address</label><input id="c-name" placeholder="e.g. 45-100 Industrial Pl" name="name" required></div>
             <div class="f"><label for="c-city">City</label><input id="c-city" placeholder="e.g. Indio" name="city"></div>
@@ -249,6 +268,7 @@ td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em
           </div>
           <button class="btn" type="submit">Add to comparison</button>
         </form>
+        </div>
       </div>
     </div>
   </section>
