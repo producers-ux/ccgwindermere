@@ -94,3 +94,6 @@ nav.main a{font-size:.8rem;letter-spacing:.12em}
 .f>label{font-size:.72rem;letter-spacing:.14em}
 footer{font-size:.92rem;color:#C2BDB4}
 .legal{font-size:.82rem}
+
+.brand.brand-row{display:inline-flex;align-items:center;gap:11px}.ccg-mark{display:block;flex:none}
+@media (max-width:700px){.brand-row .ccg-mark{width:28px;height:28px}}
