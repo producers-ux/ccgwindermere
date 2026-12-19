@@ -1,31 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Shortlist | Commercial Capital Group</title>
-<meta name="claude:search" content="A prototype commercial property survey. Clients review sample listings, mark tour, maybe or pass, and ask questions. An agent view shows the responses and adds listings.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<meta name="description" content="Your private property shortlist from Commercial Capital Group. Mark each property tour, maybe or pass, ask questions and send your picks to Kate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{--bg:#f3f5f6;--card:#fff;--ink:#132430;--mut:#566874;--line:#d5dde1;--brand:#0f4c5c;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e171d;--card:#17232b;--ink:#e6eef2;--mut:#9db0bb;--line:#2c3d47;--brand:#6cc0d1;--on:#08202a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e171d;--card:#17232b;--ink:#e6eef2;--mut:#9db0bb;--line:#2c3d47;--brand:#6cc0d1;--on:#08202a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
-main{max-width:680px;margin:auto;padding:16px}
-h1{font-size:1.9rem;font-weight:800;margin:8px 0}h2{font-size:1.2rem;margin:0}p{margin:6px 0}.m{color:var(--mut)}
-nav,.row{display:flex;gap:8px;flex-wrap:wrap}
-button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 14px}
-input,textarea,select{width:100%;margin-bottom:8px}
-button{cursor:pointer;font-weight:600}button[aria-pressed=true],.go{background:var(--brand);color:var(--on);border-color:var(--brand)}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-article,form,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
-article{border-top:6px solid var(--brand)}
-.price{font-size:1.5rem;font-weight:800;margin:4px 0}
-textarea{margin:10px 0 0;min-height:44px}
-</style></head><body><main>
-<p><a href="/">&larr; Back to 844ccgteam.com</a></p>
-<h1>Your Shortlist</h1>
-<p class="m">Your property shortlist for Palm Springs and the Coachella Valley. Windermere Commercial. 1-844-CCG-TEAM</p>
-<nav><button data-v="client">Client view</button><button data-v="agent">Agent view</button></nav>
-<div id="app"></div>
+.top{padding-top:80px;padding-bottom:40px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
+.top h1{font-size:clamp(2.6rem,5vw,4.4rem);margin-top:18px}
+.top p{color:var(--ink-2);margin:0}
+#app{max-width:860px;padding-bottom:100px}
+.views{display:flex;gap:10px;margin-bottom:30px}
+.views button,#app button{font:600 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--hair);background:#fff;color:var(--ink-2);cursor:pointer}
+.views button[aria-pressed=true],#app button[aria-pressed=true],#app .go{background:var(--ink);border-color:var(--ink);color:#fff}
+#app .m{color:var(--ink-2)}
+#app article{border-top:1px solid var(--ink);padding:30px 0 34px}
+#app article h2,#app .box h2,#app form h2{font-size:1.5rem;margin-bottom:8px}
+#app .price{font:600 1.15rem var(--serif);letter-spacing:-.02em;margin:6px 0}
+#app .row{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+#app textarea,#app input,#app select{width:100%;border:0;border-bottom:1px solid var(--hair);background:transparent;font:400 1rem var(--sans);color:var(--ink);padding:10px 0;outline:none;margin-bottom:10px}
+#app .box,#app form{border:1px solid var(--hair);padding:28px;margin:26px 0}
+.send{border:1px solid var(--ink);padding:30px;margin-top:10px}
+.send .row2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#app .send .btn{margin-top:6px;background:var(--ink);border-color:var(--ink);color:#fff;padding:16px 26px}
+@media (max-width:1080px){.top{grid-template-columns:1fr;gap:24px}}
+@media (max-width:620px){.send .row2{grid-template-columns:1fr;gap:0}}
+</style></head><body data-no-tray="1">
+<header><div class="wrap hdr"><a class="brand" href="preview.html">Commercial Capital Group</a><nav class="main"><a href="preview.html#featured">Listings</a><a class="keep on" href="shortlist.html">Shortlist</a><a class="keep" href="compare.html">Compare</a><a href="preview.html#contact">Contact</a></nav><img class="hdr-logo" src="windermere-commercial-dark.png" alt="Windermere Commercial"></div></header>
+<main>
+<div class="wrap top"><div><div class="label">Buyer and Tenant Toolkit · Shortlist</div><h1>Your shortlist.</h1></div><p>Mark each property tour, maybe or pass, and ask anything. Send your picks to Kate and we'll book tours around them. Prefer numbers? <a href="compare.html">Compare properties side by side</a>.</p></div>
+<div class="wrap"><nav class="views"><button data-v="client">Client view</button><button data-v="agent">Agent view</button></nav>
+<div id="app"></div></div>
 </main><script>
 const sample=[
 {id:850,name:"850 N Palm Canyon Dr, Palm Springs",type:"Lease",price:"$4.25 / SF / month ($17,765 / month)",size:"4,180 SF",status:"Listing figures",note:"Mid-century building in the Uptown Design District, formerly Arthur Elrod\u2019s design studio. Storefront glass, high ceilings, skylights and private parking. Rent excludes utilities, property expenses and building services."},
@@ -42,14 +50,16 @@ function copyBox(label){const d=el("div","",{className:"box"}),b=el("button",lab
 b.onclick=()=>{t.value=summary();t.hidden=false;t.select();navigator.clipboard?.writeText(t.value).then(()=>b.textContent="Copied",()=>b.textContent="Select the text below to copy")};
 d.append(b,t);return d}
 function client(){
-app.append(el("p","Mark each property and add any questions. Then copy your picks and email them to kate.ccgteam@gmail.com.",{className:"m"}));
+app.append(el("p","Mark each property and add any questions, then send your picks to Kate at the bottom of the page.",{className:"m"}));
 S.list.forEach(p=>{const c=el("article"),r=el("div","",{className:"row"});
 c.append(el("h2",p.name),el("p",p.price,{className:"price"}),el("p",p.type+", "+p.size+". "+p.status+"."),el("p",p.note,{className:"m"}));
 ["Want to tour","Maybe","Pass"].forEach(k=>{const b=el("button",k);const set=()=>b.setAttribute("aria-pressed",ans(p.id).pick===k);set();
 b.onclick=()=>{ans(p.id).pick=ans(p.id).pick===k?"":k;save();[...r.children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===ans(p.id).pick))};r.append(b)});
 const q=el("textarea","",{placeholder:"Question about this property",value:ans(p.id).q,ariaLabel:"Question about "+p.name});
 q.oninput=()=>{ans(p.id).q=q.value;save()};c.append(r,q);app.append(c)});
-app.append(copyBox("Copy my picks"))}
+app.append(copyBox("Copy my picks"));
+const fw=document.createElement("div");fw.innerHTML=`<form class="send js-lead" data-source="Shortlist picks" data-extra="shortlistSummary"><div class="label" style="margin-bottom:14px">Send to Kate</div><div class="row2"><div class="f"><label for="sl-n">Name</label><input id="sl-n" name="name" required></div><div class="f"><label for="sl-e">Email</label><input id="sl-e" type="email" name="email" required></div></div><button class="btn btn-dark" type="submit">Send my picks</button><div class="ok">Sent. We'll follow up to book tours.</div></form>`;app.append(fw.firstChild)}
+window.shortlistSummary=()=>({picks:summary()});
 function agent(){
 const n=k=>S.list.filter(p=>S.ans[p.id]?.pick===k).length;
 app.append(el("p",n("Want to tour")+" to tour, "+n("Maybe")+" maybe, "+n("Pass")+" passed. Shows answers entered on this device only."));
@@ -69,4 +79,8 @@ function render(){const v=location.hash==="#agent"?"agent":"client";app.textCont
 document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));v==="agent"?agent():client()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;render()});
 onhashchange=render;render();
-</script></body></html>
+</script>
+<footer><div class="wrap"><div class="row"><a class="brand" href="preview.html">Commercial Capital Group</a><span>73-725 El Paseo Drive, Suite 23A, Palm Desert, CA 92260 · <a href="tel:+18442248326">1-844-CCG-TEAM</a></span></div><div class="legal"><span>© 2026 Commercial Capital Group. All rights reserved.</span><span>Kate Pawlicki Bourne · CA DRE #02452157 · WA Managing Broker #24012948</span></div></div></footer>
+<script src="listings-data.js"></script>
+<script src="ccg-tools.js"></script>
+</body></html>
