@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://844ccgteam.com/sitemap.xml
-Disallow: /merch-art/
