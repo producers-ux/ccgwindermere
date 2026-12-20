@@ -765,6 +765,33 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 @keyframes lt{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.lt-track,.live-dot{animation:none}}
 @media (max-width:700px){.lt-stats div{padding:14px 16px 14px 0;margin-right:16px}.lt-stats b{font-size:1.7rem;white-space:nowrap}}
+.sides{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--hair)}
+.side{padding:54px 50px;display:flex;flex-direction:column}
+.side.dk2{background:#0B0B0B;color:#fff}
+.side-k{font:600 .64rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.side.dk2 .side-k{color:#CDAEBA}
+.side h3{font:600 2.1rem/1.1 var(--serif);letter-spacing:-.02em;margin:14px 0 10px}
+.side.dk2 h3{color:#fff}
+.side .who{font-size:.9rem;color:var(--muted)}
+.side.dk2 .who{color:#a9a49c}
+.flow{list-style:none;counter-reset:f;padding:0;margin:34px 0 0;border-top:1px solid var(--hair)}
+.side.dk2 .flow{border-top-color:#2a2a2a}
+.flow li{counter-increment:f;display:grid;grid-template-columns:44px 150px 1fr;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair);transition:padding .3s,background .3s}
+.side.dk2 .flow li{border-bottom-color:#2a2a2a}
+.flow li:before{content:counter(f,decimal-leading-zero);font:600 .7rem var(--mono);letter-spacing:.1em;color:var(--gold)}
+.side.dk2 .flow li:before{color:#CDAEBA}
+.flow b{font:600 1rem var(--serif)}
+.flow span{font-size:.9rem;line-height:1.5;color:var(--ink-2)}
+.side.dk2 .flow span{color:#bdb8b0}
+.flow li:hover{padding-left:10px}
+.get2{margin:28px 0 30px;padding:16px 18px;border-left:3px solid var(--gold);background:var(--soft);font-size:.92rem;line-height:1.5}
+.side.dk2 .get2{background:#161514;border-left-color:#CDAEBA;color:#e8e4dd}
+.get2 span{display:block;font:600 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.side.dk2 .get2 span{color:#CDAEBA}
+.side .btn{margin-top:auto;align-self:flex-start}
+.side.dk2 .btn{border-color:#fff;color:#fff}
+.side.dk2 .btn:hover{background:#fff;color:#0B0B0B}
+@media (max-width:1000px){.sides{grid-template-columns:1fr}.side{padding:40px 26px}.flow li{grid-template-columns:36px 1fr}.flow li span{grid-column:2}}
 .empty{border:1px dashed var(--hair);padding:34px;text-align:left;background:#fff}
 .empty h3{font:600 1.3rem var(--serif);margin:0 0 8px}
 .empty p{margin:0;color:var(--ink-2)}

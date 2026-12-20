@@ -765,6 +765,33 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 @keyframes lt{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.lt-track,.live-dot{animation:none}}
 @media (max-width:700px){.lt-stats div{padding:14px 16px 14px 0;margin-right:16px}.lt-stats b{font-size:1.7rem;white-space:nowrap}}
+.sides{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--hair)}
+.side{padding:54px 50px;display:flex;flex-direction:column}
+.side.dk2{background:#0B0B0B;color:#fff}
+.side-k{font:600 .64rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.side.dk2 .side-k{color:#CDAEBA}
+.side h3{font:600 2.1rem/1.1 var(--serif);letter-spacing:-.02em;margin:14px 0 10px}
+.side.dk2 h3{color:#fff}
+.side .who{font-size:.9rem;color:var(--muted)}
+.side.dk2 .who{color:#a9a49c}
+.flow{list-style:none;counter-reset:f;padding:0;margin:34px 0 0;border-top:1px solid var(--hair)}
+.side.dk2 .flow{border-top-color:#2a2a2a}
+.flow li{counter-increment:f;display:grid;grid-template-columns:44px 150px 1fr;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair);transition:padding .3s,background .3s}
+.side.dk2 .flow li{border-bottom-color:#2a2a2a}
+.flow li:before{content:counter(f,decimal-leading-zero);font:600 .7rem var(--mono);letter-spacing:.1em;color:var(--gold)}
+.side.dk2 .flow li:before{color:#CDAEBA}
+.flow b{font:600 1rem var(--serif)}
+.flow span{font-size:.9rem;line-height:1.5;color:var(--ink-2)}
+.side.dk2 .flow span{color:#bdb8b0}
+.flow li:hover{padding-left:10px}
+.get2{margin:28px 0 30px;padding:16px 18px;border-left:3px solid var(--gold);background:var(--soft);font-size:.92rem;line-height:1.5}
+.side.dk2 .get2{background:#161514;border-left-color:#CDAEBA;color:#e8e4dd}
+.get2 span{display:block;font:600 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.side.dk2 .get2 span{color:#CDAEBA}
+.side .btn{margin-top:auto;align-self:flex-start}
+.side.dk2 .btn{border-color:#fff;color:#fff}
+.side.dk2 .btn:hover{background:#fff;color:#0B0B0B}
+@media (max-width:1000px){.sides{grid-template-columns:1fr}.side{padding:40px 26px}.flow li{grid-template-columns:36px 1fr}.flow li span{grid-column:2}}
 .empty{border:1px dashed var(--hair);padding:34px;text-align:left;background:#fff}
 .empty h3{font:600 1.3rem var(--serif);margin:0 0 8px}
 .empty p{margin:0;color:var(--ink-2)}
@@ -807,8 +834,17 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
   </div>
 </section>
 <div class="lt-tick" aria-label="What we're tracking"><div class="lt-track" id="lt-track"></div></div>
-<section class="s"><svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg><div class="wrap"><div class="head reveal"><div><div class="label">Who we represent</div><h2>On your side<br>of the table.</h2></div><p>We represent tenants, buyers and investors across the whole market, including other brokers' listings, and work with the listing side to get you the right deal.</p></div>
-<div class="pillars reveal"><div class="pillar"><div class="n">01</div><h3>Tenants</h3><p>Retail, office, flex, hospitality and wellness space. Site, zoning and power read before you tour, then the lease negotiated on total cost.</p></div><div class="pillar"><div class="n">02</div><h3>Buyers and owner-users</h3><p>Buildings you can grow into, with a clear look at the numbers, the condition and what the city will let you do.</p></div><div class="pillar"><div class="n">03</div><h3>Investors and 1031</h3><p>Income property and replacement assets on tight timelines, from listed inventory and off-market leads.</p></div><div class="pillar"><div class="n">04</div><h3>Owners, quietly</h3><p>Have a property that shouldn't go public? We can bring it to the right buyer without a public listing.</p></div></div></div></section>
+<section class="s two" id="sides"><svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg><div class="wrap"><div class="head reveal"><div><div class="label">Both sides of the deal</div><h2>Looking for space,<br>or have space?</h2></div><p>Same team, same data, same El Paseo office. We work the deal from whichever side you're on, and partner with the brokerage community to get it done.</p></div>
+<div class="sides reveal">
+<div class="side lt"><div class="side-top"><span class="side-k">If you're looking</span><h3>Leasing or buying</h3><div class="who">Tenants · Buyers · Owner-users · 1031 investors</div></div>
+<ol class="flow"><li><b>Brief</b><span>Use, size, budget, timing and deal-breakers, in one call.</span></li><li><b>Screen</b><span>Everything on and off market, read for location, zoning, power and cost.</span></li><li><b>Tour and compare</b><span>Three to five real options side by side, on total cost, not rent.</span></li><li><b>Negotiate and close</b><span>LOI, terms, financing and timing lined up through move-in.</span></li></ol>
+<div class="get2"><span>You get</span>A Heat Map shortlist, a total-cost compare and a negotiated LOI.</div>
+<a class="btn btn-dark" href="#contact" data-interest="Lease">Get the latest list</a></div>
+<div class="side dk2"><div class="side-top"><span class="side-k">If you own</span><h3>Selling or leasing out</h3><div class="who">Owners · Landlords · Business owners</div></div>
+<ol class="flow"><li><b>Value read</b><span>What it's worth, what the city allows, and who it's really for.</span></li><li><b>Position</b><span>A site report and concept renderings that show the right brand in the space.</span></li><li><b>Reach</b><span>Listed publicly or marketed quietly off market to qualified buyers and tenants.</span></li><li><b>Negotiate and close</b><span>Offers compared on terms and certainty, then managed through closing.</span></li></ol>
+<div class="get2"><span>You get</span>A value read, a site report, concept renderings and qualified offers.</div>
+<a class="btn" href="#contact" data-interest="Sell or lease">Talk about your property</a></div>
+</div></div></section>
 <section class="s" id="ours" style="background:var(--soft)"><svg class="bg-arcs lf" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg><div class="wrap"><div class="head reveal"><div><div class="label">Our listings</div><h2>Listed by CCG.</h2></div><p>Our own listings, each with a full site report. More are added here and to the Heat Map as they go live.</p></div><div class="lcards" id="ourlist"></div>
 <div class="head reveal" style="margin-top:90px"><div><div class="label">Shared listings</div><h2>From colleagues<br>and other brokers.</h2></div><p>Listings from Windermere Commercial colleagues and other brokerages appear here with the listing broker's permission and full credit.</p></div>
 <div class="empty"><h3>First shared listings coming soon.</h3><p>Until then, everything on the Heat Map is available on request. <a href="#contact">Ask for the full list</a> or <a href="https://windermeresoutherncalifornia.com/commercial" target="_blank" rel="noopener">meet the Windermere Commercial team</a>.</p></div></div></section>
@@ -880,6 +916,7 @@ document.addEventListener("DOMContentLoaded",function(){
     var html=uniq.map(function(i){return '<span><i style="background:'+col[i[0]]+'"></i>'+esc(i[2])+' · '+esc(i[0])+' · '+esc(i[1])+'</span>';}).join("");
     document.getElementById("lt-track").innerHTML=html+html;
   }
+  document.querySelectorAll(".side [data-interest]").forEach(function(a){a.addEventListener("click",function(){var v=a.dataset.interest;document.querySelectorAll("#contact button, #contact label").forEach(function(c){if(c.textContent.trim().toLowerCase()===v.toLowerCase()&&!c.classList.contains("on")) c.click();});});});
   if(window.CCGHMD) stats(window.CCGHMD);
   document.addEventListener("ccghmdata",function(e){stats(e.detail);});
 });
