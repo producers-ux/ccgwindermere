@@ -604,6 +604,19 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .eg:hover{transform:translateY(-4px)}
 @media (hover:none),(max-width:900px){.st .get{opacity:1;transform:none}.trk{display:none}.st .node{display:none}.proc-arcs{width:320px;height:320px;right:-120px;top:20px}}
 @media (prefers-reduced-motion:reduce){.trk b,.trk .dot,.st .get,.eg,.eg:before,.eg:after{transition:none}}
+
+/* sector cards: live Heat Map count, link to the sector page */
+.sx{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:300px;margin:0 0 22px;padding:20px;color:#fff;text-decoration:none;background:#131211 url(heatmap-base.jpg) center/cover;border-top:4px solid var(--sc);overflow:hidden}
+.sx:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.15),rgba(11,11,11,.85));transition:opacity .3s}
+.sx:after{content:"";position:absolute;right:20px;top:20px;width:12px;height:12px;background:var(--sc)}
+.sx>*{position:relative}
+.sx-tag{font:600 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#D6D6DA}
+.sx-n{display:block;font:700 4.2rem/1 var(--serif);letter-spacing:-.04em;color:#fff}
+.sx-l{display:block;margin-top:6px;font:600 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--scl,var(--sc))}
+.sx[data-empty] .sx-n{font-size:2.2rem;line-height:1.1}
+.sx-go{font:600 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--scl,var(--sc));align-self:flex-start;padding-bottom:3px}
+.sx:hover:before{opacity:.7}
+.sx:hover .sx-go{color:var(--scl,var(--sc))}
 </style>
 <link rel="stylesheet" href="menu.css">
 </head>
@@ -673,33 +686,29 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
       <p>Every engagement starts with the same discipline: data on location, zoning, power and long-term value, then a clear plan, a tight timeline and a hard look at the numbers.</p>
     </div>
     <div class="pillars reveal line-draw">
-      <div class="pillar" style="--sc:#7A5C67;--sct:#fff">
-        <video class="pv" src="heatmap-historic.mp4" poster="heatmap-historic-poster.jpg" muted loop playsinline preload="none" aria-label="CCG Heat Map, historic and cultural"></video>
-        <span class="pv-tag">Heat Map</span>
+      <div class="pillar" style="--sc:#7A5C67;--sct:#fff;--scl:#CDAEBA">
+        <a class="sx" href="focus.html#historic" data-sector="Historic + cultural"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">01</div>
         <h3>Historic and Cultural</h3>
         <p>Mid-century and landmark buildings matched to the brands and buyers who will pay for their story.</p>
         <ul><li>Architect, era and designation</li><li>Mills Act and design review</li><li>Adaptive reuse strategy</li></ul>
       </div>
-      <div class="pillar" style="--sc:#48607C;--sct:#fff">
-        <video class="pv" src="heatmap-flex.mp4" poster="heatmap-flex-poster.jpg" muted loop playsinline preload="none" aria-label="CCG Heat Map, flex and industrial"></video>
-        <span class="pv-tag">Heat Map</span>
+      <div class="pillar" style="--sc:#48607C;--sct:#fff;--scl:#A3B8D0">
+        <a class="sx" href="focus.html#flex" data-sector="Flex + industrial"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">02</div>
         <h3>Flex and Industrial</h3>
         <p>Small-bay, contractor and distribution space along the I-10 corridor and into the east valley.</p>
         <ul><li>Clear height, loading and yard</li><li>Power and zoning fit</li><li>Tenant and owner-user representation</li></ul>
       </div>
-      <div class="pillar" style="--sc:#D6B642;--sct:#0B0B0B">
-        <video class="pv" src="heatmap-hospitality.mp4" poster="heatmap-hospitality-poster.jpg" muted loop playsinline preload="none" aria-label="CCG Heat Map, hospitality"></video>
-        <span class="pv-tag">Heat Map</span>
+      <div class="pillar" style="--sc:#D6B642;--sct:#0B0B0B;--scl:#E2C766">
+        <a class="sx" href="focus.html#hospitality" data-sector="Boutique hospitality"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">03</div>
         <h3>Hospitality</h3>
         <p>Boutique hotels, spa and wellness, and restaurants, repositioned around a concept and a guest.</p>
         <ul><li>Concept-led repositioning</li><li>Guest amenity programs</li><li>Business and real estate sales</li></ul>
       </div>
-      <div class="pillar" style="--sc:#3A6C64;--sct:#fff">
-        <video class="pv" src="heatmap-tech.mp4" poster="heatmap-tech-poster.jpg" muted loop playsinline preload="none" aria-label="CCG Heat Map, tech and infrastructure"></video>
-        <span class="pv-tag">Heat Map</span>
+      <div class="pillar" style="--sc:#3A6C64;--sct:#fff;--scl:#93C6BC">
+        <a class="sx" href="focus.html#tech" data-sector="Tech + infrastructure"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">04</div>
         <h3>Tech and Infrastructure</h3>
         <p>Power-ready sites and land, vetted on the infrastructure that decides whether a project can happen.</p>
@@ -1051,6 +1060,10 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
       rows.appendChild(b);
     });
     live=D.sectors.filter(function(s){return counts[s.name];}).map(function(s){return s.name;});
+    document.querySelectorAll(".sx").forEach(function(c){var n=counts[c.dataset.sector]||0;
+      c.querySelector(".sx-n").textContent=n?n:"Building";
+      c.querySelector(".sx-l").textContent=n?"tracked now":"the list now";
+      if(n) c.removeAttribute("data-empty"); else c.setAttribute("data-empty","");});
     show(cur);
   }
   function show(k){cur=k;
@@ -1071,7 +1084,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
       draw(m.map(function(r){return [r[0],r[1],r[2],r[3],r[4]];}), (s[0]&&s[0][1])||D.asof);})
     .catch(function(){});
   /* sector teasers play only while on screen */
-  var vids=document.querySelectorAll("video.pv");
+  var vids=[];
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target; if(en.isIntersecting){v.preload="auto";var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});},{threshold:.35}); vids.forEach(function(v){io.observe(v);});}
 })();
 </script>
