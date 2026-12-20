@@ -617,6 +617,30 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .sx-go{font:600 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--scl,var(--sc));align-self:flex-start;padding-bottom:3px}
 .sx:hover:before{opacity:.7}
 .sx:hover .sx-go{color:var(--scl,var(--sc))}
+
+/* living white space: CCG arcs that turn as you scroll, head rules that draw in, cards that answer the cursor */
+.s{position:relative;overflow:hidden}
+.s>.wrap{position:relative;z-index:1}
+.bg-arcs{position:absolute;width:620px;height:620px;top:50%;margin-top:-310px;pointer-events:none;z-index:0;fill:none;stroke:rgba(11,11,11,.07);stroke-width:1.1}
+.bg-arcs.rt{right:-260px}.bg-arcs.lf{left:-260px;transform:scaleX(-1)}
+.dk .bg-arcs{stroke:rgba(255,255,255,.07)}
+.bg-arcs rect{fill:var(--gold);stroke:none;opacity:.9}
+.bg-arcs g{transform-origin:60px 60px;transition:transform .2s linear}
+.bg-arcs .r1{transform:rotate(calc(var(--sr,0) * 1deg))}
+.bg-arcs .r2{transform:rotate(calc(var(--sr,0) * -1.6deg))}
+.bg-arcs .r3{transform:rotate(calc(var(--sr,0) * 2.4deg))}
+.head{position:relative;padding-bottom:28px}
+.head:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.head:before{content:"";position:absolute;left:0;bottom:-4px;width:9px;height:9px;background:var(--gold);transition:left 1.4s cubic-bezier(.2,.7,.2,1);opacity:0}
+.head.lit:after{width:100%}
+.head.lit:before{left:calc(100% - 9px);opacity:1}
+.capc,.tool,.tp,.mark-cell,.pf,.pillar,.attr{position:relative;transition:transform .3s,background .3s}
+.capc:after,.tool:after,.tp:after,.mark-cell:after,.pf:after,.attr:after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold);transition:width .45s ease;pointer-events:none}
+.capc:hover:after,.tool:hover:after,.tp:hover:after,.mark-cell:hover:after,.pf:hover:after,.attr:hover:after{width:100%}
+.capc:hover,.tool:hover,.tp:hover,.pf:hover{transform:translateY(-4px)}
+.mark-cell:hover{background:rgba(122,92,103,.06)}
+@media (max-width:900px){.bg-arcs{width:360px;height:360px;margin-top:-180px}.bg-arcs.rt{right:-200px}.bg-arcs.lf{left:-200px}}
+@media (prefers-reduced-motion:reduce){.bg-arcs g,.head:after,.head:before{transition:none}.capc,.tool,.tp,.pf{transition:none}}
 </style>
 <link rel="stylesheet" href="menu.css">
 </head>
@@ -680,6 +704,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 </div></div>
 
 <section class="s" id="sectors">
+  <svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap">
     <div class="head reveal">
       <div><span class="secno">01 / 06</span><div class="label">Expertise</div><h2>Four sectors.<br>One standard.</h2></div>
@@ -720,6 +745,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 
 
 <section class="s dk" id="capital">
+  <svg class="bg-arcs lf" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap">
     <div class="head reveal">
       <div><span class="secno">02 / 06</span><div class="label">Property · Capital · Brand</div><h2>One deal team.<br>Every side of the deal.</h2></div>
@@ -750,6 +776,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 </section>
 
 <section class="s bts" id="brand-to-space">
+  <svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap bts-grid">
     <div class="bts-copy">
       <span class="secno">03 / 06</span><div class="label">Brand to Space</div>
@@ -780,6 +807,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 
 
 <section class="s toolkit-dark dk" id="toolkit">
+  <svg class="bg-arcs lf" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap">
     <div class="head reveal">
       <div><span class="secno">04 / 06</span><div class="label">The CCG Toolkit</div><h2>Built for buyers<br>and tenants.</h2></div>
@@ -822,6 +850,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 
 
 <section class="s outlook dk" id="outlook">
+  <svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap outlook-grid">
     <div class="report"><div class="label">Commercial Capital Group</div><h3>Coachella Valley Commercial Outlook 2027</h3><span>Historic · Flex · Hospitality · Tech Infrastructure</span></div>
     <div>
@@ -839,6 +868,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 </section>
 
 <section class="s" id="el-paseo">
+  <svg class="bg-arcs lf" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap">
     <div class="ep-grid reveal">
       <div class="ep-left">
@@ -861,6 +891,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 </section>
 
 <section class="s kate dk" id="kate">
+  <svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap kate-grid">
     <div class="kate-photo">
       <img src="kate-headshot.jpg" alt="Kate Pawlicki Bourne">
@@ -892,6 +923,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 </section>
 
 <section class="s press" id="press">
+  <svg class="bg-arcs lf" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap">
     <div class="head reveal">
       <div><div class="label">Press and Speaking</div><h2>Featured in.<br>On stage at.</h2></div>
@@ -915,6 +947,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 </section>
 
 <section class="s dk sme" id="speaking">
+  <svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap">
     <div class="head reveal">
       <div><div class="label">Speaking and Expert Advisory</div><h2>Commercial real estate, read by a technologist.</h2></div>
@@ -938,6 +971,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 
 
 <section class="s contact dk" id="contact">
+  <svg class="bg-arcs lf" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap contact-grid">
     <div>
       <div class="label">Contact</div>
@@ -1096,6 +1130,17 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
     t.style.setProperty("--p",(p*100)+"%");
     sts.forEach(function(s,i){s.classList.toggle("on",p>=i/sts.length+0.001||(i===0&&p>0));});}
   addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+</script>
+<script>
+(function(){
+  var arcs=[].slice.call(document.querySelectorAll(".bg-arcs")), heads=document.querySelectorAll(".head");
+  var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function spin(){ if(still) return; arcs.forEach(function(a){var r=a.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    a.style.setProperty("--sr",((innerHeight-r.top)/innerHeight*40).toFixed(1));}); }
+  addEventListener("scroll",function(){requestAnimationFrame(spin);},{passive:true}); spin();
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("lit");io.unobserve(e.target);}});},{threshold:.6});
+    heads.forEach(function(h){io.observe(h);});} else heads.forEach(function(h){h.classList.add("lit");});
 })();
 </script>
 <script src="menu.js"></script>
