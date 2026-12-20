@@ -1115,8 +1115,8 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
     });
     live=D.sectors.filter(function(s){return counts[s.name];}).map(function(s){return s.name;});
     document.querySelectorAll(".sx").forEach(function(c){var n=counts[c.dataset.sector]||0;
-      c.querySelector(".sx-n").textContent=n?n:"Building";
-      c.querySelector(".sx-l").textContent=n?"tracked now":"the list now";
+      c.querySelector(".sx-n").textContent=n?n:"Mapping";
+      c.querySelector(".sx-l").textContent=n?"tracked now":"in progress";
       if(n) c.removeAttribute("data-empty"); else c.setAttribute("data-empty","");});
     show(cur);
   }
