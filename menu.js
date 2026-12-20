@@ -1,7 +1,7 @@
 (function(){
   var h=document.querySelector('header'); if(!h) return;
   var hdr=h.querySelector('.hdr'); if(!hdr) return;
-  var items=[["Listings","/#featured"],["Expertise","/#sectors"],["Capabilities","/concepts.html"],["Toolkit","/#toolkit"],["Good Bones","/#good-bones"],["Capital","/#capital"],["El Paseo office","/#el-paseo"],["Kate Pawlicki Bourne","/#kate"],["Contact","/#contact"]];
+  var items=[["Listings","/#featured"],["Expertise","/#sectors"],["Capabilities","/concepts.html"],["Toolkit","/#toolkit"],["Good Bones","/journal.html"],["Capital","/#capital"],["El Paseo office","/#el-paseo"],["Kate Pawlicki Bourne","/#kate"],["Contact","/#contact"]];
   var tools=[["Compare properties","/compare.html"],["My shortlist","/shortlist.html"]];
   var btn=document.createElement('button'); btn.className='menu-btn'; btn.type='button';
   btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','mnav');
