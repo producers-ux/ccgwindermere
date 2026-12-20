@@ -814,6 +814,16 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .sw-grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:70px;align-items:start}
 .sw-stack{position:relative;height:440px;user-select:none;touch-action:pan-y}
 .sw-card{position:absolute;inset:0;background:#fff;border:1px solid var(--hair);box-shadow:0 18px 40px rgba(11,11,11,.12);display:flex;flex-direction:column;transform:translateY(calc(var(--o)*12px)) scale(calc(1 - var(--o)*.04));transition:transform .3s;overflow:hidden}
+.sw-how{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font:600 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.sw-how b{font-size:.9rem;color:var(--ink)}
+.sw-how #swCount{color:var(--muted);font-weight:500}
+.sw-hand{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:600 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#0B0B0B;background:#fff;padding:9px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none;animation:hp 1.4s ease-in-out infinite}
+@keyframes hp{50%{transform:translateX(-50%) scale(1.06)}}
+.sw-card.hint{animation:wig 2.6s ease-in-out}
+.sw-card.hint .st-t{animation:sto 2.6s ease-in-out}.sw-card.hint .st-p{animation:sto2 2.6s ease-in-out}
+@keyframes wig{0%,100%{transform:none}22%{transform:translateX(70px) rotate(5deg)}40%{transform:none}62%{transform:translateX(-70px) rotate(-5deg)}80%{transform:none}}
+@keyframes sto{0%,10%,34%,100%{opacity:0}18%,26%{opacity:1}}
+@keyframes sto2{0%,52%,76%,100%{opacity:0}58%,68%{opacity:1}}
 .sw-card.top{cursor:grab}.sw-card.top:active{cursor:grabbing}
 .sw-img{position:relative;flex:1;background:#131211 center/cover}
 .sw-tag{position:absolute;left:14px;top:14px;font:600 .58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px}
