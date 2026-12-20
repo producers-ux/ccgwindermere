@@ -578,6 +578,32 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .fl-strip .fl-go{margin-left:auto;font:600 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor}
 .fl-strip a:hover .fl-go{color:var(--gold)}
 @media (max-width:700px){.fl-strip a{gap:6px 14px}.fl-strip .fl-go{margin-left:0}}
+
+/* process: the CCG dot runs the line */
+.process{position:relative;overflow:hidden}
+.process .wrap{position:relative;z-index:1}
+.proc-arcs{position:absolute;right:-140px;top:40px;width:560px;height:560px;color:rgba(11,11,11,.07);pointer-events:none}
+.steps5{position:relative}
+.trk{position:absolute;left:0;right:0;top:-1px;height:2px;pointer-events:none}
+.trk b{position:absolute;left:0;top:0;height:2px;width:var(--p,0%);background:var(--gold);transition:width .25s linear}
+.trk .dot{position:absolute;top:-5px;left:calc(var(--p,0%) - 6px);width:12px;height:12px;background:var(--gold);transition:left .25s linear}
+.st .node{position:absolute;top:-5px;left:0;width:10px;height:10px;background:var(--soft);border:2px solid var(--ink);box-sizing:border-box;transition:background .3s,border-color .3s}
+.st+.st .node{left:-5px}
+.st.on .node{background:var(--gold);border-color:var(--gold)}
+.st .n{transition:color .3s}
+.st.on .n{color:var(--gold)}
+.st .get{margin-top:18px;padding:14px 16px;background:#fff;border-left:3px solid var(--gold);font-size:.86rem;line-height:1.5;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.st .get span{display:block;font:600 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.st:hover .get,.st:focus-within .get{opacity:1;transform:none}
+.st{cursor:default}
+.eg{position:relative;border-top-color:var(--hair);transition:transform .3s}
+.eg:before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--gold);transition:width .45s ease}
+.eg:after{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;background:var(--ink);transition:left .45s ease,background .3s}
+.eg:hover:before{width:100%}
+.eg:hover:after{left:calc(100% - 10px);background:var(--gold)}
+.eg:hover{transform:translateY(-4px)}
+@media (hover:none),(max-width:900px){.st .get{opacity:1;transform:none}.trk{display:none}.st .node{display:none}.proc-arcs{width:320px;height:320px;right:-120px;top:20px}}
+@media (prefers-reduced-motion:reduce){.trk b,.trk .dot,.st .get,.eg,.eg:before,.eg:after{transition:none}}
 </style>
 <link rel="stylesheet" href="menu.css">
 </head>
@@ -762,17 +788,18 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 </section>
 
 <section class="s process" id="process">
+  <svg class="proc-arcs" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8" fill="#7A5C67"/></svg>
   <div class="wrap">
     <div class="head reveal">
       <div><span class="secno">05 / 06</span><div class="label">How a Deal Runs</div><h2>Run like an<br>enterprise program.</h2></div>
       <p>Two decades of enterprise program management means every engagement has a plan, owners, milestones and a clear finish line.</p>
     </div>
-    <div class="steps5 reveal">
-      <div class="st"><div class="n">01</div><h4>Intake</h4><p>Your business, budget, timing and must-haves, in one conversation.</p></div>
-      <div class="st"><div class="n">02</div><h4>Data read</h4><p>Every listing on and off market screened on location, zoning, power and cost.</p></div>
-      <div class="st"><div class="n">03</div><h4>Shortlist</h4><p>Three to five real options with our read on each, and tours booked.</p></div>
-      <div class="st"><div class="n">04</div><h4>LOI and negotiation</h4><p>Terms negotiated on total cost, with financing and timing lined up.</p></div>
-      <div class="st"><div class="n">05</div><h4>Close and open</h4><p>Due diligence, signing and the handoff to build-out or operations.</p></div>
+    <div class="steps5 reveal"><div class="trk" aria-hidden="true"><b></b><i class="dot"></i></div>
+      <div class="st"><i class="node"></i><div class="n">01</div><h4>Intake</h4><p>Your business, budget, timing and must-haves, in one conversation.</p><div class="get"><span>You get</span>A one-page brief: needs, budget, timing and deal-breakers.</div></div>
+      <div class="st"><i class="node"></i><div class="n">02</div><h4>Data read</h4><p>Every listing on and off market screened on location, zoning, power and cost.</p><div class="get"><span>You get</span>A screened list, on and off market, plotted on the Heat Map.</div></div>
+      <div class="st"><i class="node"></i><div class="n">03</div><h4>Shortlist</h4><p>Three to five real options with our read on each, and tours booked.</p><div class="get"><span>You get</span>A side-by-side compare and a tour route.</div></div>
+      <div class="st"><i class="node"></i><div class="n">04</div><h4>LOI and negotiation</h4><p>Terms negotiated on total cost, with financing and timing lined up.</p><div class="get"><span>You get</span>A total-cost comparison and a signed LOI.</div></div>
+      <div class="st"><i class="node"></i><div class="n">05</div><h4>Close and open</h4><p>Due diligence, signing and the handoff to build-out or operations.</p><div class="get"><span>You get</span>A closing checklist and the handoff plan.</div></div>
     </div>
     <div class="eng reveal">
       <div class="eg"><div class="label">LOI negotiated</div><h4>Commercial building, Yucca Valley</h4><p>Letter of intent negotiated for a High Desert commercial property.</p></div>
@@ -1046,6 +1073,16 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
   /* sector teasers play only while on screen */
   var vids=document.querySelectorAll("video.pv");
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target; if(en.isIntersecting){v.preload="auto";var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});},{threshold:.35}); vids.forEach(function(v){io.observe(v);});}
+})();
+</script>
+<script>
+(function(){var w=document.querySelector(".steps5"),t=w&&w.querySelector(".trk"); if(!w||!t) return;
+  var sts=[].slice.call(w.querySelectorAll(".st"));
+  function upd(){var r=w.getBoundingClientRect(),vh=innerHeight;
+    var p=Math.max(0,Math.min(1,(vh*0.85-r.top)/(vh*0.6)));   /* the dot travels as the steps scroll into view */
+    t.style.setProperty("--p",(p*100)+"%");
+    sts.forEach(function(s,i){s.classList.toggle("on",p>=i/sts.length+0.001||(i===0&&p>0));});}
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
 })();
 </script>
 <script src="menu.js"></script>
