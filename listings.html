@@ -829,15 +829,15 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 @keyframes hp{50%{transform:translateX(-50%) scale(1.06)}}
 .sw-card.hint{animation:wig 2.6s ease-in-out}
 .sw-card.hint .st-t{animation:sto 2.6s ease-in-out}.sw-card.hint .st-p{animation:sto2 2.6s ease-in-out}
-@keyframes wig{0%,100%{transform:none}22%{transform:translateX(70px) rotate(5deg)}40%{transform:none}62%{transform:translateX(-70px) rotate(-5deg)}80%{transform:none}}
+@keyframes wig{0%,100%{transform:none}22%{transform:translateX(70px) rotate(2deg)}40%{transform:none}62%{transform:translateX(-70px) rotate(-2deg)}80%{transform:none}}
 @keyframes sto{0%,10%,34%,100%{opacity:0}18%,26%{opacity:1}}
 @keyframes sto2{0%,52%,76%,100%{opacity:0}58%,68%{opacity:1}}
 .sw-card.top{cursor:grab}.sw-card.top:active{cursor:grabbing}
 .sw-img{position:relative;flex:1;background:#131211 center/cover}
 .sw-tag{position:absolute;left:14px;top:14px;font:600 .58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px}
 .sw-s{position:absolute;right:14px;top:14px;font:600 .56rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(11,11,11,.6);padding:6px 9px}
-.sw-img i{position:absolute;top:50%;font:700 1.4rem var(--serif);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border:3px solid;opacity:0;transition:opacity .15s}
-.st-t{left:20px;color:#3ddc84;transform:rotate(-12deg)}.st-p{right:20px;color:#ff6b6b;transform:rotate(12deg)}
+.sw-img i{position:absolute;left:0;right:0;bottom:0;font:600 .66rem var(--mono);font-style:normal;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;opacity:0;transition:opacity .15s}
+.st-t{background:#0B0B0B;color:#fff}.st-p{background:#5c5752;color:#fff}
 .sw-card.lt .st-t,.sw-card.lp .st-p{opacity:1}
 .sw-info{padding:18px 20px 20px}
 .sw-info h3{font:600 1.25rem var(--serif);margin:0 0 10px}
@@ -1006,14 +1006,14 @@ document.addEventListener("DOMContentLoaded",function(){
   function render(){stack.innerHTML="";
     if(i>=DEMO.length){stack.innerHTML='<div class="sw-done"><b>That is the demo.</b><span>Your real list comes from the Heat Map, matched to your brief.</span><a class="btn btn-dark" href="#contact">Get the latest list</a></div>';return;}
     for(var k=Math.min(i+2,DEMO.length-1);k>=i;k--){var d=DEMO[k],c=document.createElement("div");c.className="sw-card"+(k===i?" top":"");c.style.setProperty("--o",k-i);
-      c.innerHTML='<div class="sw-img" style="background-image:url('+d[7]+')"><span class="sw-tag" style="background:'+d[1]+';color:'+(d[1]==="#D6B642"?"#0B0B0B":"#fff")+'">'+d[0]+'</span><span class="sw-s">Sample</span><i class="st-t">Tour</i><i class="st-p">Pass</i>'+(k===i&&i===0?'<span class="sw-hand">&larr; drag me &rarr;</span>':'')+'</div><div class="sw-info"><h3>'+d[2]+'</h3><div class="sw-meta"><span>'+d[3]+'</span><span>'+d[4]+'</span><span>'+money(d[5])+'</span></div></div>';
+      c.innerHTML='<div class="sw-img" style="background-image:url('+d[7]+')"><span class="sw-tag" style="background:'+d[1]+';color:'+(d[1]==="#D6B642"?"#0B0B0B":"#fff")+'">'+d[0]+'</span><span class="sw-s">Sample</span><i class="st-t">Tour · added to tours</i><i class="st-p">Pass · removed</i>'+(k===i&&i===0?'<span class="sw-hand">&larr; drag me &rarr;</span>':'')+'</div><div class="sw-info"><h3>'+d[2]+'</h3><div class="sw-meta"><span>'+d[3]+'</span><span>'+d[4]+'</span><span>'+money(d[5])+'</span></div></div>';
       stack.appendChild(c);}
     drag(stack.querySelector(".top"));var ct=document.getElementById("swCount");if(ct)ct.textContent=(i+1)+" / "+DEMO.length;}
   var touched=false;
   function hint(){if(touched)return;var c=stack.querySelector(".top");if(!c)return;c.classList.add("hint");setTimeout(function(){c.classList.remove("hint");},2600);}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hint();var iv=setInterval(function(){if(touched){clearInterval(iv);return;}hint();},5200);io.disconnect();}});},{threshold:.5});io.observe(stack);
   function decide(v){touched=true;var c=stack.querySelector(".top");if(!c||c.dataset.gone)return;c.dataset.gone=1;var x=v==="tour"?1:v==="pass"?-1:0;
-    c.style.transition="transform .45s ease,opacity .45s";c.style.transform="translate("+(x*140)+"%,"+(x?0:-60)+"%) rotate("+(x*18)+"deg)";c.style.opacity=0;
+    c.style.transition="transform .45s ease,opacity .45s";c.style.transform="translate("+(x*140)+"%,"+(x?0:-60)+"%) rotate("+(x*5)+"deg)";c.style.opacity=0;
     cnt[v]++;if(v!=="pass")picks.push([DEMO[i],v]);i++;tally();setTimeout(render,380);}
   function tally(){document.getElementById("swT").textContent=cnt.tour;document.getElementById("swM").textContent=cnt.maybe;document.getElementById("swP").textContent=cnt.pass;
     if(!picks.length){body.innerHTML='<tr class="sw-empty"><td colspan="4">'+(cnt.pass?"Passed so far. Keep swiping.":"Swipe a card to start your compare.")+'</td></tr>';return;}
@@ -1021,7 +1021,7 @@ document.addEventListener("DOMContentLoaded",function(){
     body.innerHTML=rows.map(function(r){var d=r[0];return '<tr'+(r[2]===best&&rows.length>1?' class="best"':'')+'><td><i style="background:'+d[1]+'"></i>'+d[2]+'<small>'+d[3]+' · '+(r[1]==="tour"?"Tour":"Maybe")+'</small></td><td>'+d[4]+'</td><td>'+money(d[5])+'</td><td>$'+Math.round(r[2])+'</td></tr>';}).join("");}
   function drag(c){if(!c)return;var sx=0,dx=0,on=false;
     c.addEventListener("pointerdown",function(e){touched=true;c.classList.remove("hint");on=true;sx=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition="none";});
-    c.addEventListener("pointermove",function(e){if(!on)return;dx=e.clientX-sx;c.style.transform="translateX("+dx+"px) rotate("+(dx/18)+"deg)";c.classList.toggle("lt",dx>40);c.classList.toggle("lp",dx<-40);});
+    c.addEventListener("pointermove",function(e){if(!on)return;dx=e.clientX-sx;c.style.transform="translateX("+dx+"px) rotate("+(dx/60)+"deg)";c.classList.toggle("lt",dx>40);c.classList.toggle("lp",dx<-40);});
     function up(){if(!on)return;on=false;if(dx>90)decide("tour");else if(dx<-90)decide("pass");else{c.style.transition="transform .3s";c.style.transform="";c.classList.remove("lt","lp");}dx=0;}
     c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);}
   document.querySelectorAll(".sw-btns button").forEach(function(b){b.addEventListener("click",function(){decide(b.dataset.v);});});
