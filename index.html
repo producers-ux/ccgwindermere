@@ -539,6 +539,36 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .hero-link{display:block;position:relative;height:100%;color:inherit;text-decoration:none}.corner.tl{background:rgba(11,11,11,.72);padding:7px 11px;text-shadow:none;letter-spacing:.08em}.hero-link .cap{transition:background .2s}.hero-link:hover .cap{background:#0B0B0B}.gallery figure a{display:block;color:inherit;text-decoration:none}.gallery figcaption span:last-child{white-space:nowrap}
 @media (min-width:1081px){.kate-grid{grid-template-columns:300px 1fr!important;gap:80px!important}}.kate-photo img{width:240px!important;height:240px!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover;object-position:50% 22%;border:10px solid #0B0B0B;box-shadow:0 0 0 1px #C4C5CA;display:block}@media (max-width:1080px){.kate-photo img{width:180px!important;height:180px!important;border-width:8px}}
 .kate.dk .kate-creds{color:#D6D1C8}.kate.dk .kate-creds b{color:#fff}.kate.dk .attrs,.kate.dk .attr{border-color:#2a2a2a!important}.kate.dk .attr p{color:#D6D1C8}.kate.dk .attr .n{color:#9A7A86}.kate.dk .label{color:#C4C5CA}.kate.dk .bio p{color:#D6D1C8}.kate.dk .link{color:#fff;border-color:#fff}.kate.dk .kate-photo img{border:0!important;box-shadow:none!important}.kate.dk .attrs{border-top-color:#C4C5CA!important}
+
+/* CCG Heat Map (hero) */
+.hm{background:#131211}
+.hm-map{position:absolute;inset:0}
+.hm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:none}
+.hm-svg{position:absolute;inset:0;width:100%;height:100%}
+.hm-svg .city{font:600 19px 'Inter',sans-serif;letter-spacing:.14em;fill:#D6D6DA;text-transform:uppercase}
+.hm-svg .home{font:700 21px 'Inter',sans-serif;letter-spacing:.14em;fill:#fff;text-transform:uppercase}
+.hm-svg .cdot{fill:#E6E6E8}
+.hm-svg .glow{transition:opacity .5s}
+.hm-svg .core{stroke:#0B0B0B;stroke-width:2;transition:opacity .5s}
+.hm-svg .ring{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:hmring 2.4s ease-out infinite;opacity:0}
+.hm-svg .off{opacity:.12}
+@keyframes hmring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.hm-top{position:absolute;top:34px;left:34px;color:#E6E6E8;z-index:2;display:flex;align-items:center;gap:8px}
+.hm-top b{font-weight:600;color:#fff}
+.hm-card{position:absolute;left:34px;width:min(400px,calc(100% - 68px));bottom:34px;z-index:2;background:rgba(11,11,11,.82);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hm-row{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;width:100%;padding:11px 16px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:500 .95rem 'Inter',sans-serif;text-align:left;cursor:pointer}
+.hm-row i{width:14px;height:14px;display:block}
+.hm-row em{font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#C9C9CE}
+.hm-row em b{font:600 1.05rem 'Inter',sans-serif;color:#fff;letter-spacing:0;margin-right:6px}
+.hm-row.dim{opacity:.45}
+.hm-row:hover,.hm-row.on{background:rgba(255,255,255,.06)}
+.hm-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;color:#A9A9AE}
+.hm-foot a{color:#fff;text-decoration:none;border-bottom:1px solid var(--silver)}
+.hero-img.hm:after{display:none}
+@media (max-width:900px){.hero-img.hm{aspect-ratio:auto;padding-bottom:16px}.hm-map{position:relative;aspect-ratio:1200/1350}.hm-card{position:relative;left:auto;bottom:auto;width:auto;margin:0 16px}.hm-top{top:18px;left:18px}}
+/* sector teasers in Expertise */
+.pv{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#0B0B0B;margin:0 0 22px;border-top:4px solid var(--sc,#7A5C67)}
+.pillar .pv-tag{display:inline-block;font:600 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;background:var(--sc);color:var(--sct,#fff);margin-bottom:4px}
 </style>
 <link rel="stylesheet" href="menu.css">
 </head>
@@ -573,9 +603,16 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
     </div>
     <div class="readout mono"><span><span class="pulse"></span><b>160 AC</b> land offering · Jan 2027</span><span><b>4</b> sectors</span><span><b>CA + WA</b> licensed</span></div>
   </div>
-  <div class="hero-img">
-    <a class="hero-link" href="concepts.html" aria-label="Explore our capabilities"><img src="850-engineering-concept-neutral.jpg" alt="Design studio showroom concept, an AI rendering">
-    <span class="cap">Explore our capabilities →</span></a>
+  <div class="hero-img hm" id="heatmap" aria-label="CCG Heat Map: commercial properties we are tracking across the Coachella Valley">
+    <div class="hm-map">
+      <img src="heatmap-base.jpg" alt="" width="1200" height="1350">
+      <svg class="hm-svg" viewBox="0 0 1200 1350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="hm-top mono"><span class="pulse"></span><b>CCG Heat Map</b> · <span class="hm-asof"></span></div>
+    </div>
+    <div class="hm-card">
+      <div class="hm-rows"></div>
+      <div class="hm-foot mono"><span>Locations approximate</span><a href="#contact">Request the list →</a></div>
+    </div>
   </div>
 </section>
 
@@ -626,25 +663,33 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
       <p>Every engagement starts with the same discipline: data on location, zoning, power and long-term value, then a clear plan, a tight timeline and a hard look at the numbers.</p>
     </div>
     <div class="pillars reveal line-draw">
-      <div class="pillar">
+      <div class="pillar" style="--sc:#7A5C67;--sct:#fff">
+        <video class="pv" src="heatmap-historic.mp4" poster="heatmap-historic-poster.jpg" muted loop playsinline preload="none" aria-label="CCG Heat Map, historic and cultural"></video>
+        <span class="pv-tag">Heat Map</span>
         <div class="n">01</div>
         <h3>Historic and Cultural</h3>
         <p>Mid-century and landmark buildings matched to the brands and buyers who will pay for their story.</p>
         <ul><li>Architect, era and designation</li><li>Mills Act and design review</li><li>Adaptive reuse strategy</li></ul>
       </div>
-      <div class="pillar">
+      <div class="pillar" style="--sc:#48607C;--sct:#fff">
+        <video class="pv" src="heatmap-flex.mp4" poster="heatmap-flex-poster.jpg" muted loop playsinline preload="none" aria-label="CCG Heat Map, flex and industrial"></video>
+        <span class="pv-tag">Heat Map</span>
         <div class="n">02</div>
         <h3>Flex and Industrial</h3>
         <p>Small-bay, contractor and distribution space along the I-10 corridor and into the east valley.</p>
         <ul><li>Clear height, loading and yard</li><li>Power and zoning fit</li><li>Tenant and owner-user representation</li></ul>
       </div>
-      <div class="pillar">
+      <div class="pillar" style="--sc:#D6B642;--sct:#0B0B0B">
+        <video class="pv" src="heatmap-hospitality.mp4" poster="heatmap-hospitality-poster.jpg" muted loop playsinline preload="none" aria-label="CCG Heat Map, hospitality"></video>
+        <span class="pv-tag">Heat Map</span>
         <div class="n">03</div>
         <h3>Hospitality</h3>
         <p>Boutique hotels, spa and wellness, and restaurants, repositioned around a concept and a guest.</p>
         <ul><li>Concept-led repositioning</li><li>Guest amenity programs</li><li>Business and real estate sales</li></ul>
       </div>
-      <div class="pillar">
+      <div class="pillar" style="--sc:#3A6C64;--sct:#fff">
+        <video class="pv" src="heatmap-tech.mp4" poster="heatmap-tech-poster.jpg" muted loop playsinline preload="none" aria-label="CCG Heat Map, tech and infrastructure"></video>
+        <span class="pv-tag">Heat Map</span>
         <div class="n">04</div>
         <h3>Tech and Infrastructure</h3>
         <p>Power-ready sites and land, vetted on the infrastructure that decides whether a project can happen.</p>
@@ -967,6 +1012,48 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
   if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in")}); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.12, rootMargin:"0px 0px -40px 0px"});
   els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+<script src="heatmap-data.js"></script>
+<script>
+(function(){
+  var D=window.CCG_HEATMAP, box=document.getElementById("heatmap"); if(!D||!box) return;
+  var V=D.view, C=Math.cos(33.8*Math.PI/180), NS="http://www.w3.org/2000/svg";
+  function P(la,lo){return [(lo-V.lon)*C*V.k+V.w/2, -(la-V.lat)*V.k+V.h/2];}
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  var svg=box.querySelector(".hm-svg"), defs=el("defs",{});
+  svg.appendChild(defs);
+  D.cities.forEach(function(c){var p=P(c[1],c[2]);svg.appendChild(el("circle",{cx:p[0],cy:p[1],r:5,"class":"cdot"}));var L=c[3]==="l"; var t=el("text",{x:p[0]+(L?-14:14),y:p[1]+7,"class":"city","text-anchor":L?"end":"start"});t.textContent=c[0];svg.appendChild(t);});
+  var h=P(D.home[1],D.home[2]);
+  [["El Paseo",0],["Palm Desert",30]].forEach(function(r){var t=el("text",{x:h[0]+4,y:h[1]+52+r[1],"class":"home","text-anchor":"end"});t.textContent=r[0];svg.appendChild(t);});
+  var groups={};
+  D.sectors.forEach(function(s){
+    var g=el("g",{"data-k":s.key}); groups[s.key]=g;
+    var gr=el("radialGradient",{id:"hg-"+s.key}); gr.appendChild(el("stop",{offset:"0","stop-color":s.color,"stop-opacity":".75"})); gr.appendChild(el("stop",{offset:"1","stop-color":s.color,"stop-opacity":"0"})); defs.appendChild(gr);
+    s.points.forEach(function(q,i){var p=P(q[0],q[1]);
+      g.appendChild(el("circle",{cx:p[0],cy:p[1],r:46,fill:"url(#hg-"+s.key+")","class":"glow"}));
+      var ring=el("circle",{cx:p[0],cy:p[1],r:12,stroke:s.color,"class":"ring"}); ring.style.animationDelay=(i*0.37%2.4)+"s"; g.appendChild(ring);
+      g.appendChild(el("circle",{cx:p[0],cy:p[1],r:8,fill:s.color,"class":"core"}));});
+    svg.appendChild(g);
+  });
+  box.querySelector(".hm-asof").textContent="As of "+D.asof;
+  var rows=box.querySelector(".hm-rows");
+  D.sectors.forEach(function(s){
+    var b=document.createElement("button"); b.className="hm-row"; b.type="button"; b.dataset.k=s.key;
+    b.innerHTML='<i style="background:'+s.color+'"></i><span>'+s.name+'</span><em>'+(s.tracked!=null?'<b>'+s.tracked+'</b>'+s.word:s.word)+'</em>';
+    rows.appendChild(b);
+  });
+  var cur=null, auto=true, keys=D.sectors.filter(function(s){return s.points.length}).map(function(s){return s.key}), ai=0;
+  function show(k){cur=k;
+    rows.querySelectorAll(".hm-row").forEach(function(r){r.classList.toggle("on",r.dataset.k===k);r.classList.toggle("dim",k&&r.dataset.k!==k);});
+    for(var g in groups) groups[g].classList.toggle("off",!!k&&g!==k);}
+  rows.addEventListener("click",function(e){var r=e.target.closest(".hm-row"); if(!r) return; auto=false; show(cur===r.dataset.k?null:r.dataset.k);});
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    setInterval(function(){ if(!auto) return; ai=(ai+1)%(keys.length+1); show(ai<keys.length?keys[ai]:null); },3200);
+  }
+  /* sector teasers play only while on screen */
+  var vids=document.querySelectorAll("video.pv");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target; if(en.isIntersecting){v.preload="auto";var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});},{threshold:.35}); vids.forEach(function(v){io.observe(v);});}
 })();
 </script>
 <script src="menu.js"></script>
