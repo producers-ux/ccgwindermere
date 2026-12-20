@@ -668,7 +668,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
   <div class="wrap hdr">
     <a class="brand brand-row" href="/" aria-label="Commercial Capital Group home"><img class="ccg-mark" src="ccg-mark.svg" alt="" width="38" height="38"><div class="brand-txt"><b>Commercial Capital Group</b><span>Coachella Valley · Commercial Advisory</span></div></a>
     <nav class="main">
-      <a href="#featured">Listings</a>
+      <a href="listings.html">Find space</a>
       <a href="#sectors">Expertise</a>
       <a href="#toolkit">Toolkit</a>
       <a href="journal.html">Good Bones</a>
@@ -730,28 +730,28 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
     </div>
     <div class="pillars reveal line-draw">
       <div class="pillar" style="--sc:#7A5C67;--sct:#fff;--scl:#CDAEBA">
-        <a class="sx" href="focus.html#historic" data-images="sector/historic-1.jpg,sector/historic-2.jpg,sector/historic-3.jpg" data-sector="Historic + cultural"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
+        <a class="sx" href="listings.html?sector=historic" data-images="sector/historic-1.jpg,sector/historic-2.jpg,sector/historic-3.jpg" data-sector="Historic + cultural"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">01</div>
         <h3>Historic and Cultural</h3>
         <p>Mid-century and landmark buildings matched to the brands and buyers who will pay for their story.</p>
         <ul><li>Architect, era and designation</li><li>Mills Act and design review</li><li>Adaptive reuse strategy</li></ul>
       </div>
       <div class="pillar" style="--sc:#48607C;--sct:#fff;--scl:#A3B8D0">
-        <a class="sx" href="focus.html#flex" data-images="sector/flex-2.jpg,sector/flex-1.jpg,sector/flex-3.jpg" data-sector="Flex + industrial"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
+        <a class="sx" href="listings.html?sector=flex" data-images="sector/flex-2.jpg,sector/flex-1.jpg,sector/flex-3.jpg" data-sector="Flex + industrial"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">02</div>
         <h3>Flex and Industrial</h3>
         <p>Small-bay, contractor and distribution space along the I-10 corridor and into the east valley.</p>
         <ul><li>Clear height, loading and yard</li><li>Power and zoning fit</li><li>Tenant and owner-user representation</li></ul>
       </div>
       <div class="pillar" style="--sc:#D6B642;--sct:#0B0B0B;--scl:#E2C766">
-        <a class="sx" href="focus.html#hospitality" data-images="sector/hospitality-1.jpg,sector/hospitality-2.jpg,sector/hospitality-3.jpg" data-sector="Boutique hospitality"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
+        <a class="sx" href="listings.html?sector=hospitality" data-images="sector/hospitality-1.jpg,sector/hospitality-2.jpg,sector/hospitality-3.jpg" data-sector="Boutique hospitality"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">03</div>
         <h3>Hospitality</h3>
         <p>Boutique hotels, spa and wellness, and restaurants, repositioned around a concept and a guest.</p>
         <ul><li>Concept-led repositioning</li><li>Guest amenity programs</li><li>Business and real estate sales</li></ul>
       </div>
       <div class="pillar" style="--sc:#3A6C64;--sct:#fff;--scl:#93C6BC">
-        <a class="sx" href="focus.html#tech" data-images="sector/tech-1.jpg,sector/tech-2.jpg,sector/tech-3.jpg" data-sector="Tech + infrastructure"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
+        <a class="sx" href="listings.html?sector=tech" data-images="sector/tech-1.jpg,sector/tech-2.jpg,sector/tech-3.jpg" data-sector="Tech + infrastructure"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">04</div>
         <h3>Tech and Infrastructure</h3>
         <p>Power-ready sites and land, vetted on the infrastructure that decides whether a project can happen.</p>
@@ -1124,6 +1124,11 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
     rows.querySelectorAll(".hm-row").forEach(function(r){r.classList.toggle("on",r.dataset.k===k);r.classList.toggle("dim",!!k&&r.dataset.k!==k);});
     for(var g in groups) groups[g].classList.toggle("off",!!k&&g!==k);}
   rows.addEventListener("click",function(e){var r=e.target.closest(".hm-row"); if(!r) return; auto=false; show(cur===r.dataset.k?null:r.dataset.k);});
+  /* other pages (Find space) can drive the map, and ?sector= opens it filtered */
+  var KEYS={historic:"Historic + cultural",hospitality:"Boutique hospitality",flex:"Flex + industrial",tech:"Tech + infrastructure"};
+  window.CCGHM={keys:KEYS,show:function(name){auto=false;show(name||null);document.dispatchEvent(new CustomEvent("ccghm",{detail:name||null}));}};
+  rows.addEventListener("click",function(){document.dispatchEvent(new CustomEvent("ccghm",{detail:cur}));});
+  var qs=new URLSearchParams(location.search).get("sector"); if(qs&&KEYS[qs]){auto=false;cur=KEYS[qs];}
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
     setInterval(function(){ if(!auto||!live.length) return; ai=(ai+1)%(live.length+1); show(ai<live.length?live[ai]:null); },3200);
   }
