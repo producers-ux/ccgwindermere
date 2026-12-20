@@ -84,15 +84,28 @@
     data._subject = "New CCG lead: " + form.dataset.source + (data.request ? " (" + data.request + ")" : "");
     data.source = form.dataset.source; data.page = location.pathname; data._template = "table"; data._captcha = "false";
     const label = btn.textContent; btn.disabled = true; btn.textContent = "Sending";
-    let sent = false;
-    try{ const r = await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body: JSON.stringify(data)}); sent = r.ok; }catch(err){}
+    let sent = false, why = "";
+    /* never hang: give FormSubmit 12 seconds, and read its answer, since it returns 200 even when it refuses */
+    try{
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+      const r = await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body: JSON.stringify(data), signal: ctl.signal});
+      clearTimeout(t);
+      const j = await r.json().catch(() => ({}));
+      sent = r.ok && String(j.success) === "true";
+      why = j.message || "";
+    }catch(err){ why = "timeout"; }
     toKlaviyo(data.email, form.dataset.source);
     const ok = form.querySelector(".ok") || form.nextElementSibling;
     if(sent){ form.querySelectorAll("input,select,textarea,button").forEach(el => el.disabled = true); if(ok) ok.style.display = "block"; btn.textContent = "Sent"; }
     else{
+      if(why) console.warn("CCG lead form:", why);
       const body = Object.entries(data).filter(([k]) => !k.startsWith("_")).map(([k,v]) => k + ": " + v).join("\n");
-      location.href = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent(data._subject) + "&body=" + encodeURIComponent(body);
+      const mail = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent(data._subject) + "&body=" + encodeURIComponent(body);
       btn.disabled = false; btn.textContent = label;
+      let note = form.parentNode.querySelector(".lead-fail");
+      if(!note){ note = document.createElement("div"); note.className = "lead-fail"; form.insertAdjacentElement("afterend", note); }
+      note.innerHTML = 'That didn\'t go through. <a href="' + mail + '">Email Kate directly</a> or call <a href="tel:+18442248326">1-844-CCG-TEAM</a>.';
+      note.style.cssText = "display:block;margin-top:12px;font-size:.9rem";
     }
   });
 
