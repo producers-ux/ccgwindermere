@@ -42,12 +42,16 @@
 <div id="app"></div></div>
 </main><script>
 const sample=[
-{id:850,name:"850 N Palm Canyon Dr, Palm Springs",type:"Lease",price:"$4.25 / SF / month ($17,765 / month)",size:"4,180 SF",status:"Listing figures",note:"Mid-century building in the Uptown Design District, formerly Arthur Elrod\u2019s design studio. Storefront glass, high ceilings, skylights and private parking. Rent excludes utilities, property expenses and building services."},
-{id:707,name:"Former TRIO space, 707 N Palm Canyon Dr",type:"Lease",price:"$15,275 / month, modified net",size:"About 4,700 SF",status:"Confirm availability",note:"Restaurant space in the Turonnet Building, designed in 1962 by John Porter Clark and Albert Frey. Shared parking."},
-{id:745,name:"Turonnet Building, 707-745 N Palm Canyon Dr",type:"Sale",price:"$4,400,000",size:"8,830 SF",status:"Confirm availability",note:"The whole Clark and Frey building, with a bank and art gallery history. Check tenant occupancy and historic designation before relying on it."}];
+{id:1,name:"Sample: mid-century retail building, Palm Springs",type:"Lease",price:"$3.50 / SF / month",size:"4,200 SF",status:"Sample",note:"Sample property for the demo. Your own list comes from Kate as a private link."},
+{id:2,name:"Sample: 12-key courtyard hotel, Palm Springs",type:"Sale",price:"$3,450,000",size:"6,800 SF",status:"Sample",note:"Sample property for the demo."},
+{id:3,name:"Sample: small-bay flex, Indio",type:"Lease",price:"$1.35 / SF / month",size:"8,400 SF",status:"Sample",note:"Sample property for the demo."},
+{id:4,name:"Sample: former bank, gallery-ready, Palm Desert",type:"Sale",price:"$2,350,000",size:"5,100 SF",status:"Sample",note:"Sample property for the demo."}];
 let S={list:sample,ans:{}};
-try{const x=JSON.parse(localStorage.getItem("ccg2"));if(x&&x.list)S=x}catch(e){}
-const save=()=>{try{localStorage.setItem("ccg2",JSON.stringify(S))}catch(e){}};
+try{const x=JSON.parse(localStorage.getItem("ccg3"));if(x&&x.list)S=x}catch(e){}
+function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(t){t=t.replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIComponent(escape(atob(t))))}
+if(location.hash.indexOf("#list=")===0){try{const L=b64d(location.hash.slice(6));if(Array.isArray(L)&&L.length){const k=JSON.stringify(L.map(p=>p.id));if(JSON.stringify(S.list.map(p=>p.id))!==k)S={list:L,ans:{}};}}catch(e){}}
+const save=()=>{try{localStorage.setItem("ccg3",JSON.stringify(S))}catch(e){}};
 const app=document.getElementById("app");
 function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);return e}
 const ans=id=>S.ans[id]||(S.ans[id]={pick:"",q:""});
@@ -57,6 +61,7 @@ b.onclick=()=>{t.value=summary();t.hidden=false;t.select();navigator.clipboard?.
 d.append(b,t);return d}
 function client(){
 app.append(el("p","Mark each property and add any questions, then send your picks to Kate at the bottom of the page.",{className:"m"}));
+if(S.list.every(p=>p.status==="Sample"))app.append(el("p","These are sample properties. Kate sends each client their own list as a private link.",{className:"m"}));
 S.list.forEach(p=>{const c=el("article"),r=el("div","",{className:"row"});
 c.append(el("h2",p.name),el("p",p.price,{className:"price"}),el("p",p.type+", "+p.size+". "+p.status+"."),el("p",p.note,{className:"m"}));
 ["Want to tour","Maybe","Pass"].forEach(k=>{const b=el("button",k);const set=()=>b.setAttribute("aria-pressed",ans(p.id).pick===k);set();
@@ -73,6 +78,10 @@ S.list.forEach(p=>{const d=el("div","",{className:"box"}),a=S.ans[p.id]||{},x=el
 x.onclick=()=>{S.list=S.list.filter(i=>i!==p);delete S.ans[p.id];save();render()};
 d.append(el("h2",p.name),el("p",(a.pick||"No answer yet")+(a.q?". Asked: "+a.q:"")),x);app.append(d)});
 app.append(copyBox("Copy response summary"));
+const lk=el("div","",{className:"box"}),lb=el("button","Copy client link",{className:"go"}),lt=el("textarea","",{readOnly:true,rows:3,hidden:true});
+lb.onclick=()=>{lt.value=location.href.split("#")[0]+"#list="+b64e(S.list.map(p=>({id:p.id,name:p.name,type:p.type,price:p.price,size:p.size,status:p.status,note:p.note})));lt.hidden=false;lt.select();navigator.clipboard?.writeText(lt.value).then(()=>lb.textContent="Link copied",()=>lb.textContent="Select the link below to copy")};
+lk.append(el("p","Send this link to the client. Only people with the link see these properties.",{className:"m"}),lb,lt);app.append(lk);
+if(S.list.every(p=>p.status==="Sample")){const rs=el("button","Clear samples");rs.onclick=()=>{S={list:[],ans:{}};save();render()};app.append(rs)}
 const f=el("form");f.append(el("h2","Add a listing"));
 const field=(name,label,req)=>{const i=el("input","",{name,placeholder:label,ariaLabel:label,required:!!req});f.append(i)};
 field("name","Property name or address",1);field("price","Rate or price",1);field("size","Size (SF)");field("note","Site read: location, zoning, power");
@@ -81,7 +90,7 @@ sel("type",["Lease","Sale"]);sel("status",["Listing figures","Broker confirmed",
 f.append(el("button","Add listing",{className:"go"}));
 f.onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f));o.id=Date.now();o.size=o.size||"Size not listed";S.list.push(o);save();render()};
 app.append(f)}
-function render(){const v=location.hash==="#agent"?"agent":"client";app.textContent="";
+function render(){const v=location.hash==="#agent"?"agent":"client";if(location.hash.indexOf("#list=")===0)save();app.textContent="";
 document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));v==="agent"?agent():client()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;render()});
 onhashchange=render;render();
