@@ -3,6 +3,9 @@
 (function(){
   const KEY = "ccg-compare-v1";
   const LEAD_EMAIL = "kate.ccgteam@gmail.com";
+  /* Leads go to the private "CCG Leads" Google Sheet (Apps Script web app), which also emails Kate.
+     Paste the web app URL here. While it's empty, forms fall back to FormSubmit. */
+  const LEAD_ENDPOINT = "";
   /* To also add leads to the CCG list in Klaviyo, fill in the public site key and list ID. */
   const KLAVIYO_COMPANY_ID = "", KLAVIYO_LIST_ID = "";
   async function toKlaviyo(email, source){
@@ -88,7 +91,9 @@
     /* never hang: give FormSubmit 12 seconds, and read its answer, since it returns 200 even when it refuses */
     try{
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
-      const r = await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body: JSON.stringify(data), signal: ctl.signal});
+      const r = LEAD_ENDPOINT
+        ? await fetch(LEAD_ENDPOINT, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data), signal: ctl.signal, redirect:"follow"})
+        : await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body: JSON.stringify(data), signal: ctl.signal});
       clearTimeout(t);
       const j = await r.json().catch(() => ({}));
       sent = r.ok && String(j.success) === "true";
