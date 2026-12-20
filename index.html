@@ -641,6 +641,24 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .mark-cell:hover{background:rgba(122,92,103,.06)}
 @media (max-width:900px){.bg-arcs{width:360px;height:360px;margin-top:-180px}.bg-arcs.rt{right:-200px}.bg-arcs.lf{left:-200px}}
 @media (prefers-reduced-motion:reduce){.bg-arcs g,.head:after,.head:before{transition:none}.capc,.tool,.tp,.pf{transition:none}}
+
+/* sector photo slides */
+.sx .sx-slides{position:absolute;inset:0;z-index:0}
+.sx .sx-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 6s ease}
+.sx .sx-slides img.on{opacity:1;transform:scale(1)}
+.sx:before{z-index:1}
+.sx>*:not(.sx-slides){z-index:2}
+.sx.has-photos:before{background:linear-gradient(180deg,rgba(11,11,11,.35) 0%,rgba(11,11,11,0) 30%,rgba(11,11,11,.1) 55%,rgba(11,11,11,.88) 100%)}
+.sx-dots{position:absolute;right:20px;bottom:24px;display:flex;gap:5px}
+.sx-dots i{width:6px;height:6px;background:rgba(255,255,255,.4)}
+.sx-dots i.on{background:var(--scl,var(--sc))}
+.sx-cap{position:absolute;left:20px;top:44px;font:500 .55rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+
+.sx.has-photos{justify-content:flex-start}
+.sx.has-photos .sx-body{margin-top:auto;margin-bottom:14px}
+.sx.has-photos .sx-n{font-size:2.3rem}
+.sx.has-photos[data-empty] .sx-n{font-size:1.7rem}
+
 </style>
 <link rel="stylesheet" href="menu.css">
 </head>
@@ -712,28 +730,28 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
     </div>
     <div class="pillars reveal line-draw">
       <div class="pillar" style="--sc:#7A5C67;--sct:#fff;--scl:#CDAEBA">
-        <a class="sx" href="focus.html#historic" data-sector="Historic + cultural"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
+        <a class="sx" href="focus.html#historic" data-images="sector/historic-1.jpg,sector/historic-2.jpg,sector/historic-3.jpg" data-sector="Historic + cultural"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">01</div>
         <h3>Historic and Cultural</h3>
         <p>Mid-century and landmark buildings matched to the brands and buyers who will pay for their story.</p>
         <ul><li>Architect, era and designation</li><li>Mills Act and design review</li><li>Adaptive reuse strategy</li></ul>
       </div>
       <div class="pillar" style="--sc:#48607C;--sct:#fff;--scl:#A3B8D0">
-        <a class="sx" href="focus.html#flex" data-sector="Flex + industrial"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
+        <a class="sx" href="focus.html#flex" data-images="sector/flex-2.jpg,sector/flex-1.jpg,sector/flex-3.jpg" data-sector="Flex + industrial"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">02</div>
         <h3>Flex and Industrial</h3>
         <p>Small-bay, contractor and distribution space along the I-10 corridor and into the east valley.</p>
         <ul><li>Clear height, loading and yard</li><li>Power and zoning fit</li><li>Tenant and owner-user representation</li></ul>
       </div>
       <div class="pillar" style="--sc:#D6B642;--sct:#0B0B0B;--scl:#E2C766">
-        <a class="sx" href="focus.html#hospitality" data-sector="Boutique hospitality"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
+        <a class="sx" href="focus.html#hospitality" data-images="sector/hospitality-1.jpg,sector/hospitality-2.jpg,sector/hospitality-3.jpg" data-sector="Boutique hospitality"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">03</div>
         <h3>Hospitality</h3>
         <p>Boutique hotels, spa and wellness, and restaurants, repositioned around a concept and a guest.</p>
         <ul><li>Concept-led repositioning</li><li>Guest amenity programs</li><li>Business and real estate sales</li></ul>
       </div>
       <div class="pillar" style="--sc:#3A6C64;--sct:#fff;--scl:#93C6BC">
-        <a class="sx" href="focus.html#tech" data-sector="Tech + infrastructure"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
+        <a class="sx" href="focus.html#tech" data-images="sector/tech-1.jpg,sector/tech-2.jpg,sector/tech-3.jpg" data-sector="Tech + infrastructure"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
         <div class="n">04</div>
         <h3>Tech and Infrastructure</h3>
         <p>Power-ready sites and land, vetted on the infrastructure that decides whether a project can happen.</p>
@@ -1143,6 +1161,24 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
   addEventListener("scroll",function(){requestAnimationFrame(spin);},{passive:true}); spin();
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("lit");io.unobserve(e.target);}});},{threshold:.6});
     heads.forEach(function(h){io.observe(h);});} else heads.forEach(function(h){h.classList.add("lit");});
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll(".sx[data-images]").forEach(function(c,ci){
+    var list=c.dataset.images.split(",").filter(Boolean); if(!list.length) return;
+    c.classList.add("has-photos");
+    var box=document.createElement("span"); box.className="sx-slides";
+    list.forEach(function(src,i){var im=new Image(); im.src=src; im.alt=""; im.loading="lazy"; if(!i) im.className="on"; box.appendChild(im);});
+    c.insertBefore(box,c.firstChild);
+    var cap=document.createElement("span"); cap.className="sx-cap"; cap.textContent="Sector imagery, illustrative"; c.appendChild(cap);
+    if(list.length<2) return;
+    var dots=document.createElement("span"); dots.className="sx-dots";
+    list.forEach(function(_,i){var d=document.createElement("i"); if(!i) d.className="on"; dots.appendChild(d);}); c.appendChild(dots);
+    var n=0, ims=box.children, ds=dots.children;
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    setTimeout(function(){ setInterval(function(){ ims[n].classList.remove("on"); ds[n].classList.remove("on"); n=(n+1)%ims.length; ims[n].classList.add("on"); ds[n].classList.add("on"); },4200); }, ci*900);
+  });
 })();
 </script>
 <script src="menu.js"></script>
