@@ -1021,36 +1021,62 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
   var V=D.view, C=Math.cos(33.8*Math.PI/180), NS="http://www.w3.org/2000/svg";
   function P(la,lo){return [(lo-V.lon)*C*V.k+V.w/2, -(la-V.lat)*V.k+V.h/2];}
   function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
-  var svg=box.querySelector(".hm-svg"), defs=el("defs",{});
-  svg.appendChild(defs);
-  D.cities.forEach(function(c){var p=P(c[1],c[2]);svg.appendChild(el("circle",{cx:p[0],cy:p[1],r:5,"class":"cdot"}));var L=c[3]==="l"; var t=el("text",{x:p[0]+(L?-14:14),y:p[1]+7,"class":"city","text-anchor":L?"end":"start"});t.textContent=c[0];svg.appendChild(t);});
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  var svg=box.querySelector(".hm-svg"), rows=box.querySelector(".hm-rows");
+  var base=document.createDocumentFragment(), defs=el("defs",{}); base.appendChild(defs);
+  D.cities.forEach(function(c){var p=P(c[1],c[2]),L=c[3]==="l";base.appendChild(el("circle",{cx:p[0],cy:p[1],r:5,"class":"cdot"}));var t=el("text",{x:p[0]+(L?-14:14),y:p[1]+7,"class":"city","text-anchor":L?"end":"start"});t.textContent=c[0];base.appendChild(t);});
   var h=P(D.home[1],D.home[2]);
-  [["El Paseo",0],["Palm Desert",30]].forEach(function(r){var t=el("text",{x:h[0]+4,y:h[1]+52+r[1],"class":"home","text-anchor":"end"});t.textContent=r[0];svg.appendChild(t);});
-  var groups={};
-  D.sectors.forEach(function(s){
-    var g=el("g",{"data-k":s.key}); groups[s.key]=g;
-    var gr=el("radialGradient",{id:"hg-"+s.key}); gr.appendChild(el("stop",{offset:"0","stop-color":s.color,"stop-opacity":".75"})); gr.appendChild(el("stop",{offset:"1","stop-color":s.color,"stop-opacity":"0"})); defs.appendChild(gr);
-    s.points.forEach(function(q,i){var p=P(q[0],q[1]);
-      g.appendChild(el("circle",{cx:p[0],cy:p[1],r:46,fill:"url(#hg-"+s.key+")","class":"glow"}));
-      var ring=el("circle",{cx:p[0],cy:p[1],r:12,stroke:s.color,"class":"ring"}); ring.style.animationDelay=(i*0.37%2.4)+"s"; g.appendChild(ring);
-      g.appendChild(el("circle",{cx:p[0],cy:p[1],r:8,fill:s.color,"class":"core"}));});
-    svg.appendChild(g);
-  });
-  box.querySelector(".hm-asof").textContent="As of "+D.asof;
-  var rows=box.querySelector(".hm-rows");
-  D.sectors.forEach(function(s){
-    var b=document.createElement("button"); b.className="hm-row"; b.type="button"; b.dataset.k=s.key;
-    b.innerHTML='<i style="background:'+s.color+'"></i><span>'+s.name+'</span><em>'+(s.tracked!=null?'<b>'+s.tracked+'</b>'+s.word:s.word)+'</em>';
-    rows.appendChild(b);
-  });
-  var cur=null, auto=true, keys=D.sectors.filter(function(s){return s.points.length}).map(function(s){return s.key}), ai=0;
+  [["El Paseo",0],["Palm Desert",30]].forEach(function(r){var t=el("text",{x:h[0]+4,y:h[1]+52+r[1],"class":"home","text-anchor":"end"});t.textContent=r[0];base.appendChild(t);});
+  D.sectors.forEach(function(s,i){var gr=el("radialGradient",{id:"hg"+i});gr.appendChild(el("stop",{offset:"0","stop-color":s.color,"stop-opacity":".75"}));gr.appendChild(el("stop",{offset:"1","stop-color":s.color,"stop-opacity":"0"}));defs.appendChild(gr);});
+  svg.appendChild(base);
+  var layer=el("g",{}); svg.appendChild(layer);
+  var groups={}, cur=null, auto=true, live=[], ai=0;
+  function draw(list,asof){
+    box.querySelector(".hm-asof").textContent="As of "+asof;
+    while(layer.firstChild) layer.removeChild(layer.firstChild); rows.innerHTML=""; groups={};
+    var perArea={}, counts={}, ours=[];
+    D.sectors.forEach(function(s,i){var g=el("g",{});groups[s.name]=g;layer.appendChild(g);counts[s.name]=0;});
+    list.forEach(function(r){
+      var sec=r[0], area=r[1], st=(r[2]||"").toLowerCase(); var si=D.sectors.findIndex(function(s){return s.name===sec;});
+      if(si<0||st==="off market"||!D.areas[area]) return;
+      counts[sec]++;
+      if(st==="our listing"){ours.push(r);return;}
+      var n=perArea[area]=(perArea[area]||0)+1, c=D.areas[area];
+      var ang=n*2.399, rad=0.0042*Math.sqrt(n-1+0.3);   /* spread dots around the area center */
+      var p=P(c[0]+rad*Math.sin(ang), c[1]+rad*Math.cos(ang)/C), g=groups[sec], col=D.sectors[si].color;
+      g.appendChild(el("circle",{cx:p[0],cy:p[1],r:46,fill:"url(#hg"+si+")","class":"glow"}));
+      var ring=el("circle",{cx:p[0],cy:p[1],r:12,stroke:col,"class":"ring"}); ring.style.animationDelay=((n*0.37)%2.4)+"s"; g.appendChild(ring);
+      g.appendChild(el("circle",{cx:p[0],cy:p[1],r:8,fill:col,"class":"core"}));
+    });
+    /* our own listings: a named white pin, linked to the listing page */
+    ours.forEach(function(r){var c=D.areas[r[1]], p=P(c[0],c[1]), a=el("a",{href:r[4]||"#featured"});
+      a.appendChild(el("rect",{x:p[0]-13,y:p[1]-13,width:26,height:26,fill:"#fff",stroke:"#0B0B0B","stroke-width":3}));
+      var t=el("text",{x:p[0]+20,y:p[1]-18,"class":"home"}); t.textContent=r[3]||"Our listing"; a.appendChild(t); layer.appendChild(a);});
+    D.sectors.forEach(function(s){
+      var b=document.createElement("button"); b.className="hm-row"; b.type="button"; b.dataset.k=s.name; var n=counts[s.name];
+      b.innerHTML='<i style="background:'+s.color+'"></i><span>'+esc(s.name)+'</span><em>'+(n?'<b>'+n+'</b>tracked':'List in progress')+'</em>';
+      rows.appendChild(b);
+    });
+    live=D.sectors.filter(function(s){return counts[s.name];}).map(function(s){return s.name;});
+    show(cur);
+  }
   function show(k){cur=k;
-    rows.querySelectorAll(".hm-row").forEach(function(r){r.classList.toggle("on",r.dataset.k===k);r.classList.toggle("dim",k&&r.dataset.k!==k);});
+    rows.querySelectorAll(".hm-row").forEach(function(r){r.classList.toggle("on",r.dataset.k===k);r.classList.toggle("dim",!!k&&r.dataset.k!==k);});
     for(var g in groups) groups[g].classList.toggle("off",!!k&&g!==k);}
   rows.addEventListener("click",function(e){var r=e.target.closest(".hm-row"); if(!r) return; auto=false; show(cur===r.dataset.k?null:r.dataset.k);});
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
-    setInterval(function(){ if(!auto) return; ai=(ai+1)%(keys.length+1); show(ai<keys.length?keys[ai]:null); },3200);
+    setInterval(function(){ if(!auto||!live.length) return; ai=(ai+1)%(live.length+1); show(ai<live.length?live[ai]:null); },3200);
   }
+  draw(D.rows, D.asof);  /* backup copy first, then the live sheet */
+  function csv(t){var out=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var ch=t[i];
+    if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++;}else q=false;}else f+=ch;}
+    else if(ch=='"')q=true;else if(ch==","){row.push(f);f="";}else if(ch=="\n"){row.push(f);out.push(row);row=[];f="";}else if(ch!="\r")f+=ch;}
+    if(f||row.length){row.push(f);out.push(row);}return out;}
+  var u="https://docs.google.com/spreadsheets/d/"+D.sheetId+"/gviz/tq?tqx=out:csv&sheet=";
+  Promise.all([fetch(u+"Map").then(function(r){return r.text();}),fetch(u+"Settings&range=A1:B1").then(function(r){return r.text();})])
+    .then(function(res){var m=csv(res[0]).slice(1).filter(function(r){return r[0];}), s=csv(res[1]);
+      draw(m.map(function(r){return [r[0],r[1],r[2],r[3],r[4]];}), (s[0]&&s[0][1])||D.asof);})
+    .catch(function(){});
   /* sector teasers play only while on screen */
   var vids=document.querySelectorAll("video.pv");
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target; if(en.isIntersecting){v.preload="auto";var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});},{threshold:.35}); vids.forEach(function(v){io.observe(v);});}
