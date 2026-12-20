@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CCG email signature</title>
+<style>
+body{margin:0;background:#f2f0ec;font:16px/1.5 Helvetica,Arial,sans-serif;color:#141413}
+.wrap{max-width:760px;margin:0 auto;padding:48px 24px}
+h1{font-size:28px;margin:0 0 8px}
+ol{padding-left:20px}li{margin:6px 0}
+.card{background:#fff;border:1px solid #ddd8d0;padding:32px;margin:28px 0}
+button{font:600 13px Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#0B0B0B;color:#fff;border:0;padding:14px 22px;cursor:pointer}
+.ok{margin-left:14px;color:#3A6C64;font-weight:600}
+small{color:#6b655f}
+</style></head><body><div class="wrap">
+<h1>CCG email signature</h1>
+<p>For kate.ccgteam@gmail.com. Open this page on your computer in Chrome.</p>
+<ol>
+<li>Click <b>Copy signature</b>.</li>
+<li>In Gmail, open Settings (the gear), then <b>See all settings</b>.</li>
+<li>Under <b>Signature</b>, create a new one named CCG, click in the box and paste.</li>
+<li>Set it as the default for new emails and replies, then <b>Save Changes</b> at the bottom.</li>
+</ol>
+<p><button type="button" id="copy">Copy signature</button><span class="ok" id="ok" hidden>Copied. Paste it into Gmail.</span></p>
+<div class="card">
+<div id="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:'Inter Tight',Helvetica,Arial,sans-serif;color:#141413">
+<tr>
+<td valign="top" style="padding:2px 16px 0 0"><a href="https://844ccgteam.com" style="text-decoration:none"><img src="https://844ccgteam.com/sig/ccg-badge.png" width="56" height="56" alt="CCG" style="display:block;border:0;width:56px;height:56px"></a></td>
+<td valign="top" style="padding:0">
+<div style="font-size:17px;line-height:22px;font-weight:700;color:#0B0B0B;letter-spacing:-0.2px">Kate Pawlicki Bourne</div>
+<div style="font-size:13px;line-height:19px;color:#5c5752">Commercial Real Estate · Tenant, Buyer + Owner Representation</div>
+<div style="font-family:'IBM Plex Mono',Menlo,Consolas,monospace;font-size:11px;line-height:18px;letter-spacing:1.6px;color:#7A5C67;font-weight:600;padding-top:3px">COMMERCIAL CAPITAL GROUP · WINDERMERE COMMERCIAL</div>
+</td>
+</tr>
+<tr><td colspan="2" style="padding:12px 0 10px"><div style="height:2px;line-height:2px;font-size:0;background:#8A6C76;width:420px;max-width:100%">&nbsp;</div></td></tr>
+<tr><td colspan="2" style="font-size:13px;line-height:20px;color:#141413">
+<a href="tel:+18442248326" style="color:#0B0B0B;text-decoration:none;font-weight:600">1-844-CCG-TEAM</a> &nbsp;·&nbsp; <a href="mailto:kate.ccgteam@gmail.com" style="color:#141413;text-decoration:none">kate.ccgteam@gmail.com</a> &nbsp;·&nbsp; <a href="https://844ccgteam.com" style="color:#7A5C67;text-decoration:none;font-weight:600">844ccgteam.com</a><br>
+<span style="color:#5c5752">73-725 El Paseo Dr, Suite 23A, Palm Desert, CA 92260</span>
+</td></tr>
+<tr><td colspan="2" style="padding-top:10px;font-family:'IBM Plex Mono',Menlo,Consolas,monospace;font-size:10px;line-height:16px;letter-spacing:0.8px;color:#3a3633">
+<span style="color:#7A5C67">&#9632;</span> HISTORIC &nbsp; <span style="color:#C9A938">&#9632;</span> HOSPITALITY &nbsp; <span style="color:#48607C">&#9632;</span> FLEX + INDUSTRIAL &nbsp; <span style="color:#3A6C64">&#9632;</span> TECH + INFRASTRUCTURE
+</td></tr>
+<tr><td colspan="2" style="padding-top:12px">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>
+<td valign="middle" style="padding-right:16px"><a href="https://windermeresoutherncalifornia.com/commercial" style="text-decoration:none"><img src="https://844ccgteam.com/sig/windermere-commercial.png" width="92" alt="Windermere Commercial" style="display:block;border:0;width:92px;height:auto"></a></td>
+<td valign="middle" style="font-size:11px;line-height:17px;color:#6b655f;border-left:1px solid #ddd8d0;padding-left:16px">
+CA DRE #02452157 &nbsp;·&nbsp; WA Managing Broker #24012948<br>
+<a href="https://www.linkedin.com/company/113914200/" style="color:#141413;text-decoration:none;font-weight:600">LinkedIn</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/214254291764150" style="color:#141413;text-decoration:none;font-weight:600">Facebook</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@844CCGTeam" style="color:#141413;text-decoration:none;font-weight:600">YouTube</a>
+</td></tr></table>
+</td></tr>
+</table>
+</div>
+</div>
+<p><small>If the button doesn't copy, click just before the CCG logo, drag to the end of the last line, copy with Ctrl+C (Cmd+C on a Mac) and paste into Gmail. The images load from 844ccgteam.com, so leave them as they are.</small></p>
+</div>
+<script>
+document.getElementById("copy").onclick=async function(){
+  var el=document.getElementById("sig"),ok=document.getElementById("ok");
+  try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([el.innerHTML],{type:"text/html"}),"text/plain":new Blob([el.innerText],{type:"text/plain"})})]);ok.hidden=false;}
+  catch(e){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok.hidden=false;}catch(_){}}
+};
+</script>
+</body></html>
