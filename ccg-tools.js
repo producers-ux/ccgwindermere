@@ -6,6 +6,8 @@
   /* Leads go to the private "CCG Leads" Google Sheet (Apps Script web app), which also emails Kate.
      Paste the web app URL here. While it's empty, forms fall back to FormSubmit. */
   const LEAD_ENDPOINT = "";
+  /* Web3Forms access key (free, emailed to kate.ccgteam@gmail.com from web3forms.com). Used before FormSubmit. */
+  const WEB3FORMS_KEY = "";
   /* To also add leads to the CCG list in Klaviyo, fill in the public site key and list ID. */
   const KLAVIYO_COMPANY_ID = "", KLAVIYO_LIST_ID = "";
   async function toKlaviyo(email, source){
@@ -91,7 +93,11 @@
     /* never hang: give FormSubmit 12 seconds, and read its answer, since it returns 200 even when it refuses */
     try{
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
-      const r = LEAD_ENDPOINT
+      const r = WEB3FORMS_KEY
+        ? await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+            body: JSON.stringify(Object.assign({access_key: WEB3FORMS_KEY, subject: data._subject, from_name: "844ccgteam.com", replyto: data.email || ""},
+              Object.fromEntries(Object.entries(data).filter(([k]) => !k.startsWith("_"))))), signal: ctl.signal})
+        : LEAD_ENDPOINT
         ? await fetch(LEAD_ENDPOINT, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data), signal: ctl.signal, redirect:"follow"})
         : await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body: JSON.stringify(data), signal: ctl.signal});
       clearTimeout(t);
