@@ -575,6 +575,22 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .pv{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#0B0B0B;margin:0 0 22px;border-top:4px solid var(--sc,#7A5C67)}
 .pillar .pv-tag{display:inline-block;font:600 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;background:var(--sc);color:var(--sct,#fff);margin-bottom:4px}
 
+#sectors .acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:16px;padding:4px 0 18px;border-bottom:1px solid var(--hair)}
+#sectors .acc summary::-webkit-details-marker{display:none}
+#sectors .acc .n{grid-column:1;font:600 .9rem var(--serif);color:var(--gold);letter-spacing:.1em}
+#sectors .acc h3{grid-column:1;margin:10px 0 0;min-height:2.1em;font-size:1.5rem;line-height:1.05}
+#sectors .acc .pl{grid-column:2;grid-row:1/3;position:relative;width:34px;height:34px;border:1px solid var(--hair);border-radius:50%;transition:background .25s,border-color .25s,transform .35s}
+#sectors .acc .pl:before,#sectors .acc .pl:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+#sectors .acc .pl:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s}
+#sectors .acc summary:hover .pl{border-color:var(--sc);background:var(--sc)}
+#sectors .acc summary:hover .pl:before,#sectors .acc summary:hover .pl:after{background:var(--sct)}
+#sectors .acc[open] .pl{background:var(--sc);border-color:var(--sc)}
+#sectors .acc[open] .pl:before,#sectors .acc[open] .pl:after{background:var(--sct)}
+#sectors .acc[open] .pl:after{transform:translate(-50%,-50%) rotate(0deg)}
+#sectors .acc-b{padding-top:18px;animation:accin .35s ease}
+#sectors .acc-b ul{margin-top:18px}
+@keyframes accin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#sectors .pillar{padding-bottom:0}
 .fl-strip{border-bottom:1px solid var(--hair,#e4e0da)}
 #sectors{padding-top:64px}
 #sectors .pillar{padding-top:24px}
@@ -738,31 +754,19 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
     <div class="pillars reveal line-draw">
       <div class="pillar" style="--sc:#7A5C67;--sct:#fff;--scl:#CDAEBA">
         <a class="sx" href="listings.html?sector=historic" data-images="sector/historic-1.jpg,sector/historic-2.jpg,sector/historic-3.jpg" data-sector="Historic + cultural"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
-        <div class="n">01</div>
-        <h3>Historic and Cultural</h3>
-        <p>Mid-century and landmark buildings matched to the brands and buyers who will pay for their story.</p>
-        <ul><li>Architect, era and designation</li><li>Mills Act and design review</li><li>Adaptive reuse strategy</li></ul>
+        <details class="acc"><summary><span class="n">01</span><h3>Historic and Cultural</h3><i class="pl" aria-hidden="true"></i></summary><div class="acc-b"><p>Mid-century and landmark buildings matched to the brands and buyers who will pay for their story.</p><ul><li>Architect, era and designation</li><li>Mills Act and design review</li><li>Adaptive reuse strategy</li></ul></div></details>
       </div>
       <div class="pillar" style="--sc:#48607C;--sct:#fff;--scl:#A3B8D0">
         <a class="sx" href="listings.html?sector=flex" data-images="sector/flex-2.jpg,sector/flex-1.jpg,sector/flex-3.jpg" data-sector="Flex + industrial"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
-        <div class="n">02</div>
-        <h3>Flex and Industrial</h3>
-        <p>Small-bay, contractor and distribution space along the I-10 corridor and into the east valley.</p>
-        <ul><li>Clear height, loading and yard</li><li>Power and zoning fit</li><li>Tenant and owner-user representation</li></ul>
+        <details class="acc"><summary><span class="n">02</span><h3>Flex and Industrial</h3><i class="pl" aria-hidden="true"></i></summary><div class="acc-b"><p>Small-bay, contractor and distribution space along the I-10 corridor and into the east valley.</p><ul><li>Clear height, loading and yard</li><li>Power and zoning fit</li><li>Tenant and owner-user representation</li></ul></div></details>
       </div>
       <div class="pillar" style="--sc:#D6B642;--sct:#0B0B0B;--scl:#E2C766">
         <a class="sx" href="listings.html?sector=hospitality" data-images="sector/hospitality-1.jpg,sector/hospitality-2.jpg,sector/hospitality-3.jpg" data-sector="Boutique hospitality"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
-        <div class="n">03</div>
-        <h3>Hospitality</h3>
-        <p>Boutique hotels, spa and wellness, and restaurants, repositioned around a concept and a guest.</p>
-        <ul><li>Concept-led repositioning</li><li>Guest amenity programs</li><li>Business and real estate sales</li></ul>
+        <details class="acc"><summary><span class="n">03</span><h3>Hospitality</h3><i class="pl" aria-hidden="true"></i></summary><div class="acc-b"><p>Boutique hotels, spa and wellness, and restaurants, repositioned around a concept and a guest.</p><ul><li>Concept-led repositioning</li><li>Guest amenity programs</li><li>Business and real estate sales</li></ul></div></details>
       </div>
       <div class="pillar" style="--sc:#3A6C64;--sct:#fff;--scl:#93C6BC">
         <a class="sx" href="listings.html?sector=tech" data-images="sector/tech-1.jpg,sector/tech-2.jpg,sector/tech-3.jpg" data-sector="Tech + infrastructure"><span class="sx-tag">CCG Heat Map</span><span class="sx-body"><b class="sx-n">&nbsp;</b><span class="sx-l">tracked now</span></span><span class="sx-go">See the sector &rarr;</span></a>
-        <div class="n">04</div>
-        <h3>Tech and Infrastructure</h3>
-        <p>Power-ready sites and land, vetted on the infrastructure that decides whether a project can happen.</p>
-        <ul><li>Utility capacity and water</li><li>Fiber, access and entitlements</li><li>Land vetting and site selection</li></ul>
+        <details class="acc"><summary><span class="n">04</span><h3>Tech and Infrastructure</h3><i class="pl" aria-hidden="true"></i></summary><div class="acc-b"><p>Power-ready sites and land, vetted on the infrastructure that decides whether a project can happen.</p><ul><li>Utility capacity and water</li><li>Fiber, access and entitlements</li><li>Land vetting and site selection</li></ul></div></details>
       </div>
     </div>
   </div>
