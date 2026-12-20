@@ -1121,6 +1121,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
       c.querySelector(".sx-l").textContent=n?"tracked now":"in progress";
       if(n) c.removeAttribute("data-empty"); else c.setAttribute("data-empty","");});
     show(cur);
+    window.CCGHMD={counts:counts,rows:list,asof:asof,sectors:D.sectors}; document.dispatchEvent(new CustomEvent("ccghmdata",{detail:window.CCGHMD}));
   }
   function show(k){cur=k;
     rows.querySelectorAll(".hm-row").forEach(function(r){r.classList.toggle("on",r.dataset.k===k);r.classList.toggle("dim",!!k&&r.dataset.k!==k);});
