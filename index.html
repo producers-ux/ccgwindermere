@@ -445,6 +445,11 @@ a.mark-cell:hover .mk{color:#fff}
 .dk .f input:focus,.dk .f textarea:focus,.dk .f select:focus{border-bottom-color:var(--silver)}
 .dk .report{box-shadow:30px 30px 0 var(--silver-dk)}
 .dk .report .label{color:#8A6C76}
+.report .rp-img{position:relative;margin:22px 0 0;flex:1;min-height:150px;overflow:hidden;background:#131211}
+.report .rp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.report .rp-img i{position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#7A5C67 0 25%,#48607C 25% 50%,#D6B642 50% 75%,#3A6C64 75%)}
+.report .rp-img figcaption{position:absolute;right:8px;top:8px;font:500 .52rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.8}
+.report h3{margin-top:22px!important}
 .formats .mono,.dk .secno{color:var(--silver-dk)}
 .toolkit-dark .tool .n,.toolkit-dark .why b{color:var(--silver)}
 header nav.main a:hover{color:var(--silver)!important}
@@ -872,7 +877,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 <section class="s outlook dk" id="outlook">
   <svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg>
   <div class="wrap outlook-grid">
-    <div class="report"><div class="label">Commercial Capital Group</div><h3>Coachella Valley Commercial Outlook 2027</h3><span>Historic · Flex · Hospitality · Tech Infrastructure</span></div>
+    <div class="report"><div class="label">Commercial Capital Group</div><figure class="rp-img"><img src="sector/historic-1.jpg" alt="Mid-century commercial building with a folded-plate roof in the desert, illustrative" loading="lazy"><i></i><figcaption>Illustrative</figcaption></figure><h3>Coachella Valley Commercial Outlook 2027</h3><span>Historic · Flex · Hospitality · Tech Infrastructure</span></div>
     <div>
       <span class="secno">06 / 06</span><div class="label">Market Outlook</div>
       <h2 style="margin:22px 0 26px">Where the valley is headed in 2027.</h2>
