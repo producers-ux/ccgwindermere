@@ -614,6 +614,14 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 #sectors .acc-b ul{margin-top:18px}
 @keyframes accin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #sectors .pillar{padding-bottom:0}
+.tk-reel{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:64px;align-items:center;margin:0 0 70px;padding:34px;border:1px solid #2a2a2a;background:#111}
+.tkv{display:block;aspect-ratio:4/5;background:#000;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.tkv video{width:100%;height:100%;object-fit:cover;display:block}
+.tkr-copy h3{font:600 2.4rem/1.05 var(--serif);letter-spacing:-.025em;color:#fff;margin:18px 0 16px}
+.tkr-copy p{color:var(--text-d);max-width:30em}
+.tkr-btn{margin-top:26px;border-color:#fff;color:#fff}.tkr-btn:hover{background:#fff;color:#0B0B0B}
+.tkr-note{display:block;margin-top:16px;font:500 .6rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d776f}
+@media (max-width:800px){.tk-reel{grid-template-columns:1fr;gap:28px;padding:20px}.tkv{max-width:360px}}
 .fl-strip{border-bottom:1px solid var(--hair,#e4e0da)}
 #sectors{padding-top:64px}
 #sectors .pillar{padding-top:24px}
