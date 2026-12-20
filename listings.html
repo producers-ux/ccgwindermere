@@ -909,7 +909,7 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 <div class="sw-btns"><button type="button" data-v="pass" aria-label="Pass">&larr; Pass</button><button type="button" data-v="maybe">Maybe</button><button type="button" data-v="tour" aria-label="Tour">Tour &rarr;</button></div>
 <p class="sw-note">Demo with sample properties. Images illustrative.</p></div>
 <div class="sw-right"><div class="label">Your picks</div><div class="sw-tally"><div><b id="swT">0</b><span>Tour</span></div><div><b id="swM">0</b><span>Maybe</span></div><div><b id="swP">0</b><span>Pass</span></div></div>
-<table class="sw-tab"><thead><tr><th>Property</th><th>Size</th><th>Ask</th><th>$/SF</th></tr></thead><tbody id="swBody"><tr class="sw-empty"><td colspan="4">Swipe a card to start your compare.</td></tr></tbody></table>
+<table class="sw-tab"><thead><tr><th>Property</th><th>Size</th><th>Ask</th><th>$/SF</th></tr></thead><tbody id="swBody"><tr class="sw-empty"><td colspan="4">Mark a property to start your compare.</td></tr></tbody></table>
 <div class="sw-cta"><a class="btn btn-dark" href="shortlist.html">Start my real shortlist</a><a class="link" href="compare.html">Open the compare tool</a><button type="button" class="link sw-reset" id="swReset">Reset demo</button></div></div></div></div></section>
 <section class="s two" id="sides"><svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg><div class="wrap"><div class="head reveal"><div><div class="label">Both sides of the deal</div><h2>Looking for space,<br>or have space?</h2></div><p>Same team, same data, same El Paseo office. We work the deal from whichever side you're on, and partner with the brokerage community to get it done.</p></div>
 <div class="sides reveal">
@@ -1016,7 +1016,7 @@ document.addEventListener("DOMContentLoaded",function(){
     c.style.transition="transform .45s ease,opacity .45s";c.style.transform="translate("+(x*140)+"%,"+(x?0:-60)+"%) rotate("+(x*5)+"deg)";c.style.opacity=0;
     cnt[v]++;if(v!=="pass")picks.push([DEMO[i],v]);i++;tally();setTimeout(render,380);}
   function tally(){document.getElementById("swT").textContent=cnt.tour;document.getElementById("swM").textContent=cnt.maybe;document.getElementById("swP").textContent=cnt.pass;
-    if(!picks.length){body.innerHTML='<tr class="sw-empty"><td colspan="4">'+(cnt.pass?"Passed so far. Keep swiping.":"Swipe a card to start your compare.")+'</td></tr>';return;}
+    if(!picks.length){body.innerHTML='<tr class="sw-empty"><td colspan="4">'+(cnt.pass?"Passed so far. Keep going.":"Mark a property to start your compare.")+'</td></tr>';return;}
     var rows=picks.map(function(p){var d=p[0],ps=d[5]/d[6];return [d,p[1],ps];}),best=Math.min.apply(null,rows.map(function(r){return r[2];}));
     body.innerHTML=rows.map(function(r){var d=r[0];return '<tr'+(r[2]===best&&rows.length>1?' class="best"':'')+'><td><i style="background:'+d[1]+'"></i>'+d[2]+'<small>'+d[3]+' · '+(r[1]==="tour"?"Tour":"Maybe")+'</small></td><td>'+d[4]+'</td><td>'+money(d[5])+'</td><td>$'+Math.round(r[2])+'</td></tr>';}).join("");}
   function drag(c){if(!c)return;var sx=0,dx=0,on=false;
