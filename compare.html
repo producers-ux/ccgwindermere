@@ -277,6 +277,15 @@ td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em
             <div class="f"><label for="c-water">Water</label><input id="c-water" placeholder="e.g. CVWD available" name="water"></div>
             <div class="f"><label for="c-notes">Your notes</label><input id="c-notes" placeholder="Anything to remember" name="notes"></div>
           </div>
+          <div class="row3">
+            <div class="f"><label for="c-rate">Lease rate ($/SF/month)</label><input id="c-rate" name="rate" inputmode="decimal" placeholder="e.g. 1.85"></div>
+            <div class="f"><label for="c-nnn">NNN ($/SF/month)</label><input id="c-nnn" name="nnn" inputmode="decimal" placeholder="e.g. 0.45"></div>
+            <div class="f"><label for="c-noi">Annual NOI ($)</label><input id="c-noi" name="noi" inputmode="numeric" placeholder="for investments"></div>
+          </div>
+          <div class="row2">
+            <div class="f"><label for="c-link">Listing link</label><input id="c-link" name="link" type="url" placeholder="https://"></div>
+            <div class="f"><label for="c-conf">How solid are the numbers?</label><select id="c-conf" name="conf"><option>Listing only</option><option>Broker confirmed</option><option>Needs a call</option></select></div>
+          </div>
           <button class="btn" type="submit">Add to comparison</button>
         </form>
         </div>
@@ -288,7 +297,7 @@ td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em
   <div class="wrap"><div class="label stepno">Step 3</div><h2 style="margin:12px 0 26px">Your comparison.</h2></div>
   <div class="wrap table-wrap">
     <div class="scroll"><div id="table"></div></div>
-    <p class="legend">Black cells mark the lowest price per acre or per square foot among the properties you're comparing. Figures you enter are yours to verify.</p>
+    <p class="legend">Black cells mark the lowest price per acre, price per square foot or monthly cost among the properties you're comparing. Figures you enter are yours to verify.</p>
   </div>
 </section>
 
@@ -326,10 +335,15 @@ td.best:after{content:" Lowest";font:600 .62rem var(--sans);letter-spacing:.12em
 <script>
 const num = v => { const n = parseFloat(String(v ?? "").replace(/[$,\s]/g, "")); return isNaN(n) ? null : n; };
 
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const monthly = r => (r.rate && r.sqft) ? (r.rate + (r.nnn || 0)) * r.sqft : null;
+const mapURL = r => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.name + " " + r.sub);
+const mark = key => (CCG.store.get().marks || {})[key] || {};
+
 function rows(){
   const v = CCG.store.get();
-  const ours = v.ids.map(CCG.byId).filter(Boolean).map(l => ({key:"l:"+l.id, name:l.title, sub:l.city, ccg:true, status:l.status, page:l.page, type:l.type, price:l.price, acres:l.acres, sqft:l.sqft, zoning:l.zoning, access:l.access, power:l.power, water:l.water, sewer:l.sewer, notes:""}));
-  const theirs = v.custom.map(c => ({key:"c:"+c.id, name:c.name, sub:c.city || "", ccg:false, status:"Your entry", type:c.type, price:num(c.price), acres:num(c.acres), sqft:num(c.sqft), zoning:c.zoning, access:"", power:c.power, water:c.water, sewer:"", notes:c.notes}));
+  const ours = v.ids.map(CCG.byId).filter(Boolean).map(l => ({key:"l:"+l.id, name:l.title, sub:l.city, ccg:true, status:l.status, page:l.page, type:l.type, price:l.price, acres:l.acres, sqft:l.sqft, zoning:l.zoning, access:l.access, power:l.power, water:l.water, sewer:l.sewer, notes:"", conf:"Listing only"}));
+  const theirs = v.custom.map(c => ({key:"c:"+c.id, name:c.name, sub:c.city || "", ccg:false, status:"Your entry", type:c.type, price:num(c.price), acres:num(c.acres), sqft:num(c.sqft), zoning:c.zoning, access:"", power:c.power, water:c.water, sewer:"", notes:c.notes, rate:num(c.rate), nnn:num(c.nnn), noi:num(c.noi), link:/^https?:\/\//i.test(c.link || "") ? c.link : "", conf:c.conf || "Listing only"}));
   return ours.concat(theirs).slice(0, 4);
 }
 
@@ -340,11 +354,14 @@ function draw(){
   if(!R.length){ el.innerHTML = `<div class="empty">Nothing saved yet. Use Step 1 or Step 2 above to add properties.</div>`; return picks(); }
   R.forEach(r => { r.ppa = (r.price && r.acres) ? r.price / r.acres : null; r.pps = (r.price && r.sqft) ? r.price / r.sqft : null; });
   const low = k => { const vals = R.map(r => r[k]).filter(x => x); return vals.length > 1 ? Math.min(...vals) : null; };
-  const lowA = low("ppa"), lowS = low("pps");
+  R.forEach(r => { r.mo = monthly(r); r.cap = (r.noi && r.price) ? r.noi / r.price * 100 : null; });
+  const lowA = low("ppa"), lowS = low("pps"), lowM = low("mo");
   const line = (label, f, best) => `<tr><th scope="row">${label}</th>${R.map(r => `<td class="${best && best(r) ? "best" : ""}">${f(r)}</td>`).join("")}</tr>`;
   el.innerHTML = `<table>
-    <thead><tr><th scope="row"></th>${R.map(r => `<td><span class="tag ${r.ccg ? "gold" : ""}">${r.ccg ? "CCG listing" : "Your entry"}</span><h3>${r.name}</h3><div class="sub">${r.sub}</div><div class="colx">${r.page ? `<a class="link" href="${r.page}">View</a>` : ""}<button class="link" data-remove="${r.key}">Remove</button></div></td>`).join("")}</tr></thead>
+    <thead><tr><th scope="row"></th>${R.map(r => `<td><span class="tag ${r.ccg ? "gold" : ""}">${r.ccg ? "CCG listing" : "Your entry"}</span><h3>${esc(r.name)}</h3><div class="sub">${esc(r.sub)}</div><div class="colx">${r.page ? `<a class="link" href="${r.page}">View</a>` : ""}${r.link ? `<a class="link" href="${esc(r.link)}" target="_blank" rel="noopener">Listing</a>` : ""}${r.ccg ? "" : `<a class="link" href="${mapURL(r)}" target="_blank" rel="noopener">Map</a>`}<button class="link" data-remove="${r.key}">Remove</button></div></td>`).join("")}</tr></thead>
     <tbody>
+      ${line("Your pick", r => `<select data-mark="pick" data-key="${r.key}" aria-label="Your pick for ${esc(r.name)}">${["","Tour","Maybe","Pass"].map(o => `<option value="${o}" ${mark(r.key).pick === o ? "selected" : ""}>${o || "Choose"}</option>`).join("")}</select>`)}
+      ${line("Numbers", r => esc(r.conf))}
       ${line("Status", r => r.status)}
       ${line("Type", r => r.type || "")}
       ${line("Price", r => m(r.price) || (r.ccg ? "To be announced" : ""))}
@@ -352,11 +369,15 @@ function draw(){
       ${line("Building SF", r => r.sqft ? r.sqft.toLocaleString() : "")}
       ${line("Price per acre", r => r.ppa ? m(r.ppa) : "", r => r.ppa && r.ppa === lowA)}
       ${line("Price per SF", r => r.pps ? m(r.pps) : "", r => r.pps && r.pps === lowS)}
-      ${line("Zoning", r => r.ccg ? t(r.zoning) : (r.zoning || ""))}
+      ${line("Lease rate /SF/mo", r => r.rate ? "$" + r.rate.toFixed(2) : "")}
+      ${line("Est. monthly rent + NNN", r => r.mo ? m(r.mo) : "", r => r.mo && r.mo === lowM)}
+      ${line("Cap rate", r => r.cap ? r.cap.toFixed(2) + "%" : "")}
+      ${line("Zoning", r => r.ccg ? t(r.zoning) : esc(r.zoning))}
       ${line("Access", r => r.ccg ? t(r.access) : "")}
-      ${line("Power", r => r.ccg ? t(r.power) : (r.power || ""))}
-      ${line("Water", r => r.ccg ? t(r.water) : (r.water || ""))}
-      ${line("Notes", r => r.notes || "")}
+      ${line("Power", r => r.ccg ? t(r.power) : esc(r.power))}
+      ${line("Water", r => r.ccg ? t(r.water) : esc(r.water))}
+      ${line("Notes", r => esc(r.notes))}
+      ${line("Question for Kate", r => `<input data-mark="q" data-key="${r.key}" value="${esc(mark(r.key).q)}" placeholder="Ask about this one" aria-label="Question about ${esc(r.name)}">`)}
     </tbody></table>`;
   picks();
 }
@@ -375,6 +396,13 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("click", e => { if(e.target.closest("[data-compare]")) setTimeout(draw, 0); });
 
+document.addEventListener("input", e => {
+  const f = e.target.closest("[data-mark]"); if(!f) return;
+  const v = CCG.store.get(); v.marks = v.marks || {};
+  v.marks[f.dataset.key] = Object.assign({}, v.marks[f.dataset.key], {[f.dataset.mark]: f.value});
+  CCG.store.set(v);
+});
+
 document.getElementById("custom").addEventListener("submit", e => {
   e.preventDefault();
   const v = CCG.store.get();
@@ -383,7 +411,7 @@ document.getElementById("custom").addEventListener("submit", e => {
   CCG.store.set(v); e.target.reset(); draw(); document.getElementById("your-comparison").scrollIntoView({behavior:"smooth"});
 });
 
-window.compareSummary = () => ({ comparison: rows().map(r => [r.name, r.sub, r.status, r.type, CCG.money(r.price) || "", r.acres ? r.acres + " ac" : "", r.sqft ? r.sqft + " SF" : "", r.zoning || "", r.power || "", r.water || "", r.notes || ""].filter(Boolean).join(" | ")).join("\n") || "No properties saved" });
+window.compareSummary = () => ({ comparison: rows().map(r => [r.name, r.sub, r.status, r.type, CCG.money(r.price) || "", r.acres ? r.acres + " ac" : "", r.sqft ? r.sqft + " SF" : "", r.zoning || "", r.power || "", r.water || "", r.rate ? "$" + r.rate + "/SF/mo" : "", r.nnn ? "NNN $" + r.nnn : "", r.noi ? "NOI " + CCG.money(r.noi) : "", r.conf, r.link || "", r.notes || "", mark(r.key).pick ? "PICK: " + mark(r.key).pick : "", mark(r.key).q ? "QUESTION: " + mark(r.key).q : ""].filter(Boolean).join(" | ")).join("\n") || "No properties saved" });
 
 draw();
 </script>

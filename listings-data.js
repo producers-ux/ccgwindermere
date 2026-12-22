@@ -30,7 +30,7 @@ window.CCG_LISTINGS = [
     image: null,             /* e.g. "160-acres-aerial.jpg" */
     agents: [
       { name: "Kate Pawlicki Bourne", license: "CA DRE #02452157", phone: "1-844-CCG-TEAM", email: "kate.ccgteam@gmail.com" },
-      { name: "Slavyan Panayotov", license: "CA DRE # TBD", phone: "", email: "" }
+      { name: "Slavyan Panayotov", license: "CA DRE #01728794", phone: "", email: "" }
     ],
     siteReport: [
       { step: "Zoning and general plan", status: "In review", note: "" },
