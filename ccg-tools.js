@@ -7,7 +7,7 @@
      Paste the web app URL here. While it's empty, forms fall back to FormSubmit. */
   const LEAD_ENDPOINT = "";
   /* Web3Forms access key (free, emailed to kate.ccgteam@gmail.com from web3forms.com). Used before FormSubmit. */
-  const WEB3FORMS_KEY = "";
+  const WEB3FORMS_KEY = "1f7a2244-aca9-49b0-b4b2-9b4d1bd21c87";
   /* To also add leads to the CCG list in Klaviyo, fill in the public site key and list ID. */
   const KLAVIYO_COMPANY_ID = "", KLAVIYO_LIST_ID = "";
   async function toKlaviyo(email, source){
