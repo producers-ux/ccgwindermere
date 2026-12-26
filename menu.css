@@ -27,3 +27,6 @@ body.menu-open .menu-btn i b:nth-child(3){transform:translateY(-6px) rotate(-45d
   header .brand b,header .brand>span{font-size:.62rem!important;letter-spacing:.14em!important}
   header .brand-row .ccg-mark{width:26px;height:26px}
 }
+/* the broker name sits under the CCG name at the same size */
+.brand-txt .brk{margin-top:7px}
+.brand.brand-row{line-height:1.35}
