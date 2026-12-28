@@ -703,3 +703,9 @@ footer h5{font-size:.72rem!important;letter-spacing:.18em!important}
 .page-cta{padding:84px 0;text-align:center}
 .page-cta h2{margin-bottom:30px}
 @media (max-width:900px){.o-strip .wrap{grid-template-columns:1fr;gap:28px}}
+
+.spec-strip{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:40px;padding:22px 26px;border:1px solid var(--hair);border-left:3px solid var(--gold);background:#fff;color:inherit;text-decoration:none;transition:background .25s}
+.spec-strip:hover{background:var(--soft)}
+.spec-strip b{font:600 1.3rem var(--serif);letter-spacing:-.01em}
+.spec-strip .spec-d{color:var(--ink-2);font-size:.95rem}
+.spec-strip .spec-go{margin-left:auto;font:600 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--gold)}
