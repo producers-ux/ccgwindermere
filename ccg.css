@@ -451,9 +451,9 @@ footer a:hover{color:#fff}
 .f-logo{height:52px;width:auto;margin-top:28px;opacity:.8}
 
 @media (max-width:1380px){.brand span{display:none}}
-@media (max-width:1480px){nav.main a:nth-child(7){display:none}}
-@media (max-width:1320px){nav.main a:nth-child(6){display:none}}
-@media (max-width:1240px){nav.main a:nth-child(2),nav.main a:nth-child(4){display:none}}
+@media (max-width:1380px){nav.main a:nth-child(6){display:none}}
+@media (max-width:1260px){nav.main a:nth-child(5){display:none}}
+@media (max-width:1180px){nav.main a:nth-child(3){display:none}}
 @media (max-width:1080px){
   nav.main{display:none}
   .hdr-phone{margin-left:auto}
