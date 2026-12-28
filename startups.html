@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ccg.css?v=3">
+<link rel="stylesheet" href="ccg.css?v=4">
 <link rel="stylesheet" href="menu.css">
 </head>
 <body>
@@ -72,24 +72,72 @@
 .st-cta span{color:var(--ink-2)}
 .st-note{font:500 .7rem var(--mono);letter-spacing:.06em;color:var(--muted);margin-top:34px;max-width:780px}
 section.st-s{padding:88px 0}
+
+.st-hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.st-path{width:100%;height:auto;display:block}
+.st-path .grid line{stroke:#232323;stroke-width:1}
+.st-path .route{fill:none;stroke:#3a3a3a;stroke-width:2;stroke-dasharray:4 6}
+.st-path .route-on{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:stDraw 5.5s ease-in-out infinite}
+.st-path .node{fill:#0B0B0B;stroke:#5a5a5a;stroke-width:1.5}
+.st-path text{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;fill:#9A9BA1;text-transform:uppercase}
+.st-path .lbl-hi{fill:#fff}
+.st-path .dot{fill:#B98FA0}
+.st-path .ring{fill:none;stroke:#B98FA0;stroke-width:1.5;opacity:0}
+@keyframes stDraw{0%{stroke-dashoffset:var(--len)}70%,100%{stroke-dashoffset:0}}
+.st-cap{font:500 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6f6f6f;margin-top:10px}
+.st-spaces{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.st-spaces figure{margin:0;position:relative;overflow:hidden;aspect-ratio:4/5;background:#ddd}
+.st-spaces img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.st-spaces figure:hover img{transform:scale(1.04)}
+.st-spaces figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.st-spaces figcaption b{display:block;font:600 1.15rem var(--serif);letter-spacing:-.01em}
+.st-spaces figcaption span{font:500 .6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d8d4ce}
+.st-tag{position:absolute;top:12px;left:12px;font:500 .56rem var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(11,11,11,.7);color:#fff;padding:5px 8px}
+.st-bar{display:flex;gap:4px;margin:14px 0 4px}
+.st-bar i{flex:1;height:4px;background:var(--hair)}
+.st-bar i.on{background:var(--gold)}
+.st-bar i.on.last{background:#4FD18B}
+.st-ic{width:34px;height:34px;stroke:#B98FA0;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px;display:block}
+.st-why{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
+.st-why img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.15)}
+.st-figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:34px}
+.st-figs div{padding:22px 20px 6px 0}
+.st-figs div+div{padding-left:20px;border-left:1px solid var(--hair)}
+.st-figs strong{display:block;font:600 1.7rem/1.05 var(--serif);letter-spacing:-.02em;margin-bottom:8px}
+.st-figs span{font-size:.86rem;color:var(--ink-2)}
+@media (max-width:900px){.st-hero .wrap,.st-why{grid-template-columns:1fr}.st-spaces,.st-figs{grid-template-columns:repeat(2,1fr)}.st-figs div:nth-child(3){padding-left:0;border-left:0}.st-why img{max-width:200px}}
+@media (prefers-reduced-motion:reduce){.st-path .route-on{animation:none;stroke-dashoffset:0}}
 @media (max-width:900px){.st-head,.st-grid,.st-terms{grid-template-columns:1fr}.st-c,.st-c:nth-child(3n+1){padding:24px 0;border-right:0}section.st-s{padding:64px 0}.st-hero{padding:80px 0 70px}}
 </style>
-<section class="st-hero"><div class="wrap">
+<section class="st-hero"><div class="wrap"><div>
   <div class="label">Core focus · Startups</div>
   <h1>From first space<br>to growth to sale.</h1>
   <p>Your space needs change as fast as your company does. I'm Kate Pawlicki Bourne, a commercial real estate advisor with Commercial Capital Group on El Paseo, and I work with Coachella Valley founders at every stage, from tech teams to consumer brands moving from online to a real address.</p>
   <div class="st-ctas"><a class="btn" href="/?interest=Lease#contact">Talk about your space</a><a class="link" href="#terms">Lease terms worth asking for</a></div>
+</div><div><svg class="st-path" viewBox="0 0 560 360" role="img" aria-label="A company's path from a coworking desk to first space, growth, owning and exit">
+<g class="grid"><line x1="20" y1="20" x2="20" y2="340"/><line x1="60" y1="20" x2="60" y2="340"/><line x1="100" y1="20" x2="100" y2="340"/><line x1="140" y1="20" x2="140" y2="340"/><line x1="180" y1="20" x2="180" y2="340"/><line x1="220" y1="20" x2="220" y2="340"/><line x1="260" y1="20" x2="260" y2="340"/><line x1="300" y1="20" x2="300" y2="340"/><line x1="340" y1="20" x2="340" y2="340"/><line x1="380" y1="20" x2="380" y2="340"/><line x1="420" y1="20" x2="420" y2="340"/><line x1="460" y1="20" x2="460" y2="340"/><line x1="500" y1="20" x2="500" y2="340"/><line x1="540" y1="20" x2="540" y2="340"/><line x1="20" y1="20" x2="540" y2="20"/><line x1="20" y1="60" x2="540" y2="60"/><line x1="20" y1="100" x2="540" y2="100"/><line x1="20" y1="140" x2="540" y2="140"/><line x1="20" y1="180" x2="540" y2="180"/><line x1="20" y1="220" x2="540" y2="220"/><line x1="20" y1="260" x2="540" y2="260"/><line x1="20" y1="300" x2="540" y2="300"/><line x1="20" y1="340" x2="540" y2="340"/></g>
+<polyline class="route" points="60,300 170,240 280,190 390,120 500,60"/>
+<polyline class="route-on" id="stRoute" points="60,300 170,240 280,190 390,120 500,60" style="--len:520"/>
+<circle class="node" cx="60" cy="300" r="7"/><text x="74" y="322">Desk</text><circle class="node" cx="170" cy="240" r="7"/><text x="184" y="262">First space</text><circle class="node" cx="280" cy="190" r="7"/><text x="294" y="212">Growing</text><circle class="node" cx="390" cy="120" r="7"/><text x="404" y="142">Owning</text><circle class="node" cx="500" cy="60" r="7"/><text x="514" y="82" class="lbl-hi">Exit</text>
+<circle class="ring" id="stRing" cx="60" cy="300" r="7"/>
+<circle class="dot" id="stDot" cx="60" cy="300" r="7"/>
+</svg><div class="st-cap">Schematic · your company's path</div></div>
+</div></section>
+<section class="st-s" style="padding-bottom:0"><div class="wrap">
+  <div class="st-head reveal"><div><div class="label">What first space looks like</div><h2>Not just<br>an office.</h2></div><p>Startups here need all kinds of space: a storefront for a brand that started online, a studio, a flex bay for inventory, or room for a team that just doubled.</p></div>
+  <div class="st-spaces reveal"><figure><img src="sector/historic-1.jpg" alt="Showroom or storefront, illustrative" loading="lazy"><span class="st-tag">Illustrative</span><figcaption><b>Showroom or storefront</b><span>Brands going from online to an address</span></figcaption></figure><figure><img src="sector/flex-1.jpg" alt="Studio or workshop, illustrative" loading="lazy"><span class="st-tag">Illustrative</span><figcaption><b>Studio or workshop</b><span>Makers, R&D, content</span></figcaption></figure><figure><img src="sector/flex-2.jpg" alt="Fulfillment and flex, illustrative" loading="lazy"><span class="st-tag">Illustrative</span><figcaption><b>Fulfillment and flex</b><span>Inventory, shipping, light assembly</span></figcaption></figure><figure><img src="sector/hospitality-3.jpg" alt="Team space, illustrative" loading="lazy"><span class="st-tag">Illustrative</span><figcaption><b>Team space</b><span>Offices for a growing crew</span></figcaption></figure></div>
 </div></section>
 <section class="s st-s"><svg class="bg-arcs rt" viewBox="0 0 120 120" aria-hidden="true"><g class="r1"><path d="M98.30,27.86 A50,50 0 1,0 98.30,92.14"/></g><g class="r2"><path d="M86.81,37.50 A35,35 0 1,0 86.81,82.50"/></g><g class="r3"><path d="M75.32,47.14 A20,20 0 1,0 80.00,60.00"/><path d="M80,60 H62"/></g><rect x="96" y="56" width="8" height="8"/></svg><div class="wrap">
   <div class="st-head reveal"><div><div class="label">Where I come in</div><h2>Every stage<br>of the company.</h2></div><p>Moving out of a coworking desk, an incubator or the garage, or opening a first storefront, is usually when the first lease shows up. I help you get that one right, and the ones after it.</p></div>
-  <div class="st-grid reveal"><div class="st-c"><div class="n">01</div><h3>Getting started</h3><p>Compare incubator, coworking, pop-up and shared space before you sign anything.</p></div><div class="st-c"><div class="n">02</div><h3>Your first space</h3><p>An office, studio, showroom or fulfillment space on a short, flexible lease, with the letter of intent negotiated.</p></div><div class="st-c"><div class="n">03</div><h3>Growing</h3><p>Plan the next move early, with room to expand and a way out if plans change.</p></div><div class="st-c"><div class="n">04</div><h3>Owning</h3><p>Find a building or land for your own operations, with the numbers laid out.</p></div><div class="st-c"><div class="n">05</div><h3>Selling or moving on</h3><p>Lease assignment, sublease, sale, sale-leaseback or sale of business assets.</p></div><div class="st-c"><div class="n">06</div><h3>Programs and owners</h3><p>Run an incubator, coworking space, pop-up venue or building that suits young companies? Let's fill it.</p></div></div>
+  <div class="st-grid reveal"><div class="st-c"><div class="n">01</div><div class="st-bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div><h3>Getting started</h3><p>Compare incubator, coworking, pop-up and shared space before you sign anything.</p></div><div class="st-c"><div class="n">02</div><div class="st-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><h3>Your first space</h3><p>An office, studio, showroom or fulfillment space on a short, flexible lease, with the letter of intent negotiated.</p></div><div class="st-c"><div class="n">03</div><div class="st-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><h3>Growing</h3><p>Plan the next move early, with room to expand and a way out if plans change.</p></div><div class="st-c"><div class="n">04</div><div class="st-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><h3>Owning</h3><p>Find a building or land for your own operations, with the numbers laid out.</p></div><div class="st-c"><div class="n">05</div><div class="st-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on last"></i></div><h3>Selling or moving on</h3><p>Lease assignment, sublease, sale, sale-leaseback or sale of business assets.</p></div><div class="st-c"><div class="n">06</div><div class="st-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><h3>Programs and owners</h3><p>Run an incubator, coworking space, pop-up venue or building that suits young companies? Let's fill it.</p></div></div>
 </div></section>
 <section class="st-s st-dk" id="terms"><div class="wrap">
   <div class="st-head reveal"><div><div class="label">Lease terms worth asking for</div><h2>Room to grow,<br>and a way out.</h2></div><p>A young company's lease should bend with the business. These are the terms I push for first.</p></div>
-  <div class="st-terms reveal"><div class="st-t"><h3>Shorter first term</h3><p>With renewal options, so you're not locked in before you know your headcount.</p></div><div class="st-t"><h3>Assign or sublease</h3><p>The right to assign or sublease, including after a merger or acquisition.</p></div><div class="st-t"><h3>First refusal next door</h3><p>A first shot at the space beside you when you need to expand.</p></div><div class="st-t"><h3>Early termination</h3><p>An exit option with a known fee, agreed up front.</p></div><div class="st-t"><h3>Capped personal guaranty</h3><p>A limit on the founder's guaranty, ideally one that burns off over time.</p></div><div class="st-t"><h3>Power, fiber and loading</h3><p>Electrical capacity, fiber, loading and after-hours access confirmed before you sign.</p></div></div>
+  <div class="st-terms reveal"><div class="st-t"><svg class="st-ic" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="7" width="24" height="22" rx="2"/><path d="M5 13h24M11 4v6M23 4v6M11 19h6"/></svg><h3>Shorter first term</h3><p>With renewal options, so you're not locked in before you know your headcount.</p></div><div class="st-t"><svg class="st-ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M7 12h18l-5-5M27 22H9l5 5"/></svg><h3>Assign or sublease</h3><p>The right to assign or sublease, including after a merger or acquisition.</p></div><div class="st-t"><svg class="st-ic" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="9" width="12" height="18"/><rect x="18" y="9" width="12" height="18" stroke-dasharray="3 3"/><path d="M22 18h4M24 16v4"/></svg><h3>First refusal next door</h3><p>A first shot at the space beside you when you need to expand.</p></div><div class="st-t"><svg class="st-ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M14 6H7v22h7M19 11l6 6-6 6M25 17H12"/></svg><h3>Early termination</h3><p>An exit option with a known fee, agreed up front.</p></div><div class="st-t"><svg class="st-ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l11 4v8c0 7-5 11-11 14C11 27 6 23 6 16V8z"/><path d="M11 17h12"/></svg><h3>Capped personal guaranty</h3><p>A limit on the founder's guaranty, ideally one that burns off over time.</p></div><div class="st-t"><svg class="st-ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M19 3L9 19h8l-2 12 10-16h-8z"/></svg><h3>Power, fiber and loading</h3><p>Electrical capacity, fiber, loading and after-hours access confirmed before you sign.</p></div></div>
 </div></section>
 <section class="st-s"><div class="wrap">
-  <div class="st-head reveal"><div><div class="label">Why work with me</div><h2>I look at space<br>like a founder.</h2></div><p>Two decades in brand strategy, technology and program management, including work with Microsoft, Meta and Google. I've negotiated the contracts, built the teams and managed the budgets, And I'm building a consumer brand of my own, so I know the jump from online orders to a real address. I treat your space as a decision about how the company will operate and grow.</p></div>
+  <div class="st-why reveal"><img src="kate-headshot.jpg" alt="Kate Pawlicki Bourne" loading="lazy"><div><div class="label">Why work with me</div><h2 style="font-size:clamp(2rem,3.6vw,3rem);margin:10px 0 20px">I look at space<br>like a founder.</h2><p style="color:var(--ink-2);font-size:1.02rem;margin:0;max-width:40em">Two decades in brand strategy, technology and program management, including work with Microsoft, Meta and Google. I've negotiated the contracts, built the teams and managed the budgets. And I'm building a consumer brand of my own, so I know the jump from online orders to a real address. I treat your space as a decision about how the company will operate and grow.</p>
+<div class="st-figs"><div><strong>Two decades</strong><span>Deals, teams and budgets for Microsoft, Meta and Google</span></div><div><strong>Founder</strong><span>Building a consumer brand of my own</span></div><div><strong>CA + WA</strong><span>Licensed in California and Washington</span></div><div><strong>El Paseo</strong><span>Office in Palm Desert, working valley-wide</span></div></div></div></div>
   <div class="st-cta reveal"><div><b>Tell me where the company is now.</b><span>Headcount, what you make or sell, what you do in the space, and what the next 12 to 24 months look like.</span></div><a class="btn btn-dark" href="/?interest=Lease#contact">Start the conversation</a></div>
   <p class="st-note">Real estate brokerage services only. This page is not legal, tax or investment advice and is not an offer to sell securities or raise capital. Kate Pawlicki Bourne, CA DRE #02452157.</p>
 </div></section>
@@ -127,6 +175,16 @@ section.st-s{padding:88px 0}
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("lit");io.unobserve(e.target);}});},{threshold:.6});
     heads.forEach(function(h){io.observe(h);});} else heads.forEach(function(h){h.classList.add("lit");});
 })();
+</script>
+<script>
+(function(){var d=document.getElementById("stDot"),r=document.getElementById("stRing");if(!d)return;
+var P=[[60,300],[170,240],[280,190],[390,120],[500,60]],T=5500,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var seg=[],L=0;for(var i=1;i<P.length;i++){var l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(l);L+=l;}
+function at(f){var t=f*L;for(var i=0;i<seg.length;i++){if(t<=seg[i]){var k=t/seg[i];return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k];}t-=seg[i];}return P[P.length-1];}
+function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+if(still){d.setAttribute("cx",500);d.setAttribute("cy",60);d.style.fill="#4FD18B";return;}
+function tick(now){var f=(now%T)/T,p;if(f<.7){p=at(ease(f/.7));d.style.fill="#B98FA0";r.style.opacity=0;}else{p=P[4];d.style.fill="#4FD18B";var k=(f-.7)/.3;r.setAttribute("cx",p[0]);r.setAttribute("cy",p[1]);r.setAttribute("r",7+k*26);r.style.stroke="#4FD18B";r.style.opacity=1-k;}
+d.setAttribute("cx",p[0]);d.setAttribute("cy",p[1]);requestAnimationFrame(tick);}requestAnimationFrame(tick);})();
 </script>
 <script src="menu.js"></script>
 </body>
