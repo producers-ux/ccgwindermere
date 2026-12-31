@@ -8,9 +8,12 @@
   const LEAD_ENDPOINT = "";
   /* Web3Forms access key (free, emailed to kate.ccgteam@gmail.com from web3forms.com). Used before FormSubmit. */
   const WEB3FORMS_KEY = "1f7a2244-aca9-49b0-b4b2-9b4d1bd21c87";
-  /* To also add leads to the CCG list in Klaviyo, fill in the public site key and list ID. */
-  const KLAVIYO_COMPANY_ID = "", KLAVIYO_LIST_ID = "";
+  /* Klaviyo: signups from these forms are added to the matching list (public site key, safe to publish).
+     Only forms listed here subscribe people to email; other lead forms just notify Kate. */
+  const KLAVIYO_COMPANY_ID = "UTbZ3B";
+  const KLAVIYO_LISTS = { "2027 Outlook reservation": "RfyBsE" };
   async function toKlaviyo(email, source){
+    const KLAVIYO_LIST_ID = KLAVIYO_LISTS[source];
     if(!KLAVIYO_COMPANY_ID || !KLAVIYO_LIST_ID || !email) return;
     try{ await fetch("https://a.klaviyo.com/client/subscriptions/?company_id=" + KLAVIYO_COMPANY_ID, {method:"POST", headers:{"Content-Type":"application/json", revision:"2024-10-15"},
       body: JSON.stringify({data:{type:"subscription", attributes:{custom_source:source, profile:{data:{type:"profile", attributes:{email}}}}, relationships:{list:{data:{type:"list", id:KLAVIYO_LIST_ID}}}}})}); }catch(e){}
